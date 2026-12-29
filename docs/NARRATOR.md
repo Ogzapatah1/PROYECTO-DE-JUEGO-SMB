@@ -6,15 +6,38 @@ to add a line. Unlisted levels have no narration. Existing map layouts are
 preserved. The user edited and accepted 2.1 and its PixelLab animations before
 this narrator feature was added.
 
-## The three lines in 2.1
+## World 1 tutorial and trust — user accepted
 
-**Next-session priority:** introduce the narrator as a reassuring tutorial guide
-in **1.1**, teaching controls contextually and building trust through **1.4**.
-Then the 2.1 warnings disturb a relationship already familiar to the player.
-This early arc is approved planning, **not implemented**: current data has only
-2.1. Author exact lines/trigger locations next session with short, useful cues,
-increasing independence and no premature ominous hints. Preserve existing maps.
-See [story plan](WORLD_2_AND_STORY.md) for the level-by-level intended roles.
+The narrator now appears in **1.1–1.4**, using the existing engine/configuration.
+Map layouts, enemy behavior and narrator engine are preserved; main's HUD has
+been cleaned up separately. Lines are calm white text without shake; red/bold
+shaking surprise remains reserved for 2.1. **The user edited and accepted the
+conversations**, confirming trust/familiarity and shared shock in 2.1. Preserve
+their current text, selected lines and timing. There are 18 World 1 entries.
+
+| Level | Dialogue progression |
+| --- | --- |
+| 1.1 | Friendly greeting; arrows, X/held jump, C near the high cherry, Z before longer jumps, spike advice, encouragement |
+| 1.2 | Fire-bar timing, riding wooden platforms, patience and rhythm |
+| 1.3 | Crusher timing, crumbling platforms, growing independence |
+| 1.4 | Lava/castle reassurance, stored cherries/A, confidence, calm Mask Dude guidance and closure |
+
+The opening appears after 0.25s. The first jump hint arms after 2s rather than
+requiring the player to pass the starting steps. One caption is shown at a time;
+equal-priority hints queue. The high-cherry hint uses a region so walking below
+it does not claim a pickup. Other hints use X thresholds from the current maps;
+boss advice follows actual Mask Dude visibility with a 0.6s delay. Important
+cherry/boss guidance can override a lower-priority line. Durations are 3–4.6s.
+
+Edit **src/narration/levels.lua**, save and **R** to replay the current level.
+No restart is needed for these data-only additions. R resets tutorials;
+ordinary deaths do not repeat delivered lines, and Tab freezes their timers.
+Adjust trigger positions if future map edits move encounters. Fast traversal
+may queue hints later than a slow first playthrough; any future tuning should
+preserve the now-approved narrative rhythm.
+See [story plan](WORLD_2_AND_STORY.md) for the narrative roles.
+
+## The three lines in 2.1
 
 Longer-term, the narrator initially suggests finding/destroying the source of
 evil, then must reconsider when destruction proves impossible. The story now
@@ -122,3 +145,16 @@ Report: `Tests Results/narrator_full_stdout.txt`. After the second-wave addition
 the affected run passed 229/229 in four suites, including 48 narrator checks:
 `Tests Results/narrator_waves_stdout.txt`. These are separate runs. Level 2.1
 was declared finished at Session 3 close. No fresh game tests for that closeout.
+
+After the World 1 dialogue pass, the latest full run passed **1565/1565 across
+33 suites**, including 84 World 1 narration checks. Report:
+`Tests Results/world1_narration_full_stdout.txt`. `world1_narration --preview`
+also writes `narrator_1_1_preview.png` through `narrator_1_4_preview.png`.
+Opening renders in 1.1, 1.3 and 1.4 were inspected; at that first pass user
+feedback was pending. Subsequent acceptance is recorded below.
+
+The user subsequently edited/accepted the conversations. Latest full run:
+**1559/1559 across 33 suites**, including 78 World 1 checks, stderr empty.
+Report: `Tests Results/narrator_accepted_full_stdout.txt`. The tutorial suite
+allows author-selected line counts; deleting optional encouragement is valid.
+The 1565 first-pass run above is historical, not the current total.

@@ -8,10 +8,14 @@ and artwork. **1.1–1.4** establish the cute game's mechanics and expectations;
 **mutation starts breaking those expectations in 2.1**. This supersedes the
 Session 2 plan to begin at 2.2.
 
-**Next session starts with introducing the narrator in 1.1**, teaching controls
-and building trust through 1.4 before the shared shock of mutation in 2.1.
-This tutorial/trust arc is approved direction, **not yet implemented**; current
-narration data only contains 2.1. Preserve the finished layouts and mechanics.
+**Narrator conversations are ready and accepted.** The user made minor text,
+selection and trigger edits and confirmed the arc works: the player learns to
+listen to/trust the narrator in 1.1–1.4; red/bold shaking text in 2.1 conveys
+shared shock for narrator and player. Preserve the current wording and pacing.
+World 1 currently has 18 entries; 2.1 has three. No refactoring performed.
+Main's HUD changed; accepted maps, enemy behavior and narrator engine remain.
+Edit src/narration/levels.lua, save and R. New checkpoint tag:
+**checkpoint-narrator-accepted**. Prior checkpoint 81bf4aa remains preserved.
 
 Then **plan levels 2.2–2.4** and work on the **mutated Owlet for
 2.2** and the **second, more mutated Dude Monster final boss for castle 2.4**.
@@ -57,6 +61,12 @@ a different outcome. Post-transformation usefulness is desired, specifics open.
 
 ## Current playable state
 
+- **HUD update after World 1 narration:** top right now stacks stage, lives,
+  continues remaining and active-only rock timer. Stage was removed from left
+  diagnostics. Main's drawing code changed for this layout only; no refactor.
+  Restart to load it. Focused display/retry/powerup/pause/tutorial run passed
+  **363/363 across five suites**, stderr empty; active/inactive HUD renders
+  inspected. Earlier checkpoint comparisons refer to the prior narration pass.
 - Five registered stages: **1.1–1.4 and 2.1**. No 2.2–2.4 is built.
   Current TMX/Lua files own placements/counts, not initial-layout snapshots.
 - **Parasite Dude:** 48px frames, 40×48 terrain body, 28×40 contact; patrol/chase,
@@ -65,7 +75,8 @@ a different outcome. Post-transformation usefulness is desired, specifics open.
 - **PixelLab:** original PNG/JSON in art/imports/parasitic_dude_pixellab/.
   Six east frames per walk/run; 64px exported cells cropped/aligned to 48px.
   Runtime art: assets/sprites/enemies/Parasite Dude/. Left-facing is mirrored.
-- **Narrator (implemented in 2.1 only):** opening white line and two delayed red/bold shaking warnings.
+- **Narrator:** calm tutorial/guidance across 1.1–1.4, then 2.1's opening white
+  line and two delayed red/bold shaking warnings. World 1 pacing needs playtest.
   Dark-brown panel at 62% opacity. Edit src/narration/levels.lua, save and R.
   Engine edits need relaunch. Visibility uses the camera rectangle; stable
   spawn-X ranges identify waves. Pause freezes timers; delivered lines do not
@@ -84,12 +95,10 @@ a different outcome. Post-transformation usefulness is desired, specifics open.
 
 1. Read this handoff, [story plan](WORLD_2_AND_STORY.md) and
    [Session 3 summary](SESSION_2026-12-29.md).
-2. Inspect current 1.1 controls and encounters; author short narrator tutorial
-   lines and triggers using the existing system. Teach one action at a time
-   shortly before it is needed, without stopping gameplay or overwhelming text.
-3. Extend reliable guidance/encouragement through 1.2–1.4 to build trust and
-   independence. Exact dialogue/trigger locations remain to be authored and
-   playtested. Preserve accepted map layouts and the 2.1 reveal.
+2. Preserve the user-approved narration in 1.1–2.1; no mandatory dialogue retuning.
+3. Before richer enemy behavior, make small tested modularity improvements
+   identified in the architecture review, preserving accepted behavior and HUD.
+   No refactoring has been performed yet.
 4. Then plan 2.2–2.4 around mutated Owlet → normal interlude → second-mutation boss.
 5. Prototype Owlet warning → committed charge → recovery; decide tuning,
    wall/cliff rules, HP, size and art/animations. Plan 2.2's introduction,
@@ -105,6 +114,16 @@ Extra-life item, other power-ups, sound effects and optional UI remain backlog.
 
 ## Verification and closeout limits
 
+- New accepted-conversation full run: **1559/1559 across 33 suites**, stderr
+  empty, in Tests Results/narrator_accepted_full_stdout.txt. Tutorial has 78
+  checks; totals vary with intentional dialogue edits. This supersedes the
+  earlier first-pass results below. See [accepted checkpoint](CHECKPOINT_NARRATOR_ACCEPTED.md).
+- Latest full run after World 1 dialogue: **1565/1565 across 33 suites**, with
+  84 World 1 narration checks. Standard error empty. Report:
+  Tests Results/world1_narration_full_stdout.txt. New captions need user playtest.
+- Saved baseline: checkpoint-session3-before-refactor, commit 81bf4aa. Main,
+  narrator engine, enemy/player code and maps still match that checkpoint.
+- Earlier results below are historical, separate runs:
 - Last full implementation run: **1473/1473 across 32 suites**, before final
   second-wave narrator addition.
 - Latest affected run afterward: **229/229 in four suites**: narrator 48,
@@ -112,8 +131,10 @@ Extra-life item, other power-ups, sound effects and optional UI remain backlog.
   total.
 - Opening/first-warning renders and dark-brown panel were inspected during
   implementation. User acceptance and automated verification are distinct.
-- This closeout is documentation-only: no fresh game tests, gameplay/new-art
-  changes, commit or push. Work remains local/uncommitted.
+- The original closeout was documentation-only. The subsequent World 1 dialogue
+  implementation changed configuration/tests/docs, not architecture/maps.
+  The accepted narration/HUD changes now form the new GitHub checkpoint;
+  use actual Git history/remote to verify synchronization. Prior checkpoint remains.
 
 [Progress](PROGRESS.md), [decisions](DECISIONS.md), [art plan](ANIMATION_LEARNING_PLAN.md),
 [testing](../src/selftest/TESTING.md), [archive](archive/README.md).

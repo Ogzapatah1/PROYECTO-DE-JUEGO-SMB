@@ -1,0 +1,383 @@
+[DISPATCHER] Tests requested: display, retries, powerups, pause, world1_narration
+[RUNNER] Starting test: display
+[TEST] display
+[PASS] window width at 2.5x           expected 1280, got 1280
+[PASS] window height at 2.5x          expected 720, got 720
+[PASS] logical display module loads   table: 0x01580f517390
+[PASS] logical width preserved        expected 512, got 512
+[PASS] logical height preserved       expected 288, got 288
+[PASS] render canvas width            expected 512, got 512
+[PASS] render canvas height           expected 288, got 288
+[PASS] pixel scaling min filter       expected nearest, got nearest
+[PASS] pixel scaling mag filter       expected nearest, got nearest
+[PASS] STI canvas keeps logical width expected 512, got 512
+[PASS] STI canvas keeps logical height expected 288, got 288
+[PASS] camera left limit is unchanged expected 256, got 256
+[PASS] camera top limit is unchanged  expected 144, got 144
+[PASS] camera centers at logical X    expected 256, got 256
+[PASS] camera centers at logical Y    expected 144, got 144
+[PASS] camera right limit is unchanged expected 2304, got 2304
+[PASS] camera bottom limit is unchanged expected 208, got 208
+[PASS] drawing restores previous canvas expected Canvas: 0x01585359fa90, got Canvas: 0x01585359fa90
+[PASS] nearest 2.5x samples at 10,10  got true
+[PASS] nearest 2.5x samples at 16,30  got true
+[PASS] nearest 2.5x samples at 100,100 got true
+[PASS] nearest 2.5x samples at 250,200 got true
+[PASS] nearest 2.5x samples at 511,287 got true
+[SUMMARY] 23/23 PASS
+[RUNNER] Starting test: retries
+[GAME] Reloading level from disk...
+[TEST] retries
+[PASS] new run has three lives        expected 3, got 3
+[PASS] new run has two retries        expected 2, got 2
+[PASS] life count attempt 1 death 1   expected 2, got 2
+[PASS] cherries kept at death 1       expected 3, got 3
+[PASS] other items kept at death 1    expected 1, got 1
+[PASS] active power ends at death 1   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 1 expected died, got died
+[PASS] R cannot bypass death delay 1  expected died, got died
+[PASS] no early respawn 1             expected died, got died
+[PASS] respawn keeps run playing 1    expected playing, got playing
+[PASS] respawn preserves stock 1      expected 3, got 3
+[PASS] life count attempt 1 death 2   expected 1, got 1
+[PASS] cherries kept at death 2       expected 3, got 3
+[PASS] other items kept at death 2    expected 1, got 1
+[PASS] active power ends at death 2   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 2 expected died, got died
+[PASS] R cannot bypass death delay 2  expected died, got died
+[PASS] no early respawn 2             expected died, got died
+[PASS] respawn keeps run playing 2    expected playing, got playing
+[PASS] respawn preserves stock 2      expected 3, got 3
+[PASS] life count attempt 1 death 3   expected 0, got 0
+[PASS] cherries kept at death 3       expected 3, got 3
+[PASS] other items kept at death 3    expected 1, got 1
+[PASS] active power ends at death 3   expected 0, got 0
+[PASS] empty attempt waits for choice 1 expected retry_wait, got retry_wait
+[PASS] retry prompt has no automatic restart 1 expected retry_wait, got retry_wait
+[PASS] retry prompt freezes player 1  expected table: 0x015812f31308, got table: 0x015812f31308
+[PASS] other keys cannot exit retry prompt 1 expected retry_wait, got retry_wait
+[PASS] A cannot consume inventory while waiting 1 expected 3, got 3
+[PASS] retry screen renders 1         nil
+[PASS] retry prompt asks press r for retry 1 got true
+[PASS] retry prompt offers q to quit 1 got true
+[PASS] held R repeat cannot spend retry 1 expected retry_wait, got retry_wait
+[PASS] R retries current stage 1      expected playing, got playing
+[PASS] retry grants three lives 1     expected 3, got 3
+[PASS] retry decrements shared allowance 1 expected 1, got 1
+[PASS] retry keeps all stock 1        expected 3, got 3
+[PASS] held R cannot spend extra retry 1 expected 1, got 1
+[PASS] continue reaches next stage    expected 2, got 2
+[PASS] retries shared across Continue expected 1, got 1
+[PASS] selection keeps retries        expected 1, got 1
+[PASS] selection keeps inventory      expected 3, got 3
+[PASS] life count attempt 2 death 1   expected 2, got 2
+[PASS] cherries kept at death 4       expected 3, got 3
+[PASS] other items kept at death 4    expected 1, got 1
+[PASS] active power ends at death 4   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 4 expected died, got died
+[PASS] R cannot bypass death delay 4  expected died, got died
+[PASS] no early respawn 4             expected died, got died
+[PASS] respawn keeps run playing 4    expected playing, got playing
+[PASS] respawn preserves stock 4      expected 3, got 3
+[PASS] normal R really recreates the stage got true
+[PASS] normal R keeps remaining lives expected 2, got 2
+[PASS] normal R keeps remaining retries expected 1, got 1
+[PASS] normal R keeps cherries        expected 3, got 3
+[PASS] normal R keeps future items    expected 1, got 1
+[PASS] life count attempt 2 death 2   expected 1, got 1
+[PASS] cherries kept at death 5       expected 3, got 3
+[PASS] other items kept at death 5    expected 1, got 1
+[PASS] active power ends at death 5   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 5 expected died, got died
+[PASS] R cannot bypass death delay 5  expected died, got died
+[PASS] no early respawn 5             expected died, got died
+[PASS] respawn keeps run playing 5    expected playing, got playing
+[PASS] respawn preserves stock 5      expected 3, got 3
+[PASS] life count attempt 2 death 3   expected 0, got 0
+[PASS] cherries kept at death 6       expected 3, got 3
+[PASS] other items kept at death 6    expected 1, got 1
+[PASS] active power ends at death 6   expected 0, got 0
+[PASS] empty attempt waits for choice 2 expected retry_wait, got retry_wait
+[PASS] retry prompt has no automatic restart 2 expected retry_wait, got retry_wait
+[PASS] retry prompt freezes player 2  expected table: 0x01589d815678, got table: 0x01589d815678
+[PASS] other keys cannot exit retry prompt 2 expected retry_wait, got retry_wait
+[PASS] A cannot consume inventory while waiting 2 expected 3, got 3
+[PASS] retry screen renders 2         nil
+[PASS] retry prompt asks press r for retry 2 got true
+[PASS] retry prompt offers q to quit 2 got true
+[PASS] held R repeat cannot spend retry 2 expected retry_wait, got retry_wait
+[PASS] R retries current stage 2      expected playing, got playing
+[PASS] retry grants three lives 2     expected 3, got 3
+[PASS] retry decrements shared allowance 2 expected 0, got 0
+[PASS] retry keeps all stock 2        expected 3, got 3
+[PASS] held R cannot spend extra retry 2 expected 0, got 0
+[PASS] life count attempt 3 death 1   expected 2, got 2
+[PASS] cherries kept at death 7       expected 3, got 3
+[PASS] other items kept at death 7    expected 1, got 1
+[PASS] active power ends at death 7   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 7 expected died, got died
+[PASS] R cannot bypass death delay 7  expected died, got died
+[PASS] no early respawn 7             expected died, got died
+[PASS] respawn keeps run playing 7    expected playing, got playing
+[PASS] respawn preserves stock 7      expected 3, got 3
+[PASS] life count attempt 3 death 2   expected 1, got 1
+[PASS] cherries kept at death 8       expected 3, got 3
+[PASS] other items kept at death 8    expected 1, got 1
+[PASS] active power ends at death 8   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 8 expected died, got died
+[PASS] R cannot bypass death delay 8  expected died, got died
+[PASS] no early respawn 8             expected died, got died
+[PASS] respawn keeps run playing 8    expected playing, got playing
+[PASS] respawn preserves stock 8      expected 3, got 3
+[PASS] life count attempt 3 death 3   expected 0, got 0
+[PASS] cherries kept at death 9       expected 3, got 3
+[PASS] other items kept at death 9    expected 1, got 1
+[PASS] active power ends at death 9   expected 0, got 0
+[PASS] ninth death ends run           expected game_over, got game_over
+[PASS] exactly nine lives available   expected 9, got 9
+[PASS] both retries have been spent   expected 0, got 0
+[PASS] inventory retained during Game Over expected 3, got 3
+[PASS] Game Over is white             got true
+[PASS] Game Over is large             got true
+[PASS] Game Over is centered          expected 255.5000 ± 10.0000, got 247.5000
+[PASS] keys cannot bypass final display expected game_over, got game_over
+[PASS] Game Over lasts three seconds  expected game_over, got game_over
+[PASS] inventory not cleared early    expected 3, got 3
+[PASS] Game Over returns to stage select expected stage_select, got stage_select
+[PASS] inventory cleared after final delay expected 0, got 0
+[PASS] other items cleared after final delay expected 0, got 0
+[PASS] run no longer active           got false
+[PASS] new run restores three lives   expected 3, got 3
+[PASS] new run restores two retries   expected 2, got 2
+[PASS] new run inventory empty        expected 0, got 0
+[PASS] quit test reaches retry choice expected retry_wait, got retry_wait
+[PASS] Q ends run through Game Over   expected game_over, got game_over
+[PASS] Q preserves inventory until final display ends expected 3, got 3
+[PASS] Q returns to stage selector    expected stage_select, got stage_select
+[PASS] Q clears inventory             expected 0, got 0
+[SUMMARY] 127/127 PASS
+[RUNNER] Starting test: powerups
+[GAME] Reloading level from disk...
+[GAME] Reloading level from disk...
+[TEST] powerups
+[PASS] first cherry grants 30s        expected 30, got 30
+[PASS] pickup disappears into collected animation got true
+[PASS] one pickup cannot be collected repeatedly expected 0, got 0
+[PASS] extra cherries are stored      expected 2, got 2
+[PASS] extra pickups do not refresh active timer expected 17, got 17
+[PASS] using a cherry consumes exactly one expected 1, got 1
+[PASS] using a cherry refreshes to 30, not 47 expected 30, got 30
+[PASS] pickup after expiry preserves stored cherries expected 1, got 1
+[PASS] pickup after expiry activates immediately expected 30, got 30
+[PASS] no power means no projectile   expected nil, got nil
+[PASS] no projectile before release frame expected nil, got nil
+[PASS] throw animation shown          expected throw, got throw
+[PASS] release frame produces projectile got table: 0x015812f31ea0
+[PASS] projectile faces right         expected 1, got 1
+[PASS] one shot per throw             expected nil, got nil
+[PASS] holding C does not repeat throws expected nil, got nil
+[PASS] throw can happen while moving  got true
+[PASS] throw can happen while jumping got true
+[PASS] left facing projectile         expected -1, got -1
+[PASS] power expires at zero          expected 0, got 0
+[PASS] A with empty inventory has no effect got false
+[PASS] inventory supports other item IDs expected 1, got 1
+[PASS] one hit defeats dude_monster   got true
+[PASS] rock stops after first enemy dude_monster got nil
+[PASS] hit removes projectile dude_monster got true
+[PASS] dead enemy removed from physics dude_monster got false
+[PASS] dead enemy cannot hurt player dude_monster expected nil, got nil
+[PASS] death animation starts dude_monster expected death, got death
+[PASS] death animation advances dude_monster got true
+[PASS] death animation completes dude_monster got true
+[PASS] one hit defeats owlet_monster  got true
+[PASS] rock stops after first enemy owlet_monster got nil
+[PASS] hit removes projectile owlet_monster got true
+[PASS] dead enemy removed from physics owlet_monster got false
+[PASS] dead enemy cannot hurt player owlet_monster expected nil, got nil
+[PASS] death animation starts owlet_monster expected death, got death
+[PASS] death animation advances owlet_monster got true
+[PASS] death animation completes owlet_monster got true
+[PASS] wall destroys rock             got true
+[PASS] wall shields enemy behind it   got nil
+[PASS] rock stops at wall surface     expected 84, got 84
+[PASS] straight flight keeps height   expected 100, got 100
+[PASS] left rock travels left         expected 168, got 168
+[PASS] missed rocks expire            got true
+[PASS] demo loads five visual cherries expected 5, got 5
+[PASS] practice launch keeps normal stages separate expected 1, got 1
+[PASS] no initial inventory           expected 0, got 0
+[PASS] real overlap collects exported cherry expected 30, got 30
+[PASS] real pickup marked collected   got true
+[PASS] second mapped cherry enters inventory expected 1, got 1
+[PASS] A activates without pausing    expected 30, got 30
+[PASS] A does not pause game          got false
+[PASS] A consumed stored item during gameplay expected 0, got 0
+[PASS] keyboard repeat does not consume more expected 2, got 2
+[PASS] pause freezes power timer      expected 30, got 30
+[PASS] pause freezes pickup animations expected 0.3, got 0.3
+[PASS] A also works while paused      expected 1, got 1
+[PASS] inventory pause screen renders got true
+[PASS] real C input processed         nil
+[PASS] real throw creates one rock    expected 1, got 1
+[PASS] pause freezes projectile       expected 273.6, got 273.6
+[PASS] actual game projectile defeats mapped enemy got true
+[PASS] actual hit consumes projectile expected 0, got 0
+[PASS] actual game removes completed death animation expected 2, got 2
+[PASS] pit damage still removes a life expected 2, got 2
+[PASS] death removes active power     expected 0, got 0
+[PASS] death preserves carried cherries expected 1, got 1
+[PASS] death removes rocks            expected 0, got 0
+[PASS] respawn restores all cherry pickups expected 5, got 5
+[PASS] respawn resets pickup state    got false
+[PASS] respawn has no power           expected 0, got 0
+[PASS] reload preserves inventory     expected 2, got 2
+[PASS] reload restores pickups        expected 5, got 5
+[PASS] normal level loads current user-mapped cherries expected 1, got 1
+[PASS] continue preserves stored cherries into stage 2 expected 2, got 2
+[PASS] continue resets active power into stage 2 expected 0, got 0
+[PASS] inactive new-stage pickup activates 2 expected 30, got 30
+[PASS] activation keeps saved stock 2 expected 2, got 2
+[PASS] active new-stage pickup enters inventory 2 expected 3, got 3
+[PASS] extra pickup does not extend timer 2 expected 30, got 30
+[PASS] continue preserves stored cherries into stage 3 expected 3, got 3
+[PASS] continue resets active power into stage 3 expected 0, got 0
+[PASS] inactive new-stage pickup activates 3 expected 30, got 30
+[PASS] activation keeps saved stock 3 expected 3, got 3
+[PASS] active new-stage pickup enters inventory 3 expected 4, got 4
+[PASS] extra pickup does not extend timer 3 expected 30, got 30
+[PASS] continue preserves stored cherries into stage 4 expected 4, got 4
+[PASS] continue resets active power into stage 4 expected 0, got 0
+[PASS] inactive new-stage pickup activates 4 expected 30, got 30
+[PASS] activation keeps saved stock 4 expected 4, got 4
+[PASS] active new-stage pickup enters inventory 4 expected 5, got 5
+[PASS] extra pickup does not extend timer 4 expected 30, got 30
+[PASS] castle reached with accumulated stock expected 4, got 4
+[PASS] five stored cherries available in castle expected 5, got 5
+[PASS] saved cherry usable in castle  expected 30, got 30
+[PASS] castle activation consumes one saved cherry expected 4, got 4
+[PASS] changing levels through selector keeps inventory expected 4, got 4
+[PASS] explicit replay preserves run inventory expected 4, got 4
+[SUMMARY] 98/98 PASS
+[RUNNER] Starting test: pause
+[TEST] pause
+[PASS] selector does not pause        got false
+[PASS] Tab pauses active gameplay     got true
+[PASS] held key repeats do not toggle pause got true
+[PASS] player X freezes               expected 64, got 64
+[PASS] player Y freezes               expected 256, got 256
+[PASS] enemy freezes                  expected 2136, got 2136
+[PASS] moving platform freezes        expected 0, got 0
+[PASS] fire bar freezes               expected 0, got 0
+[PASS] crusher warning timer freezes  expected 0.2, got 0.2
+[PASS] crumbling countdown freezes    expected 0.4, got 0.4
+[PASS] lava animation freezes         expected 0, got 0
+[PASS] camera freezes                 expected 256, got 256
+[PASS] lives freeze                   expected 3, got 3
+[PASS] stage stays the same           expected 4, got 4
+[PASS] reload is ignored during pause expected table: 0x0158a13b7b00, got table: 0x0158a13b7b00
+[PASS] paused screen renders          got true
+[PASS] pause text is white            got true
+[PASS] pause text is horizontally centered expected 255.5000 ± 3.0000, got 256.5000
+[PASS] pause text is vertically centered expected 143.5000 ± 6.0000, got 144.5000
+[PASS] second Tab resumes             got false
+[PASS] resume keeps the same player   expected table: 0x0158a13b7b00, got table: 0x0158a13b7b00
+[PASS] resume does not reset position expected 64, got 64
+[PASS] resume erases pause overlay    expected 0, got 0
+[PASS] movement resumes               got true
+[PASS] jump held during pause does not cause a jump got true
+[PASS] hazard countdown resumes       got true
+[PASS] resume input checks run        nil
+[PASS] Tab ignores died               got false
+[PASS] Tab ignores game_over          got false
+[PASS] Tab ignores stage_finished     got false
+[PASS] fresh level clears pause       got false
+[SUMMARY] 31/31 PASS
+[RUNNER] Starting test: world1_narration
+[GAME] Reloading level from disk...
+[TEST] world1_narration
+[PASS] stage has contextual guidance 1.1 got true
+[PASS] calm text before mutation 1.1/welcome_and_move expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/welcome_and_move expected nil, got nil
+[PASS] calm text before mutation 1.1/learn_jump expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/learn_jump expected nil, got nil
+[PASS] calm text before mutation 1.1/first_cherry expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/first_cherry expected nil, got nil
+[PASS] calm text before mutation 1.1/learn_run expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/learn_run expected nil, got nil
+[PASS] position cue inside stage learn_run got true
+[PASS] calm text before mutation 1.1/first_spikes expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/first_spikes expected nil, got nil
+[PASS] position cue inside stage first_spikes got true
+[PASS] calm text before mutation 1.1/first_level_confidence expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/first_level_confidence expected nil, got nil
+[PASS] position cue inside stage first_level_confidence got true
+[PASS] greeting waits briefly 1.1     expected nil, got nil
+[PASS] game starts greeting 1.1       got table: 0x01589dd78790
+[PASS] greeting renders 1.1           got true
+[PASS] stage has contextual guidance 1.2 got true
+[PASS] calm text before mutation 1.2/timing_welcome expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/timing_welcome expected nil, got nil
+[PASS] calm text before mutation 1.2/wooden_platform_hint expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/wooden_platform_hint expected nil, got nil
+[PASS] position cue inside stage wooden_platform_hint got true
+[PASS] calm text before mutation 1.2/watch_the_rhythm expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/watch_the_rhythm expected nil, got nil
+[PASS] position cue inside stage watch_the_rhythm got true
+[PASS] calm text before mutation 1.2/timing_encouragement expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/timing_encouragement expected nil, got nil
+[PASS] position cue inside stage timing_encouragement got true
+[PASS] calm text before mutation 1.2/rhythm_closure expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/rhythm_closure expected nil, got nil
+[PASS] position cue inside stage rhythm_closure got true
+[PASS] greeting waits briefly 1.2     expected nil, got nil
+[PASS] game starts greeting 1.2       got table: 0x01589f1ad890
+[PASS] greeting renders 1.2           got true
+[PASS] stage has contextual guidance 1.3 got true
+[PASS] calm text before mutation 1.3/crusher_guidance expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/crusher_guidance expected nil, got nil
+[PASS] calm text before mutation 1.3/crumbling_platform_hint expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/crumbling_platform_hint expected nil, got nil
+[PASS] position cue inside stage crumbling_platform_hint got true
+[PASS] calm text before mutation 1.3/growing_independence expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/growing_independence expected nil, got nil
+[PASS] position cue inside stage growing_independence got true
+[PASS] calm text before mutation 1.3/take_the_lead expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/take_the_lead expected nil, got nil
+[PASS] position cue inside stage take_the_lead got true
+[PASS] greeting waits briefly 1.3     expected nil, got nil
+[PASS] game starts greeting 1.3       got table: 0x01589dd53ea0
+[PASS] greeting renders 1.3           got true
+[PASS] stage has contextual guidance 1.4 got true
+[PASS] calm text before mutation 1.4/castle_companion expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/castle_companion expected nil, got nil
+[PASS] calm text before mutation 1.4/stored_cherries_and_pause expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/stored_cherries_and_pause expected nil, got nil
+[PASS] position cue inside stage stored_cherries_and_pause got true
+[PASS] calm text before mutation 1.4/castle_confidence expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/castle_confidence expected nil, got nil
+[PASS] position cue inside stage castle_confidence got true
+[PASS] calm text before mutation 1.4/mask_dude_guidance expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/mask_dude_guidance expected nil, got nil
+[PASS] calm text before mutation 1.4/world_one_closure expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/world_one_closure expected nil, got nil
+[PASS] position cue inside stage world_one_closure got true
+[PASS] greeting waits briefly 1.4     expected nil, got nil
+[PASS] game starts greeting 1.4       got table: 0x015812f10320
+[PASS] greeting renders 1.4           got true
+[PASS] movement taught first          expected welcome_and_move, got welcome_and_move
+[PASS] jump can arm without passing first steps expected ready, got ready
+[PASS] one caption at a time          expected welcome_and_move, got welcome_and_move
+[PASS] jump follows greeting while player waits expected learn_jump, got learn_jump
+[PASS] delivered basics do not repeat on death expected nil, got nil
+[PASS] walking below high cherry does not claim pickup expected nil, got nil
+[PASS] approaching first cherry explains C expected first_cherry, got first_cherry
+[PASS] castle companion remains confident expected castle_companion, got castle_companion
+[PASS] offscreen boss is not announced expected nil, got nil
+[PASS] castle boss arms practical guidance expected pending, got pending
+[PASS] boss guidance gives player time to look expected castle_companion, got castle_companion
+[PASS] visible boss receives calm guidance expected mask_dude_guidance, got mask_dude_guidance
+[PASS] pause freezes tutorial         expected 0, got 0
+[PASS] R creates fresh tutorial       expected not table: 0x0158a141f148, got table: 0x0158985e4c30
+[PASS] R lets player read greeting again expected nil, got nil
+[SUMMARY] 84/84 PASS

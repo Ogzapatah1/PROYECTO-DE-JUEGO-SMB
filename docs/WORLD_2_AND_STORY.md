@@ -63,10 +63,12 @@ ending relies on observation. [Full Owlet plan](MUTATED_OWLET_PLAN.md).
 
 ## Narrator and longer arc
 
-**Approved follow-up direction: introduce the narrator in 1.1, not first in
-2.1.** This early tutorial/trust arc is planned; currently only 2.1 has dialogue.
+**The narrator is introduced in 1.1, before 2.1, and the conversations are now
+user-approved.** The user edited the text and confirmed that tutorials through
+1.4 build trust and the red/bold shaking warnings in 2.1 produce shared shock.
+Preserve the approved wording/pacing and current maps/behavior.
 
-| Stage | Planned narrator role |
+| Stage | Narrator role in the accepted conversations |
 | --- | --- |
 | 1.1 | Conventional, reassuring tutorial guide; teach movement/run/jump as needed |
 | 1.2 | Brief dependable guidance for hazards and timing |
@@ -77,7 +79,8 @@ ending relies on observation. [Full Owlet plan](MUTATED_OWLET_PLAN.md).
 Teach one action at a time shortly before it is useful, using short contextual
 lines rather than a control dump. Build trust through reliable practical help
 and small reactions; avoid premature ominous clues. Exact dialogue and trigger
-placements remain unchosen. Preserve accepted levels while adding narration.
+placements are now authored and user-approved. Preserve accepted levels and
+narration. See [narrator guide](NARRATOR.md).
 
 The existing 2.1 opening, "Well, it seems that you are getting used to this
 world...", becomes a continuation of that relationship. The role develops from
@@ -161,9 +164,8 @@ data. See [narrator guide](NARRATOR.md).
 
 ## Next session: early narrator, then 2.2–2.4 and the two mutations
 
-1. Introduce the narrator in **1.1**, teaching controls with context-sensitive
-   lines, then build trust and independence through **1.4**. Reuse existing
-   narrator data/triggers; exact scripts/locations need authoring and playtests.
+1. Preserve the accepted **1.1–1.4** trust arc and **2.1** shock. Before adding
+   richer enemy behavior, make small tested modularity improvements as planned.
 2. Preserve finished 2.1; outline mutated Owlet → normal interlude → castle boss.
 3. Prototype **mutated Owlet for 2.2** with the chosen warning/committed-charge/
    recovery cycle. Decide tuning, wall/cliff rules, HP, silhouette/size and art

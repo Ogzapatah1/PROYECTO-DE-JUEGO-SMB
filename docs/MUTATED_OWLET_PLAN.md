@@ -53,7 +53,8 @@ different response is possible. Do not expect the final non-attacking resolution
 to follow automatically from repeatedly rewarding attacks during recovery.
 
 The ultimate source is not automatically the 2.4 castle boss. Early tutorial
-narration in 1.1 and trust through 1.4 remain the first task next session.
+narration in 1.1 and trust through 1.4 are now implemented and user-approved,
+alongside the shared shock in 2.1. Preserve them during modularity cleanup.
 Then plan 2.2–2.4, retaining normal 2.3 and the second-mutation Dude boss in 2.4.
 
 [Story/progression](WORLD_2_AND_STORY.md), [handoff](SESSION.md),

@@ -684,3 +684,39 @@ not by itself teach the final alternative: introduce clear opportunities/cues
 for restraint later. The ultimate source is not automatically the 2.4 boss.
 First next-session task remains narrator in 1.1/trust through 1.4. No gameplay,
 art or new tests in this documentation update.
+
+## #037 — World 1 narrator first pass before refactoring
+
+**Status:** implemented in dialogue configuration; awaiting user playtest.
+
+User requested the early narrator arc **before refactoring**. Added 20 calm
+white captions across 1.1–1.4: arrows/X/held jump, high-cherry/C, Z, spikes;
+fire-bar/platform timing; crusher/crumbling guidance and independence; castle/
+lava reassurance, stored cherries/A/Tab, calm Mask Dude guidance and closure.
+No early corruption hints/red shake; 2.1's three lines remain unchanged.
+
+Greetings delay 0.25s. Jump instruction uses time because steps are beside
+spawn; high cherry uses a region; other cues use map positions/visibility.
+Existing queues/priorities and R/pause/respawn handling are reused. Pacing is
+tunable after playtest. No refactor: main.lua, narrator.lua, enemy/player code
+and maps match saved checkpoint 81bf4aa. Full **1565/1565 in 33 suites**, including
+84 new tutorial checks, stderr empty; opening previews inspected. Current edits
+are local/uncommitted. [Guide](NARRATOR.md).
+
+## #038 — User accepts edited narrator arc and shared shock; new checkpoint
+
+**Status:** user-approved conversations, saved with HUD cleanup before refactoring.
+
+User revised text, removed two optional lines and moved the castle closure
+trigger, then confirmed conversations work: listening/trust through 1.1–1.4
+and red/bold shaking text in 2.1 produce shared surprise. Preserve current
+wording/pacing: 18 World 1 entries and three in 2.1. Fixed triggerc typo only.
+
+HUD: right stage → lives → continues → active-only rocks; left controls/camera.
+Removed position/velocity/grounded/animation. No refactor, narrator-engine,
+enemy or map changes. Tutorial checks permit author-selected dialogue counts.
+
+Fresh **1559/1559 in 33 suites**, stderr empty, including 78 tutorial checks.
+Fewer checks follow intentional line removals. User requested a GitHub push;
+snapshot tag checkpoint-narrator-accepted; old 81bf4aa checkpoint retained.
+[Snapshot](CHECKPOINT_NARRATOR_ACCEPTED.md), [handoff](SESSION.md).

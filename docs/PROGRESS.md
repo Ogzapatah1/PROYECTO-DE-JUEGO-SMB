@@ -1,8 +1,9 @@
 # Project progress — Session 3 closed
 
 Closed **December 29, 2026**. **2.1 is finished and accepted.** Mutation starts
-there after World 1 establishes cute-game expectations. **Next first introduce
-the narrator/tutorial in 1.1 and build trust through 1.4**, then **plan 2.2–2.4**,
+there after World 1 establishes cute-game expectations. **Narrator/tutorial
+dialogue across 1.1–1.4 and 2.1's shared shock are now user-approved**. Next
+modularity cleanup before richer enemy behavior, then **plan 2.2–2.4**,
 **mutated Owlet for 2.2**, **second-mutation Dude boss for castle 2.4**.
 **2.3 returns to normal**. [Story plan](WORLD_2_AND_STORY.md).
 
@@ -44,11 +45,12 @@ now include Parasite Dude.
 
 ## Next session
 
-- [ ] Introduce a conventional, reassuring narrator in **1.1**, teaching controls
-  one action at a time near relevant encounters; early dialogue is not yet implemented.
-- [ ] Build dependable guidance, encouragement and increasing independence
-  through **1.2–1.4**, making the shock in 2.1 shared with a trusted companion.
-- [ ] Author/test exact lines and triggers while preserving accepted layouts.
+- [x] Author 1.1 control hints and 1.2–1.4 guidance/trust using existing narrator
+  configuration, before refactoring. Preserve engine/maps and 2.1 dialogue.
+- [x] Check timing/triggers, pause/replay and renders; full 1565/1565 in 33 suites.
+- [x] User edited and accepted the conversations/trust arc and mutation shock;
+  preserve current wording, selected lines and timing. Full 1559/1559 in 33 suites.
+- [ ] Make small tested modularity improvements while preserving accepted systems.
 - [ ] Plan pacing/layout roles for **2.2–2.4**.
 - [ ] Prototype mutated Owlet's chosen warning → committed charge → recovery
   cycle; tune it before full art/animation investment. [Plan](MUTATED_OWLET_PLAN.md).
@@ -84,6 +86,15 @@ art and retry rules open. Other backlog: sound effects, score/collectibles,
 optional 1.3/UI tuning, SceneManager when needed and a deliberate commit review.
 
 ## Verification at close
+
+Latest accepted-conversation run: **1559/1559 across 33 suites**, stderr empty.
+Source: Tests Results/narrator_accepted_full_stdout.txt. New snapshot/tag:
+checkpoint-narrator-accepted. Earlier first-pass and closeout totals follow.
+
+Post-checkpoint World 1 dialogue run: **1565/1565, 33 suites** (84 tutorial
+checks), stderr empty. Source: Tests Results/world1_narration_full_stdout.txt.
+Engine/map files match the saved checkpoint; current narration additions are
+local/uncommitted. Historical closeout results follow:
 
 Last full run: **1473/1473, 32 suites**, before final second-wave narration.
 Latest affected run afterward: **229/229**, narrator 48 + Parasite Dude 69 +

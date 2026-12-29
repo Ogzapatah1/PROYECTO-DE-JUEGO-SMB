@@ -1,0 +1,344 @@
+[DISPATCHER] Tests requested: world1_narration, narrator, pause, levels, stage_select
+[RUNNER] Starting test: world1_narration
+[GAME] Reloading level from disk...
+[TEST] world1_narration
+[PASS] stage has contextual guidance 1.1 got true
+[PASS] calm text before mutation 1.1/welcome_and_move expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/welcome_and_move expected nil, got nil
+[PASS] calm text before mutation 1.1/learn_jump expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/learn_jump expected nil, got nil
+[PASS] calm text before mutation 1.1/first_cherry expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/first_cherry expected nil, got nil
+[PASS] calm text before mutation 1.1/learn_run expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/learn_run expected nil, got nil
+[PASS] position cue inside stage learn_run got true
+[PASS] calm text before mutation 1.1/first_spikes expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/first_spikes expected nil, got nil
+[PASS] position cue inside stage first_spikes got true
+[PASS] calm text before mutation 1.1/first_level_confidence expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/first_level_confidence expected nil, got nil
+[PASS] position cue inside stage first_level_confidence got true
+[PASS] greeting waits briefly 1.1     expected nil, got nil
+[PASS] game starts greeting 1.1       got table: 0x015d0ec14af0
+[PASS] greeting renders 1.1           got true
+[PASS] stage has contextual guidance 1.2 got true
+[PASS] calm text before mutation 1.2/timing_welcome expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/timing_welcome expected nil, got nil
+[PASS] calm text before mutation 1.2/wooden_platform_hint expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/wooden_platform_hint expected nil, got nil
+[PASS] position cue inside stage wooden_platform_hint got true
+[PASS] calm text before mutation 1.2/watch_the_rhythm expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/watch_the_rhythm expected nil, got nil
+[PASS] position cue inside stage watch_the_rhythm got true
+[PASS] calm text before mutation 1.2/timing_encouragement expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/timing_encouragement expected nil, got nil
+[PASS] position cue inside stage timing_encouragement got true
+[PASS] calm text before mutation 1.2/rhythm_closure expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/rhythm_closure expected nil, got nil
+[PASS] position cue inside stage rhythm_closure got true
+[PASS] greeting waits briefly 1.2     expected nil, got nil
+[PASS] game starts greeting 1.2       got table: 0x015d984ef2f8
+[PASS] greeting renders 1.2           got true
+[PASS] stage has contextual guidance 1.3 got true
+[PASS] calm text before mutation 1.3/crusher_guidance expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/crusher_guidance expected nil, got nil
+[PASS] calm text before mutation 1.3/crumbling_platform_hint expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/crumbling_platform_hint expected nil, got nil
+[PASS] position cue inside stage crumbling_platform_hint got true
+[PASS] calm text before mutation 1.3/growing_independence expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/growing_independence expected nil, got nil
+[PASS] position cue inside stage growing_independence got true
+[PASS] calm text before mutation 1.3/take_the_lead expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/take_the_lead expected nil, got nil
+[PASS] position cue inside stage take_the_lead got true
+[PASS] greeting waits briefly 1.3     expected nil, got nil
+[PASS] game starts greeting 1.3       got table: 0x015d985c89c8
+[PASS] greeting renders 1.3           got true
+[PASS] stage has contextual guidance 1.4 got true
+[PASS] calm text before mutation 1.4/castle_companion expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/castle_companion expected nil, got nil
+[PASS] calm text before mutation 1.4/stored_cherries_and_pause expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/stored_cherries_and_pause expected nil, got nil
+[PASS] position cue inside stage stored_cherries_and_pause got true
+[PASS] calm text before mutation 1.4/castle_confidence expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/castle_confidence expected nil, got nil
+[PASS] position cue inside stage castle_confidence got true
+[PASS] calm text before mutation 1.4/mask_dude_guidance expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/mask_dude_guidance expected nil, got nil
+[PASS] calm text before mutation 1.4/world_one_closure expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/world_one_closure expected nil, got nil
+[PASS] position cue inside stage world_one_closure got true
+[PASS] greeting waits briefly 1.4     expected nil, got nil
+[PASS] game starts greeting 1.4       got table: 0x015d984e8998
+[PASS] greeting renders 1.4           got true
+[PASS] movement taught first          expected welcome_and_move, got welcome_and_move
+[PASS] jump can arm without passing first steps expected ready, got ready
+[PASS] one caption at a time          expected welcome_and_move, got welcome_and_move
+[PASS] jump follows greeting while player waits expected learn_jump, got learn_jump
+[PASS] delivered basics do not repeat on death expected nil, got nil
+[PASS] walking below high cherry does not claim pickup expected nil, got nil
+[PASS] approaching first cherry explains C expected first_cherry, got first_cherry
+[PASS] castle companion remains confident expected castle_companion, got castle_companion
+[PASS] offscreen boss is not announced expected nil, got nil
+[PASS] castle boss arms practical guidance expected pending, got pending
+[PASS] boss guidance gives player time to look expected castle_companion, got castle_companion
+[PASS] visible boss receives calm guidance expected mask_dude_guidance, got mask_dude_guidance
+[PASS] pause freezes tutorial         expected 0, got 0
+[PASS] R creates fresh tutorial       expected not table: 0x015d937e2530, got table: 0x015d99612710
+[PASS] R lets player read greeting again expected nil, got nil
+[SUMMARY] 84/84 PASS
+[RUNNER] Starting test: narrator
+[GAME] Reloading level from disk...
+[TEST] narrator
+[PASS] level 2.1 has three authored lines expected 3, got 3
+[PASS] unconfigured levels have no unexpected text expected 0, got 0
+[PASS] intro waits for its delay      expected nil, got nil
+[PASS] intro does not appear early    expected nil, got nil
+[PASS] intro appears                  expected getting_used_to_world, got getting_used_to_world
+[PASS] intro expires                  expected nil, got nil
+[PASS] offscreen activated mutant does not trigger expected nil, got nil
+[PASS] mutant vertically outside view does not trigger expected nil, got nil
+[PASS] dead creature does not trigger expected nil, got nil
+[PASS] visible mutant arms warning    expected pending, got pending
+[PASS] player sees creature before warning expected nil, got nil
+[PASS] warning appears after delay    expected unexpected_mutant, got unexpected_mutant
+[PASS] warning is bold                got true
+[PASS] warning is red                 got true
+[PASS] shake is at most one logical pixel got true
+[PASS] horizontal shake settles       expected 0, got 0
+[PASS] vertical shake settles         expected 0, got 0
+[PASS] warning expires                expected nil, got nil
+[PASS] later mutants do not repeat surprise expected nil, got nil
+[PASS] ordinary respawn does not replay delivered lines expected nil, got nil
+[PASS] first wave cannot arm second warning expected nil, got nil
+[PASS] chasing first-wave mutant is not wave two expected nil, got nil
+[PASS] visible second-wave creature arms new line expected pending, got pending
+[PASS] second warning keeps the reveal delay expected nil, got nil
+[PASS] second wave displays requested wording expected There is something seriously wrong here..., got There is something seriously wrong here...
+[PASS] second warning uses red bold styling got true
+[PASS] second warning uses same shake strength expected 1, got 1
+[PASS] second creature in wave does not repeat line expected nil, got nil
+[PASS] warning overrides intro if encountered early expected unexpected_mutant, got unexpected_mutant
+[PASS] death cancels unseen warning timer expected nil, got nil
+[PASS] warning can trigger on next encounter if never delivered expected unexpected_mutant, got unexpected_mutant
+[PASS] custom trigger initially waits: player_x expected nil, got nil
+[PASS] custom trigger fires: player_x expected custom, got custom
+[PASS] custom trigger initially waits: region expected nil, got nil
+[PASS] custom trigger fires: region   expected custom, got custom
+[PASS] custom trigger initially waits: time expected nil, got nil
+[PASS] custom trigger fires: time     expected custom, got custom
+[PASS] game update delivers intro     expected getting_used_to_world, got getting_used_to_world
+[PASS] intro draws                    got true
+[PASS] pause freezes caption lifetime expected 0, got 0
+[PASS] pause freezes all narration timers expected 0.66, got 0.66
+[PASS] actual viewport arms warning   expected pending, got pending
+[PASS] live warning supersedes intro  expected unexpected_mutant, got unexpected_mutant
+[PASS] red warning draws              got true
+[PASS] render includes visible red warning text got true
+[PASS] R reload resets narrator instance expected not table: 0x015d0c8491e0, got table: 0x015d9b6c8750
+[PASS] R reload allows first encounter again expected nil, got nil
+[PASS] changing stage replaces warnings with tutorial expected welcome_and_move, got welcome_and_move
+[SUMMARY] 48/48 PASS
+[RUNNER] Starting test: pause
+[TEST] pause
+[PASS] selector does not pause        got false
+[PASS] Tab pauses active gameplay     got true
+[PASS] held key repeats do not toggle pause got true
+[PASS] player X freezes               expected 64, got 64
+[PASS] player Y freezes               expected 256, got 256
+[PASS] enemy freezes                  expected 2136, got 2136
+[PASS] moving platform freezes        expected 0, got 0
+[PASS] fire bar freezes               expected 0, got 0
+[PASS] crusher warning timer freezes  expected 0.2, got 0.2
+[PASS] crumbling countdown freezes    expected 0.4, got 0.4
+[PASS] lava animation freezes         expected 0, got 0
+[PASS] camera freezes                 expected 256, got 256
+[PASS] lives freeze                   expected 3, got 3
+[PASS] stage stays the same           expected 4, got 4
+[PASS] reload is ignored during pause expected table: 0x015d99602c28, got table: 0x015d99602c28
+[PASS] paused screen renders          got true
+[PASS] pause text is white            got true
+[PASS] pause text is horizontally centered expected 255.5000 ± 3.0000, got 256.5000
+[PASS] pause text is vertically centered expected 143.5000 ± 6.0000, got 144.5000
+[PASS] second Tab resumes             got false
+[PASS] resume keeps the same player   expected table: 0x015d99602c28, got table: 0x015d99602c28
+[PASS] resume does not reset position expected 64, got 64
+[PASS] resume erases pause overlay    expected 0, got 0
+[PASS] movement resumes               got true
+[PASS] jump held during pause does not cause a jump got true
+[PASS] hazard countdown resumes       got true
+[PASS] resume input checks run        nil
+[PASS] Tab ignores died               got false
+[PASS] Tab ignores game_over          got false
+[PASS] Tab ignores stage_finished     got false
+[PASS] fresh level clears pause       got false
+[SUMMARY] 31/31 PASS
+[RUNNER] Starting test: levels
+[GAME] Repeating level...
+[GAME] Reloading level from disk...
+[TEST] levels
+[PASS] level 1.1 can finish           expected stage_finished, got stage_finished
+[PASS] continue loads level 1.2       expected 2, got 2
+[PASS] next level starts playing      expected playing, got playing
+[PASS] continuing carries remaining lives expected 2, got 2
+[PASS] level 1.2 has firebars         got true
+[PASS] one firebar per Tiled point    expected 13, got 13
+[PASS] Tiled length 1                 expected 6, got 6
+[PASS] Tiled speed 1                  expected 60, got 60
+[PASS] Tiled direction 1              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 2                 expected 6, got 6
+[PASS] Tiled speed 2                  expected 60, got 60
+[PASS] Tiled direction 2              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 3                 expected 6, got 6
+[PASS] Tiled speed 3                  expected 60, got 60
+[PASS] Tiled direction 3              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 4                 expected 5, got 5
+[PASS] Tiled speed 4                  expected 60, got 60
+[PASS] Tiled direction 4              expected clockwise, got clockwise
+[PASS] Tiled length 5                 expected 6, got 6
+[PASS] Tiled speed 5                  expected 60, got 60
+[PASS] Tiled direction 5              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 6                 expected 6, got 6
+[PASS] Tiled speed 6                  expected 60, got 60
+[PASS] Tiled direction 6              expected clockwise, got clockwise
+[PASS] Tiled length 7                 expected 6, got 6
+[PASS] Tiled speed 7                  expected 60, got 60
+[PASS] Tiled direction 7              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 8                 expected 6, got 6
+[PASS] Tiled speed 8                  expected 60, got 60
+[PASS] Tiled direction 8              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 9                 expected 3, got 3
+[PASS] Tiled speed 9                  expected 45, got 45
+[PASS] Tiled direction 9              expected clockwise, got clockwise
+[PASS] Tiled length 10                expected 6, got 6
+[PASS] Tiled speed 10                 expected 60, got 60
+[PASS] Tiled direction 10             expected counterclockwise, got counterclockwise
+[PASS] Tiled length 11                expected 4, got 4
+[PASS] Tiled speed 11                 expected 45, got 45
+[PASS] Tiled direction 11             expected counterclockwise, got counterclockwise
+[PASS] Tiled length 12                expected 6, got 6
+[PASS] Tiled speed 12                 expected 60, got 60
+[PASS] Tiled direction 12             expected counterclockwise, got counterclockwise
+[PASS] Tiled length 13                expected 6, got 6
+[PASS] Tiled speed 13                 expected 60, got 60
+[PASS] Tiled direction 13             expected counterclockwise, got counterclockwise
+[PASS] fire contact opens death screen expected died, got died
+[PASS] fire contact removes one life  expected 1, got 1
+[PASS] death countdown remains two seconds expected died, got died
+[PASS] waiting cannot remove extra lives expected 1, got 1
+[PASS] fire death returns to same level expected 2, got 2
+[PASS] fire death respawns            expected playing, got playing
+[PASS] firebar resets on respawn      expected 1.5708 ± 0.0010, got 1.5708
+[PASS] last-life fire contact offers retry expected retry_wait, got retry_wait
+[PASS] retry stays on level 1.2       expected 2, got 2
+[PASS] retry grants three lives       expected 3, got 3
+[PASS] level 1.2 respawn X            expected 64, got 64
+[PASS] level 1.2 respawn Y            expected 256, got 256
+[PASS] level 1.2 renders              nil
+[PASS] replay keeps level 1.2         expected 2, got 2
+[PASS] replay returns to play         expected playing, got playing
+[PASS] continue loads level 1.3       expected 3, got 3
+[PASS] level 1.3 starts playing       expected playing, got playing
+[PASS] continuing into 1.3 carries lives expected 3, got 3
+[PASS] continue loads castle 1.4      expected 4, got 4
+[PASS] castle starts playing          expected playing, got playing
+[PASS] continuing to castle carries lives expected 3, got 3
+[PASS] continue from castle loads 2.1 expected 5, got 5
+[PASS] 2.1 starts playing             expected playing, got playing
+[PASS] continuing into World 2 carries lives expected 3, got 3
+[PASS] continue after final level reports end expected no_more_stages, got no_more_stages
+[PASS] no-more-stages countdown is three seconds expected 3, got 3
+[PASS] no-more-stages does not quit early expected 0, got 0
+[PASS] no-more-stages quits after three seconds expected 1, got 1
+[PASS] no-more-stages countdown runs  nil
+[PASS] quit still available           expected ending, got ending
+[PASS] quit countdown is three seconds expected 3, got 3
+[PASS] quit does not quit early       expected 0, got 0
+[PASS] quit quits after three seconds expected 1, got 1
+[PASS] quit countdown runs            nil
+[PASS] direct level 1.2 launch        expected 2, got 2
+[PASS] completed stage returns to selector 1 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 1 expected 1, got 1
+[PASS] selector pauses completed world 1 expected 2496, got 2496
+[PASS] returned selector renders 1    got true
+[PASS] selector starts other stage 1  expected 2, got 2
+[PASS] selected stage starts playing 1 expected playing, got playing
+[PASS] selected stage preserves remaining lives 1 expected 1, got 1
+[PASS] selected stage rebuilds player 1 got true
+[PASS] completed stage returns to selector 2 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 2 expected 2, got 2
+[PASS] selector pauses completed world 2 expected 5056, got 5056
+[PASS] returned selector renders 2    got true
+[PASS] selector starts other stage 2  expected 1, got 1
+[PASS] selected stage starts playing 2 expected playing, got playing
+[PASS] selected stage preserves remaining lives 2 expected 1, got 1
+[PASS] selected stage rebuilds player 2 got true
+[PASS] completed stage returns to selector 3 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 3 expected 3, got 3
+[PASS] selector pauses completed world 3 expected 4736, got 4736
+[PASS] returned selector renders 3    got true
+[PASS] selector starts other stage 3  expected 2, got 2
+[PASS] selected stage starts playing 3 expected playing, got playing
+[PASS] selected stage preserves remaining lives 3 expected 1, got 1
+[PASS] selected stage rebuilds player 3 got true
+[PASS] completed stage returns to selector 4 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 4 expected 4, got 4
+[PASS] selector pauses completed world 4 expected 4032, got 4032
+[PASS] returned selector renders 4    got true
+[PASS] selector starts other stage 4  expected 3, got 3
+[PASS] selected stage starts playing 4 expected playing, got playing
+[PASS] selected stage preserves remaining lives 4 expected 1, got 1
+[PASS] selected stage rebuilds player 4 got true
+[PASS] test restores level 1.1        expected 1, got 1
+[SUMMARY] 113/113 PASS
+[RUNNER] Starting test: stage_select
+[TEST] stage_select
+[PASS] stage selector module loads    table: 0x015d937543c0
+[PASS] selection starts at first box  expected 1, got 1
+[PASS] right selects level 1.2        expected 2, got 2
+[PASS] Z chooses available level      expected 2, got 2
+[PASS] empty box can be highlighted   expected 3, got 3
+[PASS] empty box cannot start with z  expected nil, got nil
+[PASS] empty box cannot start with x  expected nil, got nil
+[PASS] empty box cannot start with c  expected nil, got nil
+[PASS] down moves four cards to next row expected 7, got 7
+[PASS] navigation stays inside bottom-right expected 12, got 12
+[PASS] left and up follow four-column grid expected 7, got 7
+[PASS] navigation stays inside top-left expected 1, got 1
+[PASS] available level starts with z  expected 1, got 1
+[PASS] available level starts with x  expected 1, got 1
+[PASS] available level starts with c  expected 1, got 1
+[PASS] ordinary launch opens selector expected stage_select, got stage_select
+[PASS] menu does not simulate a level expected stage_select, got stage_select
+[PASS] selector renders without a loaded level nil
+[PASS] fourth stage is a castle       got true
+[PASS] future fourth stage is a castle got true
+[PASS] ordinary stage is not a castle got false
+[PASS] available box 1 has white label got true
+[PASS] available box 2 has white label got true
+[PASS] available box 3 has white label got true
+[PASS] castle 1.4 label is red        got true
+[PASS] castle label is not white      expected 0, got 0
+[PASS] available box 5 has white label got true
+[PASS] unused box 6 stays black       expected 0, got 0
+[PASS] unused box 7 stays black       expected 0, got 0
+[PASS] unused box 8 stays black       expected 0, got 0
+[PASS] unused box 9 stays black       expected 0, got 0
+[PASS] unused box 10 stays black      expected 0, got 0
+[PASS] unused box 11 stays black      expected 0, got 0
+[PASS] unused box 12 stays black      expected 0, got 0
+[PASS] X starts chosen stage          expected playing, got playing
+[PASS] chosen stage is 1.2            expected 2, got 2
+[PASS] menu start restores three lives expected 3, got 3
+[PASS] third card starts level 1.3    expected 3, got 3
+[PASS] level 1.3 starts from selector expected playing, got playing
+[PASS] fourth card starts castle 1.4  expected 4, got 4
+[PASS] castle starts from selector    expected playing, got playing
+[PASS] main loop rejects empty slot   expected stage_select, got stage_select
+[PASS] C also starts chosen stage     expected 2, got 2
+[PASS] X starts first stage           expected 1, got 1
+[PASS] held start X does not trigger jump got true
+[PASS] held-key start path succeeds   nil
+[PASS] direct launch still bypasses selector expected playing, got playing
+[PASS] direct launch still chooses 1.2 expected 2, got 2
+[SUMMARY] 48/48 PASS

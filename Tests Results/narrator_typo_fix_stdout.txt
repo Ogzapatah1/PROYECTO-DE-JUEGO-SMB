@@ -1,0 +1,53 @@
+[DISPATCHER] Tests requested: narrator
+[RUNNER] Starting test: narrator
+[GAME] Reloading level from disk...
+[TEST] narrator
+[PASS] level 2.1 has three authored lines expected 3, got 3
+[PASS] unconfigured levels have no unexpected text expected 0, got 0
+[PASS] intro waits for its delay      expected nil, got nil
+[PASS] intro does not appear early    expected nil, got nil
+[PASS] intro appears                  expected getting_used_to_world, got getting_used_to_world
+[PASS] intro expires                  expected nil, got nil
+[PASS] offscreen activated mutant does not trigger expected nil, got nil
+[PASS] mutant vertically outside view does not trigger expected nil, got nil
+[PASS] dead creature does not trigger expected nil, got nil
+[PASS] visible mutant arms warning    expected pending, got pending
+[PASS] player sees creature before warning expected nil, got nil
+[PASS] warning appears after delay    expected unexpected_mutant, got unexpected_mutant
+[PASS] warning is bold                got true
+[PASS] warning is red                 got true
+[PASS] shake is at most one logical pixel got true
+[PASS] horizontal shake settles       expected 0, got 0
+[PASS] vertical shake settles         expected 0, got 0
+[PASS] warning expires                expected nil, got nil
+[PASS] later mutants do not repeat surprise expected nil, got nil
+[PASS] ordinary respawn does not replay delivered lines expected nil, got nil
+[PASS] first wave cannot arm second warning expected nil, got nil
+[PASS] chasing first-wave mutant is not wave two expected nil, got nil
+[PASS] visible second-wave creature arms new line expected pending, got pending
+[PASS] second warning keeps the reveal delay expected nil, got nil
+[PASS] second wave displays requested wording expected There is something seriously wrong here..., got There is something seriously wrong here...
+[PASS] second warning uses red bold styling got true
+[PASS] second warning uses same shake strength expected 1, got 1
+[PASS] second creature in wave does not repeat line expected nil, got nil
+[PASS] warning overrides intro if encountered early expected unexpected_mutant, got unexpected_mutant
+[PASS] death cancels unseen warning timer expected nil, got nil
+[PASS] warning can trigger on next encounter if never delivered expected unexpected_mutant, got unexpected_mutant
+[PASS] custom trigger initially waits: player_x expected nil, got nil
+[PASS] custom trigger fires: player_x expected custom, got custom
+[PASS] custom trigger initially waits: region expected nil, got nil
+[PASS] custom trigger fires: region   expected custom, got custom
+[PASS] custom trigger initially waits: time expected nil, got nil
+[PASS] custom trigger fires: time     expected custom, got custom
+[PASS] game update delivers intro     expected getting_used_to_world, got getting_used_to_world
+[PASS] intro draws                    got true
+[PASS] pause freezes caption lifetime expected 0, got 0
+[PASS] pause freezes all narration timers expected 0.66, got 0.66
+[PASS] actual viewport arms warning   expected pending, got pending
+[PASS] live warning supersedes intro  expected unexpected_mutant, got unexpected_mutant
+[PASS] red warning draws              got true
+[PASS] render includes visible red warning text got true
+[PASS] R reload resets narrator instance expected not table: 0x022744d0c0a0, got table: 0x022745dbd8c0
+[PASS] R reload allows first encounter again expected nil, got nil
+[PASS] changing stage replaces warnings with tutorial expected welcome_and_move, got welcome_and_move
+[SUMMARY] 48/48 PASS

@@ -1,10 +1,10 @@
 # Automated selftests
 
-Session 3 adds `parasite_dude` and `narrator`. Include both alongside the 30
-suites listed below to run all 32 current suites. Last full run: **1473/1473**,
-before second-wave narration. Latest affected run afterward: **229/229** in
-narrator (48), Parasite Dude (69), Mask Dude (81), pause (31). Separate runs;
-no fresh game tests for Session 3's documentation-only close.
+The project now has **33 suites**, including `parasite_dude`, `narrator` and
+`world1_narration`. Latest full run with accepted conversations/HUD: **1559/1559**,
+including 78 World 1 checks; stderr empty. Report:
+`Tests Results/narrator_accepted_full_stdout.txt`. Optional dialogue removals
+explain the change from the first 1565 run; earlier results are historical.
 See [Parasite Dude](../../docs/PARASITE_DUDE.md) and
 [narrator](../../docs/NARRATOR.md) for focused commands and preview options.
 
@@ -21,7 +21,7 @@ Run commands from the game folder. Tests execute through LÖVE, including its gr
 All suites:
 
 ~~~powershell
-& 'C:\Program Files\LOVE\lovec.exe' . --test=narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
+& 'C:\Program Files\LOVE\lovec.exe' . --test=world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
 ~~~
 
 Selected suites:
@@ -41,13 +41,14 @@ Direct gameplay launch (bypasses the selector):
 
 ## Suite inventory
 
-All 32 suites are listed in the complete command above. Report counts vary with
+All 33 suites are listed in the complete command above. Report counts vary with
 map edits and feature changes; do not add separately dated reports into a claimed
 fresh full run. At close the latest affected counts are powerups **98** and retries
 **127**. Mask Dude has **81** checks including five-hit damage and rendered bars.
 
 | Suite | Test module |
 | --- | --- |
+| world1_narration | [test_world1_narration.lua](test_world1_narration.lua) |
 | narrator | [test_narrator.lua](test_narrator.lua) |
 | parasite_dude | [test_parasite_dude.lua](test_parasite_dude.lua) |
 | retries | [test_retries.lua](test_retries.lua) |

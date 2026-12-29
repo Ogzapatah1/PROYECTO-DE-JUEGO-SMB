@@ -1,0 +1,27 @@
+[DISPATCHER] Tests requested: display
+[RUNNER] Starting test: display
+[TEST] display
+[PASS] window width at 2.5x           expected 1280, got 1280
+[PASS] window height at 2.5x          expected 720, got 720
+[PASS] logical display module loads   table: 0x01e4cd48e578
+[PASS] logical width preserved        expected 512, got 512
+[PASS] logical height preserved       expected 288, got 288
+[PASS] render canvas width            expected 512, got 512
+[PASS] render canvas height           expected 288, got 288
+[PASS] pixel scaling min filter       expected nearest, got nearest
+[PASS] pixel scaling mag filter       expected nearest, got nearest
+[PASS] STI canvas keeps logical width expected 512, got 512
+[PASS] STI canvas keeps logical height expected 288, got 288
+[PASS] camera left limit is unchanged expected 256, got 256
+[PASS] camera top limit is unchanged  expected 144, got 144
+[PASS] camera centers at logical X    expected 256, got 256
+[PASS] camera centers at logical Y    expected 144, got 144
+[PASS] camera right limit is unchanged expected 2304, got 2304
+[PASS] camera bottom limit is unchanged expected 208, got 208
+[PASS] drawing restores previous canvas expected Canvas: 0x01e4cf90b970, got Canvas: 0x01e4cf90b970
+[PASS] nearest 2.5x samples at 10,10  got true
+[PASS] nearest 2.5x samples at 16,30  got true
+[PASS] nearest 2.5x samples at 100,100 got true
+[PASS] nearest 2.5x samples at 250,200 got true
+[PASS] nearest 2.5x samples at 511,287 got true
+[SUMMARY] 23/23 PASS

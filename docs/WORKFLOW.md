@@ -11,7 +11,7 @@
 - `docs/NARRATOR.md`: mensajes, condiciones, delays y dos oleadas; datos editables con Save/R.
 - `docs/ANIMATION_LEARNING_PLAN.md`: aprendizaje de apoyo para pixel art/animación de monstruos y escenarios más grandes; no bloquea iniciar mundo 2.
 - `docs/PROGRESS.md`: progreso actual y backlog; las versiones previas están en `docs/archive`.
-- `src/selftest/TESTING.md`: lista/comando de las 32 suites; distinguir último full de tests afectados posteriores.
+- `src/selftest/TESTING.md`: lista/comando de las 33 suites; distinguir último full de tests afectados posteriores.
 - Actualizar las guías de cada feature cuando cambien sus valores; no acumular parches contradictorios al comienzo del README.
 - Registrar al cerrar qué probó el usuario y qué solo fue comprobado automáticamente. El cierre de documentación no implica commit/push.
 

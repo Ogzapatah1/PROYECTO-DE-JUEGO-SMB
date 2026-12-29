@@ -1,5 +1,19 @@
 # Test results and render previews
 
+**Latest accepted-conversation/HUD run: 1559/1559 across 33 suites**, stderr
+empty. Report: narrator_accepted_full_stdout.txt. User confirmed trust through
+World 1 and shared shock in 2.1 after their edits. Tutorial has 78 checks;
+optional line removals explain the change from 1565. Snapshot tag:
+checkpoint-narrator-accepted. Historical results follow.
+
+**Earlier first-pass run: 1565/1565 across 33 suites**, including
+84 tutorial checks. Report: world1_narration_full_stdout.txt; stderr empty.
+Opening previews narrator_1_1_preview.png, narrator_1_3_preview.png and
+narrator_1_4_preview.png were inspected; user acceptance came afterward.
+At that pass engine/maps matched checkpoint-session3-before-refactor; no refactor.
+That saved checkpoint passed 1481/1481 across 32 suites. Earlier results below
+are separate historical runs.
+
 At **Session 3 close, December 29, 2026**:
 
 - Last full implementation run: **1473/1473 across 32 suites**, before the

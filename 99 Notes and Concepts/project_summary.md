@@ -45,11 +45,11 @@ The game uses bump, anim8, STI, custom camera and 512×288 → 1280×720 renderi
 
 ## Next session
 
-First **introduce the narrator in 1.1** to teach controls contextually, then
-build trust through **1.2–1.4** using dependable guidance/encouragement. The
-player knows the narrator before they share the mutation shock in 2.1. Early
-dialogue/trigger details are unchosen and not implemented; only 2.1 has lines.
-Preserve accepted layouts and reuse the existing narrator system.
+**Narration across 1.1–1.4 and the shared shock in 2.1 are user-approved.** The
+user edited text/selection/triggers and confirmed trust develops as intended.
+Preserve current conversations. HUD now shows stage/lives/continues/active rocks
+on the right; controls/camera remain left. No refactor performed; small tested
+modularity improvements are next before richer enemy behavior.
 
 Then plan **2.2–2.4**, start **mutated Owlet for 2.2** and **second-mutation Dude
 boss for 2.4**. Owlet's core behavior is chosen: warning → committed charge →
@@ -65,6 +65,6 @@ leading to difficult exploration stages and the possible observation ending.
 The transformed final creature should support life/be useful in its world;
 specific exploration systems, final mechanics and aftermath remain open.
 
-Last full run: 1473/1473, 32 suites, before second-wave narration. Latest affected
-run after it: 229/229 in four suites. Separate runs. No fresh game tests or
-commit/push for this documentation-only closeout.
+Latest full run: **1559/1559 across 33 suites**, including 78 World 1 narration
+checks. New snapshot/tag: checkpoint-narrator-accepted. Prior pre-refactor baseline
+81bf4aa/tag checkpoint-session3-before-refactor remains available.

@@ -15,9 +15,9 @@ the source. Later the goal changes: **understand and transform it into something
 life-supporting**. A possible ending uses evasion, observation during exhaustion
 and dialogue rather than a killing blow; exact mechanics are still open.
 
-**Next session starts with the narrator in 1.1**: teach controls and build
-trust through 1.4, so the narrator and player share the shock in 2.1. This
-early narration is planned, not implemented; current dialogue is in 2.1 only.
+**Narrator conversations are ready and user-approved:** teach controls in 1.1,
+build trust through 1.4, then share the shock of mutation in 2.1. Preserve the
+user's revised text/pacing. HUD cleanup is implemented; maps and behavior remain.
 Then **plan 2.2–2.4** and work on **mutated Owlet for 2.2** and a
 **second, more mutated Dude Monster as the 2.4 castle's final boss**.
 **2.3 returns to normal**, sustaining uncertainty for player and narrator.
@@ -74,6 +74,13 @@ An ordinary launch shows the stage selector first. `--level=1.4` skips it; arrow
 | S | After completion: return to the stage selector |
 
 The game renders internally at **512×288**, then enlarges the complete frame to a **1280×720** window (2.5×) with nearest-neighbor filtering. Pixel edges stay sharp, with alternating 2/3-pixel widths at this fractional scale. The camera remains at 1× world scale; enlarging the window does not change the visible area, movement or hitboxes.
+
+The top-right HUD shows **stage**, **lives**, **continues remaining**, then
+**rocks seconds only while the power is active**. Continues reflects the shared
+retry budget (initially two). Stage was removed from the top-left diagnostics;
+only controls and camera coordinates remain at the upper left. Position,
+velocity, grounded and animation diagnostics were removed.
+Restart after this HUD code change; R reloads maps/dialogue, not engine modules.
 
 While playing, **Tab** freezes the player, enemies, camera, animations and hazard
 timers. Press Tab again to continue from the same position. PAUSED disappears;
@@ -217,7 +224,7 @@ src/
   stage_select.lua                 Startup grid, navigation and pixel-art UI
   castle.lua                       Castle brickwork and rectangle lava hazards
   audio/config.lua, music.lua       Theme path/volume and streamed looping playback
-  selftest/                        32 test suites and Tiled export fixtures
+  selftest/                        33 test suites and Tiled export fixtures
 docs/                             Guides, concepts, decisions, progress and handoff
 Tests Results/                    Generated reports and render previews
 ~~~
@@ -228,7 +235,16 @@ Libraries: **bump.lua** for collision, **anim8** for sprite animation, and **STI
 
 ## Verification
 
-Latest Session 3 full implementation run: **1473/1473 in 32 suites**, including
+Latest full run with user-approved conversations and HUD: **1559/1559 across
+33 suites**, including 78 World 1 narrator checks, stderr empty. Report:
+`Tests Results/narrator_accepted_full_stdout.txt`. Checkpoint tag:
+`checkpoint-narrator-accepted`; the earlier pre-refactor tag remains available.
+
+Earlier full run after initial World 1 dialogue: **1565/1565 across 33 suites**, including
+84 World 1 narration checks. Report: `Tests Results/world1_narration_full_stdout.txt`.
+That first pass preceded the user's final edits and acceptance. No refactor performed.
+
+Earlier Session 3 full implementation run: **1473/1473 in 32 suites**, including
 narrator, Parasite Dude and existing boss/cherry/run behavior. Narrator previews
 were inspected. The user accepted the edited 2.1 map and mutant animations;
 2.1 is now finished. Full report: `Tests Results/narrator_full_stdout.txt`.
@@ -238,10 +254,10 @@ pause 31), recorded in `Tests Results/narrator_waves_stdout.txt`. No fresh game
 tests for this documentation-only close; the totals are distinct runs.
 User acceptance is recorded separately from automated checks.
 
-Run all 32 suites from the game folder:
+Run all 33 suites from the game folder:
 
 ~~~powershell
-& 'C:\Program Files\LOVE\lovec.exe' . --test=narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
+& 'C:\Program Files\LOVE\lovec.exe' . --test=world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
 ~~~
 
 Reports are in `Tests Results/`. `--test=full` runs only the core integration
@@ -251,9 +267,8 @@ or replace manual playtesting. See [testing](src/selftest/TESTING.md) and
 
 ## Continue next session
 
-1. Add narrator/tutorial in **1.1**, teaching one control at a time as needed.
-2. Build trust through **1.2–1.4** with dependable help and encouragement before
-   the shared shock in 2.1; author/test dialogue without changing accepted maps.
+1. Preserve accepted narrator wording/pacing across **1.1–2.1** and finished 2.1.
+2. Make small tested modularity improvements before adding richer enemy behavior.
 3. Plan **2.2–2.4**: mutated Owlet → normal interlude → second-mutation Dude boss.
 4. Prototype **mutated Owlet for 2.2**: warning → committed charge → recovery.
    Tune before full art investment; HP/size, wall/cliff rules and art are open.
