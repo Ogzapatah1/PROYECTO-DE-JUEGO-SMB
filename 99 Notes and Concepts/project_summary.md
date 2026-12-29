@@ -1,5 +1,9 @@
 # Platformer project — vision and current summary
 
+Post-close update: HUD and level construction were extracted into src/hud.lua
+and src/level_loader.lua. Both changes are user-accepted, including Tiled reload
+and narration. Full pre-merge verification passes 1812/1812 in 35 suites.
+
 Updated at **Session 3 close, December 29, 2026**.
 [README](../README.md), [handoff](../docs/SESSION.md),
 [story plan](../docs/WORLD_2_AND_STORY.md).

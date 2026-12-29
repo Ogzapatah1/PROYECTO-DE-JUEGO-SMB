@@ -2,13 +2,20 @@
 
 ## Accepted baseline and next objective
 
-**Current refactor status: HUD accepted; level-loader extraction authorized.**
-On branch refactor/hud-level-loader, src/hud.lua now draws the same corner HUD
-from values passed by main.lua. Five before/after frames match pixel-for-pixel;
-full **1582/1582 checks in 34 suites**, stderr empty. No dialogue, maps, enemy
-behavior or overlay changes. The user confirmed the HUD looks/works the same
-and authorized the loader step. Save the accepted HUD separately, then extract
-level construction only and stop again for the user's playtest. No new push.
+**Current refactor status: HUD and level loader accepted.**
+The user tested both extractions and confirmed that Tiled edits in 2.1 reload
+with R and conversations still work. Commit the loader, merge the refactor
+branch into main, rerun the full suite and push to GitHub as authorized.
+Accepted HUD saved in commit **21512ca**.
+src/level_loader.lua now constructs map/world, hazards/platforms, player and
+camera. Main retains run budgets, inventory transfer, input/music/narrator
+orchestration and existing respawn/enemy/pickup helpers. No dialogue,
+enemy, HUD or overlay changes in this second step. Preserve the user's saved
+1.4 terrain edits alongside the refactor. Six stage/practice renders
+match pixel-for-pixel. Full **1812/1812 in 35 suites**, stderr empty; report
+Tests Results/level_loader_full_stdout.txt. Fresh pre-merge verification also
+passed **1812/1812 in 35 suites** (refactor_merge_preflight_stdout.txt).
+No further refactoring is included in this closeout.
 [Plan](superpowers/plans/2026-12-29-hud-level-loader-refactor.md).
 
 **Level 2.1 is finished.** The user modified/tested the map, likes the mutant
@@ -21,8 +28,8 @@ Session 2 plan to begin at 2.2.
 selection and trigger edits and confirmed the arc works: the player learns to
 listen to/trust the narrator in 1.1–1.4; red/bold shaking text in 2.1 conveys
 shared shock for narrator and player. Preserve the current wording and pacing.
-World 1 currently has 18 entries; 2.1 has three. No refactoring performed.
-Main's HUD changed; accepted maps, enemy behavior and narrator engine remain.
+World 1 currently has 18 entries; 2.1 has three. The subsequent HUD and loader
+extractions preserve these accepted conversations, enemy behavior and narrator engine.
 Edit src/narration/levels.lua, save and R. New checkpoint tag:
 **checkpoint-narrator-accepted**. Prior checkpoint 81bf4aa remains preserved.
 

@@ -1,0 +1,1061 @@
+[DISPATCHER] Tests requested: level_loader, levels, asset_library, visual_objects, castle, music, retries, powerups, narrator, world1_narration, parasite_dude
+[RUNNER] Starting test: level_loader
+[GAME] Reloading level from disk...
+[TEST] level_loader
+[PASS] pre-loader frame exists 1.1    ImageData: 0x02786b49ccb0
+[PASS] same stage render after extraction 1.1 pixel-for-pixel accepted frame
+[PASS] pre-loader frame exists 1.2    ImageData: 0x02786b49d9d0
+[PASS] same stage render after extraction 1.2 pixel-for-pixel accepted frame
+[PASS] pre-loader frame exists 1.3    ImageData: 0x02786b49d8e0
+[PASS] same stage render after extraction 1.3 pixel-for-pixel accepted frame
+[PASS] pre-loader frame exists 1.4    ImageData: 0x027827014c10
+[PASS] same stage render after extraction 1.4 pixel-for-pixel accepted frame
+[PASS] pre-loader frame exists 2.1    ImageData: 0x02786b2eafd0
+[PASS] same stage render after extraction 2.1 pixel-for-pixel accepted frame
+[PASS] pre-loader frame exists practice ImageData: 0x02786b49c760
+[PASS] same stage render after extraction practice pixel-for-pixel accepted frame
+[PASS] level construction is an independent module table: 0x0278b3743078
+[PASS] authored map width 1.1         expected 80, got 80
+[PASS] authored map height 1.1        expected 11, got 11
+[PASS] authored player X 1.1          expected 108.834, got 108.834
+[PASS] authored player Y 1.1          expected 184.581, got 184.581
+[PASS] player registered for collision 1.1 got true
+[PASS] player uses returned world 1.1 expected table: 0x0278b68e3e80, got table: 0x0278b68e3e80
+[PASS] camera bounds width 1.1        expected 2560, got 2560
+[PASS] camera bounds height 1.1       expected 352, got 352
+[PASS] fire bars from current map 1.1 expected 0, got 0
+[PASS] moving decks from current map 1.1 expected 0, got 0
+[PASS] crushers from current map 1.1  expected 0, got 0
+[PASS] crumbling decks from current map 1.1 expected 0, got 0
+[PASS] ordinary map does not become a castle 1.1 expected nil, got nil
+[PASS] all hazards preserved 1.1      expected 5, got 5
+[PASS] authored map width 1.2         expected 160, got 160
+[PASS] authored map height 1.2        expected 11, got 11
+[PASS] authored player X 1.2          expected 64, got 64
+[PASS] authored player Y 1.2          expected 256, got 256
+[PASS] player registered for collision 1.2 got true
+[PASS] player uses returned world 1.2 expected table: 0x0278b5798998, got table: 0x0278b5798998
+[PASS] camera bounds width 1.2        expected 5120, got 5120
+[PASS] camera bounds height 1.2       expected 352, got 352
+[PASS] fire bars from current map 1.2 expected 13, got 13
+[PASS] moving decks from current map 1.2 expected 2, got 2
+[PASS] crushers from current map 1.2  expected 0, got 0
+[PASS] crumbling decks from current map 1.2 expected 0, got 0
+[PASS] fire pivot is solid 1.2/1      got true
+[PASS] fire bar participates in damage 1.2/1 got true
+[PASS] fire pivot is solid 1.2/2      got true
+[PASS] fire bar participates in damage 1.2/2 got true
+[PASS] fire pivot is solid 1.2/3      got true
+[PASS] fire bar participates in damage 1.2/3 got true
+[PASS] fire pivot is solid 1.2/4      got true
+[PASS] fire bar participates in damage 1.2/4 got true
+[PASS] fire pivot is solid 1.2/5      got true
+[PASS] fire bar participates in damage 1.2/5 got true
+[PASS] fire pivot is solid 1.2/6      got true
+[PASS] fire bar participates in damage 1.2/6 got true
+[PASS] fire pivot is solid 1.2/7      got true
+[PASS] fire bar participates in damage 1.2/7 got true
+[PASS] fire pivot is solid 1.2/8      got true
+[PASS] fire bar participates in damage 1.2/8 got true
+[PASS] fire pivot is solid 1.2/9      got true
+[PASS] fire bar participates in damage 1.2/9 got true
+[PASS] fire pivot is solid 1.2/10     got true
+[PASS] fire bar participates in damage 1.2/10 got true
+[PASS] fire pivot is solid 1.2/11     got true
+[PASS] fire bar participates in damage 1.2/11 got true
+[PASS] fire pivot is solid 1.2/12     got true
+[PASS] fire bar participates in damage 1.2/12 got true
+[PASS] fire pivot is solid 1.2/13     got true
+[PASS] fire bar participates in damage 1.2/13 got true
+[PASS] world wiring 1.2/movingPlatforms1 expected table: 0x0278b5798998, got table: 0x0278b5798998
+[PASS] collider registered 1.2/movingPlatforms1 got true
+[PASS] world wiring 1.2/movingPlatforms2 expected table: 0x0278b5798998, got table: 0x0278b5798998
+[PASS] collider registered 1.2/movingPlatforms2 got true
+[PASS] ordinary map does not become a castle 1.2 expected nil, got nil
+[PASS] all hazards preserved 1.2      expected 19, got 19
+[PASS] authored map width 1.3         expected 150, got 150
+[PASS] authored map height 1.3        expected 11, got 11
+[PASS] authored player X 1.3          expected 64, got 64
+[PASS] authored player Y 1.3          expected 256, got 256
+[PASS] player registered for collision 1.3 got true
+[PASS] player uses returned world 1.3 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] camera bounds width 1.3        expected 4800, got 4800
+[PASS] camera bounds height 1.3       expected 352, got 352
+[PASS] fire bars from current map 1.3 expected 0, got 0
+[PASS] moving decks from current map 1.3 expected 0, got 0
+[PASS] crushers from current map 1.3  expected 3, got 3
+[PASS] crumbling decks from current map 1.3 expected 14, got 14
+[PASS] world wiring 1.3/crushers1     expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crushers1 got true
+[PASS] crusher participates in damage 1.31 got true
+[PASS] world wiring 1.3/crushers2     expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crushers2 got true
+[PASS] crusher participates in damage 1.32 got true
+[PASS] world wiring 1.3/crushers3     expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crushers3 got true
+[PASS] crusher participates in damage 1.33 got true
+[PASS] world wiring 1.3/crumblingPlatforms1 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms1 got true
+[PASS] world wiring 1.3/crumblingPlatforms2 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms2 got true
+[PASS] world wiring 1.3/crumblingPlatforms3 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms3 got true
+[PASS] world wiring 1.3/crumblingPlatforms4 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms4 got true
+[PASS] world wiring 1.3/crumblingPlatforms5 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms5 got true
+[PASS] world wiring 1.3/crumblingPlatforms6 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms6 got true
+[PASS] world wiring 1.3/crumblingPlatforms7 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms7 got true
+[PASS] world wiring 1.3/crumblingPlatforms8 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms8 got true
+[PASS] world wiring 1.3/crumblingPlatforms9 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms9 got true
+[PASS] world wiring 1.3/crumblingPlatforms10 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms10 got true
+[PASS] world wiring 1.3/crumblingPlatforms11 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms11 got true
+[PASS] world wiring 1.3/crumblingPlatforms12 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms12 got true
+[PASS] world wiring 1.3/crumblingPlatforms13 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms13 got true
+[PASS] world wiring 1.3/crumblingPlatforms14 expected table: 0x0278b6902178, got table: 0x0278b6902178
+[PASS] collider registered 1.3/crumblingPlatforms14 got true
+[PASS] ordinary map does not become a castle 1.3 expected nil, got nil
+[PASS] all hazards preserved 1.3      expected 5, got 5
+[PASS] authored map width 1.4         expected 128, got 128
+[PASS] authored map height 1.4        expected 11, got 11
+[PASS] authored player X 1.4          expected 64, got 64
+[PASS] authored player Y 1.4          expected 256, got 256
+[PASS] player registered for collision 1.4 got true
+[PASS] player uses returned world 1.4 expected table: 0x0278b68c55a0, got table: 0x0278b68c55a0
+[PASS] camera bounds width 1.4        expected 4096, got 4096
+[PASS] camera bounds height 1.4       expected 352, got 352
+[PASS] fire bars from current map 1.4 expected 3, got 3
+[PASS] moving decks from current map 1.4 expected 1, got 1
+[PASS] crushers from current map 1.4  expected 2, got 2
+[PASS] crumbling decks from current map 1.4 expected 5, got 5
+[PASS] fire pivot is solid 1.4/1      got true
+[PASS] fire bar participates in damage 1.4/1 got true
+[PASS] fire pivot is solid 1.4/2      got true
+[PASS] fire bar participates in damage 1.4/2 got true
+[PASS] fire pivot is solid 1.4/3      got true
+[PASS] fire bar participates in damage 1.4/3 got true
+[PASS] world wiring 1.4/movingPlatforms1 expected table: 0x0278b68c55a0, got table: 0x0278b68c55a0
+[PASS] collider registered 1.4/movingPlatforms1 got true
+[PASS] world wiring 1.4/crushers1     expected table: 0x0278b68c55a0, got table: 0x0278b68c55a0
+[PASS] collider registered 1.4/crushers1 got true
+[PASS] crusher participates in damage 1.41 got true
+[PASS] world wiring 1.4/crushers2     expected table: 0x0278b68c55a0, got table: 0x0278b68c55a0
+[PASS] collider registered 1.4/crushers2 got true
+[PASS] crusher participates in damage 1.42 got true
+[PASS] world wiring 1.4/crumblingPlatforms1 expected table: 0x0278b68c55a0, got table: 0x0278b68c55a0
+[PASS] collider registered 1.4/crumblingPlatforms1 got true
+[PASS] world wiring 1.4/crumblingPlatforms2 expected table: 0x0278b68c55a0, got table: 0x0278b68c55a0
+[PASS] collider registered 1.4/crumblingPlatforms2 got true
+[PASS] world wiring 1.4/crumblingPlatforms3 expected table: 0x0278b68c55a0, got table: 0x0278b68c55a0
+[PASS] collider registered 1.4/crumblingPlatforms3 got true
+[PASS] world wiring 1.4/crumblingPlatforms4 expected table: 0x0278b68c55a0, got table: 0x0278b68c55a0
+[PASS] collider registered 1.4/crumblingPlatforms4 got true
+[PASS] world wiring 1.4/crumblingPlatforms5 expected table: 0x0278b68c55a0, got table: 0x0278b68c55a0
+[PASS] collider registered 1.4/crumblingPlatforms5 got true
+[PASS] castle background and lava constructed got table: 0x0278b581ff80
+[PASS] lava participates in damage 1  got true
+[PASS] lava participates in damage 2  got true
+[PASS] lava participates in damage 3  got true
+[PASS] all hazards preserved 1.4      expected 17, got 17
+[PASS] authored map width 2.1         expected 112, got 112
+[PASS] authored map height 2.1        expected 11, got 11
+[PASS] authored player X 2.1          expected 64, got 64
+[PASS] authored player Y 2.1          expected 256, got 256
+[PASS] player registered for collision 2.1 got true
+[PASS] player uses returned world 2.1 expected table: 0x0278b582b958, got table: 0x0278b582b958
+[PASS] camera bounds width 2.1        expected 3584, got 3584
+[PASS] camera bounds height 2.1       expected 352, got 352
+[PASS] fire bars from current map 2.1 expected 1, got 1
+[PASS] moving decks from current map 2.1 expected 2, got 2
+[PASS] crushers from current map 2.1  expected 1, got 1
+[PASS] crumbling decks from current map 2.1 expected 0, got 0
+[PASS] fire pivot is solid 2.1/1      got true
+[PASS] fire bar participates in damage 2.1/1 got true
+[PASS] world wiring 2.1/movingPlatforms1 expected table: 0x0278b582b958, got table: 0x0278b582b958
+[PASS] collider registered 2.1/movingPlatforms1 got true
+[PASS] world wiring 2.1/movingPlatforms2 expected table: 0x0278b582b958, got table: 0x0278b582b958
+[PASS] collider registered 2.1/movingPlatforms2 got true
+[PASS] world wiring 2.1/crushers1     expected table: 0x0278b582b958, got table: 0x0278b582b958
+[PASS] collider registered 2.1/crushers1 got true
+[PASS] crusher participates in damage 2.11 got true
+[PASS] ordinary map does not become a castle 2.1 expected nil, got nil
+[PASS] all hazards preserved 2.1      expected 6, got 6
+[PASS] authored map width practice    expected 64, got 64
+[PASS] authored map height practice   expected 11, got 11
+[PASS] authored player X practice     expected 64, got 64
+[PASS] authored player Y practice     expected 256, got 256
+[PASS] player registered for collision practice got true
+[PASS] player uses returned world practice expected table: 0x0278b6852a10, got table: 0x0278b6852a10
+[PASS] camera bounds width practice   expected 2048, got 2048
+[PASS] camera bounds height practice  expected 352, got 352
+[PASS] fire bars from current map practice expected 0, got 0
+[PASS] moving decks from current map practice expected 0, got 0
+[PASS] crushers from current map practice expected 0, got 0
+[PASS] crumbling decks from current map practice expected 0, got 0
+[PASS] ordinary map does not become a castle practice expected nil, got nil
+[PASS] all hazards preserved practice expected 0, got 0
+[PASS] reload gets fresh map          expected not table: 0x027828ab5d50, got table: 0x0278b581dfd0
+[PASS] reload gets fresh world        expected not table: 0x0278b375c0b0, got table: 0x0278b58106a8
+[PASS] reload gets fresh player       expected not table: 0x0278b694f038, got table: 0x027828aa1e98
+[PASS] reload gets fresh camera       expected not table: 0x0278b583f988, got table: 0x0278ad90e228
+[PASS] reload gets fresh hazards      expected not table: 0x0278b5801f08, got table: 0x0278b58101f0
+[PASS] reload gets fresh firebars     expected not table: 0x0278b694bad8, got table: 0x0278b685ef80
+[PASS] reload gets fresh movingPlatforms expected not table: 0x0278b694cbe8, got table: 0x0278b6863c38
+[PASS] reload gets fresh crushers     expected not table: 0x0278b694e138, got table: 0x0278b691f310
+[PASS] reload gets fresh crumblingPlatforms expected not table: 0x0278b694efa8, got table: 0x027828aa1e08
+[PASS] first player never added to second world got false
+[PASS] uses supplied collision cell size expected 64, got 64
+[PASS] uses supplied camera scale     expected 2, got 2
+[PASS] missing spawn still loads      table: 0x0278b57a2b50
+[PASS] fallback X preserves world midpoint expected 1280, got 1280
+[PASS] fallback Y preserves four-tile height expected 128, got 128
+[PASS] ordinary death begins normal countdown expected died, got died
+[PASS] respawn keeps original world   expected table: 0x0278b68d7958, got table: 0x0278b68d7958
+[PASS] respawn keeps narrator history instance expected table: 0x0278b8986870, got table: 0x0278b8986870
+[PASS] delivered greeting not replayed on death expected done, got done
+[PASS] respawn preserves stored inventory object expected table: 0x0278b89599d0, got table: 0x0278b89599d0
+[PASS] respawn preserves stored cherry expected 1, got 1
+[PASS] respawn ends active power      expected 0, got 0
+[PASS] death costs exactly one life   expected 2, got 2
+[PASS] death does not spend continue  expected 2, got 2
+[PASS] R builds new world             expected not table: 0x0278b68d7958, got table: 0x0278b8a17190
+[PASS] R builds fresh narrator        expected not table: 0x0278b8986870, got table: 0x0278b8a72198
+[PASS] R resets greeting trigger      expected nil, got nil
+[PASS] R preserves inventory object   expected table: 0x0278b89599d0, got table: 0x0278b89599d0
+[PASS] R does not refill lives        expected 2, got 2
+[PASS] R does not spend continue      expected 2, got 2
+[SUMMARY] 230/230 PASS
+[RUNNER] Starting test: levels
+[GAME] Repeating level...
+[GAME] Reloading level from disk...
+[TEST] levels
+[PASS] level 1.1 can finish           expected stage_finished, got stage_finished
+[PASS] continue loads level 1.2       expected 2, got 2
+[PASS] next level starts playing      expected playing, got playing
+[PASS] continuing carries remaining lives expected 2, got 2
+[PASS] level 1.2 has firebars         got true
+[PASS] one firebar per Tiled point    expected 13, got 13
+[PASS] Tiled length 1                 expected 6, got 6
+[PASS] Tiled speed 1                  expected 60, got 60
+[PASS] Tiled direction 1              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 2                 expected 6, got 6
+[PASS] Tiled speed 2                  expected 60, got 60
+[PASS] Tiled direction 2              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 3                 expected 6, got 6
+[PASS] Tiled speed 3                  expected 60, got 60
+[PASS] Tiled direction 3              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 4                 expected 5, got 5
+[PASS] Tiled speed 4                  expected 60, got 60
+[PASS] Tiled direction 4              expected clockwise, got clockwise
+[PASS] Tiled length 5                 expected 6, got 6
+[PASS] Tiled speed 5                  expected 60, got 60
+[PASS] Tiled direction 5              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 6                 expected 6, got 6
+[PASS] Tiled speed 6                  expected 60, got 60
+[PASS] Tiled direction 6              expected clockwise, got clockwise
+[PASS] Tiled length 7                 expected 6, got 6
+[PASS] Tiled speed 7                  expected 60, got 60
+[PASS] Tiled direction 7              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 8                 expected 6, got 6
+[PASS] Tiled speed 8                  expected 60, got 60
+[PASS] Tiled direction 8              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 9                 expected 3, got 3
+[PASS] Tiled speed 9                  expected 45, got 45
+[PASS] Tiled direction 9              expected clockwise, got clockwise
+[PASS] Tiled length 10                expected 6, got 6
+[PASS] Tiled speed 10                 expected 60, got 60
+[PASS] Tiled direction 10             expected counterclockwise, got counterclockwise
+[PASS] Tiled length 11                expected 4, got 4
+[PASS] Tiled speed 11                 expected 45, got 45
+[PASS] Tiled direction 11             expected counterclockwise, got counterclockwise
+[PASS] Tiled length 12                expected 6, got 6
+[PASS] Tiled speed 12                 expected 60, got 60
+[PASS] Tiled direction 12             expected counterclockwise, got counterclockwise
+[PASS] Tiled length 13                expected 6, got 6
+[PASS] Tiled speed 13                 expected 60, got 60
+[PASS] Tiled direction 13             expected counterclockwise, got counterclockwise
+[PASS] fire contact opens death screen expected died, got died
+[PASS] fire contact removes one life  expected 1, got 1
+[PASS] death countdown remains two seconds expected died, got died
+[PASS] waiting cannot remove extra lives expected 1, got 1
+[PASS] fire death returns to same level expected 2, got 2
+[PASS] fire death respawns            expected playing, got playing
+[PASS] firebar resets on respawn      expected 1.5708 ± 0.0010, got 1.5708
+[PASS] last-life fire contact offers retry expected retry_wait, got retry_wait
+[PASS] retry stays on level 1.2       expected 2, got 2
+[PASS] retry grants three lives       expected 3, got 3
+[PASS] level 1.2 respawn X            expected 64, got 64
+[PASS] level 1.2 respawn Y            expected 256, got 256
+[PASS] level 1.2 renders              nil
+[PASS] replay keeps level 1.2         expected 2, got 2
+[PASS] replay returns to play         expected playing, got playing
+[PASS] continue loads level 1.3       expected 3, got 3
+[PASS] level 1.3 starts playing       expected playing, got playing
+[PASS] continuing into 1.3 carries lives expected 3, got 3
+[PASS] continue loads castle 1.4      expected 4, got 4
+[PASS] castle starts playing          expected playing, got playing
+[PASS] continuing to castle carries lives expected 3, got 3
+[PASS] continue from castle loads 2.1 expected 5, got 5
+[PASS] 2.1 starts playing             expected playing, got playing
+[PASS] continuing into World 2 carries lives expected 3, got 3
+[PASS] continue after final level reports end expected no_more_stages, got no_more_stages
+[PASS] no-more-stages countdown is three seconds expected 3, got 3
+[PASS] no-more-stages does not quit early expected 0, got 0
+[PASS] no-more-stages quits after three seconds expected 1, got 1
+[PASS] no-more-stages countdown runs  nil
+[PASS] quit still available           expected ending, got ending
+[PASS] quit countdown is three seconds expected 3, got 3
+[PASS] quit does not quit early       expected 0, got 0
+[PASS] quit quits after three seconds expected 1, got 1
+[PASS] quit countdown runs            nil
+[PASS] direct level 1.2 launch        expected 2, got 2
+[PASS] completed stage returns to selector 1 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 1 expected 1, got 1
+[PASS] selector pauses completed world 1 expected 2496, got 2496
+[PASS] returned selector renders 1    got true
+[PASS] selector starts other stage 1  expected 2, got 2
+[PASS] selected stage starts playing 1 expected playing, got playing
+[PASS] selected stage preserves remaining lives 1 expected 1, got 1
+[PASS] selected stage rebuilds player 1 got true
+[PASS] completed stage returns to selector 2 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 2 expected 2, got 2
+[PASS] selector pauses completed world 2 expected 5056, got 5056
+[PASS] returned selector renders 2    got true
+[PASS] selector starts other stage 2  expected 1, got 1
+[PASS] selected stage starts playing 2 expected playing, got playing
+[PASS] selected stage preserves remaining lives 2 expected 1, got 1
+[PASS] selected stage rebuilds player 2 got true
+[PASS] completed stage returns to selector 3 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 3 expected 3, got 3
+[PASS] selector pauses completed world 3 expected 4736, got 4736
+[PASS] returned selector renders 3    got true
+[PASS] selector starts other stage 3  expected 2, got 2
+[PASS] selected stage starts playing 3 expected playing, got playing
+[PASS] selected stage preserves remaining lives 3 expected 1, got 1
+[PASS] selected stage rebuilds player 3 got true
+[PASS] completed stage returns to selector 4 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 4 expected 4, got 4
+[PASS] selector pauses completed world 4 expected 4032, got 4032
+[PASS] returned selector renders 4    got true
+[PASS] selector starts other stage 4  expected 3, got 3
+[PASS] selected stage starts playing 4 expected playing, got playing
+[PASS] selected stage preserves remaining lives 4 expected 1, got 1
+[PASS] selected stage rebuilds player 4 got true
+[PASS] test restores level 1.1        expected 1, got 1
+[SUMMARY] 113/113 PASS
+[RUNNER] Starting test: asset_library
+[TEST] asset_library
+[PASS] spike palette available in level 1.2 got table: 0x0278b688d800
+[PASS] spike paint layer available in level 1.2 got table: 0x0278b8a7f5d0
+[PASS] both enemy templates work in another map expected 2, got 2
+[PASS] Dude template resolves exact spawn name expected dude_monster, got dude_monster
+[PASS] Owlet template resolves exact spawn name expected owlet_monster, got owlet_monster
+[PASS] enemy template preserves placed X expected 160, got 160
+[PASS] shared spikes work in another map expected 1, got 1
+[PASS] shared spike keeps forgiving width expected 20, got 20
+[PASS] shared spike keeps forgiving height expected 12, got 12
+[PASS] firebar template recognized in another map expected 1, got 1
+[PASS] instance can override template length expected 3, got 3
+[PASS] template supplies default speed expected 60, got 60
+[PASS] template supplies default direction expected clockwise, got clockwise
+[PASS] export embeds tileset cave     got nil
+[PASS] export embeds tileset spikes   got nil
+[PASS] export detaches object template got nil
+[PASS] export detaches object template got nil
+[PASS] export detaches object template got nil
+[PASS] shared template creates correct enemy expected dude_monster, got dude_monster
+[PASS] shared template creates correct enemy expected owlet_monster, got owlet_monster
+[PASS] shared firebar creates configured length expected 3, got 3
+[PASS] shared spike remains harmful   expected death, got death
+[SUMMARY] 22/22 PASS
+[RUNNER] Starting test: visual_objects
+[TEST] visual_objects
+[PASS] Tiled exported visual GID player_spawn got 61
+[PASS] Tiled detached template player_spawn got nil
+[PASS] Tiled exported visual GID dude_monster_spawn got 62
+[PASS] Tiled detached template dude_monster_spawn got nil
+[PASS] Tiled exported visual GID owlet_monster_spawn got 63
+[PASS] Tiled detached template owlet_monster_spawn got nil
+[PASS] Tiled exported visual GID moving_platform got 64
+[PASS] Tiled detached template moving_platform got nil
+[PASS] Tiled exported visual GID crumbling_platform got 65
+[PASS] Tiled detached template crumbling_platform got nil
+[PASS] Tiled exported visual GID falling_crusher got 66
+[PASS] Tiled detached template falling_crusher got nil
+[PASS] Tiled exported visual GID fire_bar got 67
+[PASS] Tiled detached template fire_bar got nil
+[PASS] Tiled exported visual GID lava got 68
+[PASS] Tiled detached template lava   got nil
+[PASS] resized lava survives actual Tiled export expected 128, got 128
+[PASS] visual player left edge        expected 64, got 64
+[PASS] visual player top edge         expected 288, got 288
+[PASS] visual and legacy enemies coexist expected 3, got 3
+[PASS] visual Dude identified         expected dude_monster, got dude_monster
+[PASS] visual Dude left edge          expected 192, got 192
+[PASS] visual Dude feet align with floor expected 320, got 320
+[PASS] visual Owlet identified        expected owlet_monster, got owlet_monster
+[PASS] legacy point left unchanged    expected 384, got 384
+[PASS] legacy point height unchanged  expected 288, got 288
+[PASS] visual fire bar pivot X        expected 880, got 880
+[PASS] visual fire bar pivot Y        expected 288, got 288
+[PASS] fire bar behavior defaults survive expected 6, got 6
+[PASS] moving deck left edge          expected 448, got 448
+[PASS] moving deck surface            expected 240, got 240
+[PASS] crumbling deck surface         expected 288, got 288
+[PASS] crumbling timing survives      expected 0.65, got 0.65
+[PASS] crusher converted to top-middle X expected 736, got 736
+[PASS] crusher top edge               expected 176, got 176
+[PASS] visual lava recognized         expected 1, got 1
+[PASS] lava surface matches editor    expected 320, got 320
+[PASS] lava width matches editor      expected 128, got 128
+[PASS] no stationary preview batch on spawn expected nil, got nil
+[PASS] preview GID removed before STI 1 got nil
+[PASS] preview GID removed before STI 2 got nil
+[PASS] preview GID removed before STI 3 got nil
+[PASS] preview GID removed before STI 9 got nil
+[PASS] no stationary preview batch on hazards expected nil, got nil
+[PASS] preview GID removed before STI 4 got nil
+[PASS] preview GID removed before STI 5 got nil
+[PASS] preview GID removed before STI 6 got nil
+[PASS] preview GID removed before STI 7 got nil
+[PASS] preview GID removed before STI 8 got nil
+[PASS] tileset embedded cave          got nil
+[PASS] tileset embedded preview_player_spawn got nil
+[PASS] no preview terrain instance preview_player_spawn got nil
+[PASS] tileset embedded preview_dude_monster got nil
+[PASS] no preview terrain instance preview_dude_monster got nil
+[PASS] tileset embedded preview_owlet_monster got nil
+[PASS] no preview terrain instance preview_owlet_monster got nil
+[PASS] tileset embedded preview_moving_platform got nil
+[PASS] no preview terrain instance preview_moving_platform got nil
+[PASS] tileset embedded preview_crumbling_platform got nil
+[PASS] no preview terrain instance preview_crumbling_platform got nil
+[PASS] tileset embedded preview_falling_crusher got nil
+[PASS] no preview terrain instance preview_falling_crusher got nil
+[PASS] tileset embedded preview_fire_bar got nil
+[PASS] no preview terrain instance preview_fire_bar got nil
+[PASS] tileset embedded preview_lava  got nil
+[PASS] no preview terrain instance preview_lava got nil
+[PASS] visual enemy has original physics size expected 32, got 32
+[PASS] visual enemy has original physics size expected 32, got 32
+[PASS] visual enemy has original physics size expected 32, got 32
+[PASS] actual crusher aligns with picture expected 704, got 704
+[PASS] visual map loads, updates and renders all hazard kinds got Canvas: 0x0278afd46e30
+[PASS] resized enemy rejected with explanation src/editor_objects.lua:29: Keep the original image size for dude_monster_spawn; use its behavior properties instead
+[PASS] rotated preview rejected       src/editor_objects.lua:27: Visual templates must not be rotated: fire_bar
+[SUMMARY] 73/73 PASS
+[RUNNER] Starting test: castle
+[GAME] Reloading level from disk...
+[TEST] castle
+[PASS] castle registered as fourth level expected 4, got 4
+[PASS] castle theme survives Tiled export expected castle, got castle
+[PASS] castle width                   expected 128, got 128
+[PASS] castle fits current map height expected 11, got 11
+[PASS] procedural castle created      got table: 0x0278b8b25e60
+[PASS] brick geometry loaded          got true
+[PASS] three lava gaps                expected 3, got 3
+[PASS] castle contains mapped enemies got true
+[PASS] castle contains painted spikes got true
+[PASS] castle contains fire bars      got true
+[PASS] moving platform included       expected 1, got 1
+[PASS] two falling crushers           expected 2, got 2
+[PASS] five crumbling decks           expected 5, got 5
+[PASS] Dude behavior reused           got true
+[PASS] Owlet behavior reused          got true
+[PASS] tileset embedded cave          got nil
+[PASS] tileset embedded spikes        got nil
+[PASS] tileset embedded mask_dude     got nil
+[PASS] tileset embedded cherry        got nil
+[PASS] tileset embedded cave          got nil
+[PASS] template detached 9            got nil
+[PASS] template detached 10           got nil
+[PASS] template detached 8            got nil
+[PASS] template detached 15           got nil
+[PASS] template detached 6            got nil
+[PASS] template detached 14           got nil
+[PASS] template detached 21           got nil
+[PASS] template detached 7            got nil
+[PASS] template detached 13           got nil
+[PASS] template detached 12           got nil
+[PASS] template detached 11           got nil
+[PASS] template detached 18           got nil
+[PASS] template detached 17           got nil
+[PASS] template detached 16           got nil
+[PASS] lava surface is visible damage boundary expected 320, got 320
+[PASS] lava contact removes a life    expected death, got death
+[PASS] jumping above lava is safe     expected nil, got nil
+[PASS] lava surface is visible damage boundary expected 320, got 320
+[PASS] lava contact removes a life    expected death, got death
+[PASS] jumping above lava is safe     expected nil, got nil
+[PASS] lava surface is visible damage boundary expected 320, got 320
+[PASS] lava contact removes a life    expected death, got death
+[PASS] jumping above lava is safe     expected nil, got nil
+[PASS] safe starting position         expected nil, got nil
+[PASS] actual lava opens death screen expected died, got died
+[PASS] actual lava costs one life     expected 2, got 2
+[PASS] lava death respawns in castle  expected 4, got 4
+[PASS] castle respawn resumes play    expected playing, got playing
+[PASS] lava animation resets with respawn expected 0, got 0
+[PASS] moving deck resets with respawn expected 0, got 0
+[PASS] crusher resets with respawn    expected idle, got idle
+[PASS] last life in lava offers retry expected retry_wait, got retry_wait
+[PASS] castle retry grants lives      expected 3, got 3
+[PASS] castle retry keeps level       expected 4, got 4
+[PASS] castle scene renders bridge    got true
+[PASS] castle scene renders stepping_stones got true
+[PASS] lava renders red               got true
+[PASS] castle ceiling renders grey bricks got true
+[PASS] castle completion works        expected stage_finished, got stage_finished
+[PASS] castle can return to selector  expected stage_select, got stage_select
+[PASS] return highlights castle card  expected 4, got 4
+[PASS] castle can restart from red card expected 4, got 4
+[PASS] castle repeat restores lives   expected 3, got 3
+[PASS] castle theme clears on ordinary level expected nil, got nil
+[SUMMARY] 64/64 PASS
+[RUNNER] Starting test: music
+[MUSIC] Theme not found: theme.mp3. Continuing without music.
+[MUSIC] Could not play theme.mp3: src/selftest/test_music.lua:12: invalid audio fixture
+[MUSIC] Could not play theme.mp3: src/selftest/test_music.lua:17: playback fixture error
+[MUSIC] Theme not found: level.mp3. Continuing without music.
+[GAME] Reloading level from disk...
+[GAME] Reloading level from disk...
+[GAME] Reloading level from disk...
+[GAME] Reloading level from disk...
+[TEST] music
+[PASS] disabled theme does not start  got false
+[PASS] disabled theme does not load   expected 0, got 0
+[PASS] missing theme is optional      got false
+[PASS] missing theme does not decode  expected 0, got 0
+[PASS] invalid audio does not crash   got false
+[PASS] invalid audio leaves no source expected nil, got nil
+[PASS] valid theme starts             got true
+[PASS] configured path is used        expected theme.mp3, got theme.mp3
+[PASS] long music streams             expected stream, got stream
+[PASS] theme loops                    got true
+[PASS] configured volume is used      expected 0.4, got 0.4
+[PASS] repeat start does not load another source expected 2, got 2
+[PASS] repeat start does not restart song expected 1, got 1
+[PASS] stopped source can resume playback expected 2, got 2
+[PASS] stop stops playback            got true
+[PASS] stop releases audio resources  got true
+[PASS] stop clears stored source      expected nil, got nil
+[PASS] stop is safe twice             got true
+[PASS] volume is clamped high         expected 1, got 1
+[PASS] volume is clamped low          expected 0, got 0
+[PASS] playback errors are optional   got false
+[PASS] failed playback releases created source got true
+[PASS] failed playback leaves no source expected nil, got nil
+[PASS] selector uses its configured track expected menu.mp3, got menu.mp3
+[PASS] switch stops old track         got true
+[PASS] switch releases old track      got true
+[PASS] level uses its configured track expected level.mp3, got level.mp3
+[PASS] level reload keeps same source expected 7, got 7
+[PASS] level reload keeps playback position expected 1, got 1
+[PASS] castle stops main theme        got true
+[PASS] castle selects its own track   expected castle.mp3, got castle.mp3
+[PASS] castle reload reuses its source expected 8, got 8
+[PASS] castle reload does not restart song expected 1, got 1
+[PASS] ordinary level releases castle source got true
+[PASS] ordinary level restores main theme expected level.mp3, got level.mp3
+[PASS] return to selector stops level music got true
+[PASS] return loads selector track    expected menu.mp3, got menu.mp3
+[PASS] missing destination track remains optional got false
+[PASS] missing destination stops wrong context music got true
+[PASS] missing destination leaves no source expected nil, got nil
+[PASS] real WAV streaming starts      got true
+[PASS] real source is streamed        expected stream, got stream
+[PASS] real source loops              got true
+[PASS] real source honors silent volume expected 0, got 0
+[PASS] real decoder integration succeeds nil
+[PASS] temporary fixture is removed   got nil
+[PASS] stage_select supplied MP3 starts got true
+[PASS] stage_select MP3 has duration  got true
+[PASS] stage_select MP3 loops         got true
+[PASS] level supplied MP3 starts      got true
+[PASS] level MP3 has duration         got true
+[PASS] level MP3 loops                got true
+[PASS] castle supplied MP3 starts     got true
+[PASS] castle MP3 has duration        got true
+[PASS] castle MP3 loops               got true
+[PASS] castle uses shortened 45-second loop expected 45.0100 ± 0.1000, got 45.0612
+[PASS] normal launch requests selector music expected stage_select, got stage_select
+[PASS] selector starts chosen level 1 expected 1, got 1
+[PASS] level start requests correct music 1 expected level, got level
+[PASS] map reload keeps appropriate music 1 expected level, got level
+[PASS] completion keeps appropriate music 1 expected level, got level
+[PASS] return to selector state 1     expected stage_select, got stage_select
+[PASS] return requests selector music 1 expected stage_select, got stage_select
+[PASS] selector starts chosen level 2 expected 2, got 2
+[PASS] level start requests correct music 2 expected level, got level
+[PASS] map reload keeps appropriate music 2 expected level, got level
+[PASS] completion keeps appropriate music 2 expected level, got level
+[PASS] return to selector state 2     expected stage_select, got stage_select
+[PASS] return requests selector music 2 expected stage_select, got stage_select
+[PASS] selector starts chosen level 3 expected 3, got 3
+[PASS] level start requests correct music 3 expected level, got level
+[PASS] map reload keeps appropriate music 3 expected level, got level
+[PASS] completion keeps appropriate music 3 expected level, got level
+[PASS] return to selector state 3     expected stage_select, got stage_select
+[PASS] return requests selector music 3 expected stage_select, got stage_select
+[PASS] selector starts chosen level 4 expected 4, got 4
+[PASS] level start requests correct music 4 expected castle, got castle
+[PASS] map reload keeps appropriate music 4 expected castle, got castle
+[PASS] completion keeps appropriate music 4 expected castle, got castle
+[PASS] return to selector state 4     expected stage_select, got stage_select
+[PASS] return requests selector music 4 expected stage_select, got stage_select
+[PASS] direct level launch requests main music expected level, got level
+[PASS] direct castle launch requests castle music expected castle, got castle
+[PASS] future fourth stage automatically uses castle music expected castle, got castle
+[PASS] explicit castle flag selects castle music expected castle, got castle
+[PASS] quit stops music               expected nil, got nil
+[PASS] main music routing succeeds    nil
+[SUMMARY] 87/87 PASS
+[RUNNER] Starting test: retries
+[GAME] Reloading level from disk...
+[TEST] retries
+[PASS] new run has three lives        expected 3, got 3
+[PASS] new run has two retries        expected 2, got 2
+[PASS] life count attempt 1 death 1   expected 2, got 2
+[PASS] cherries kept at death 1       expected 3, got 3
+[PASS] other items kept at death 1    expected 1, got 1
+[PASS] active power ends at death 1   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 1 expected died, got died
+[PASS] R cannot bypass death delay 1  expected died, got died
+[PASS] no early respawn 1             expected died, got died
+[PASS] respawn keeps run playing 1    expected playing, got playing
+[PASS] respawn preserves stock 1      expected 3, got 3
+[PASS] life count attempt 1 death 2   expected 1, got 1
+[PASS] cherries kept at death 2       expected 3, got 3
+[PASS] other items kept at death 2    expected 1, got 1
+[PASS] active power ends at death 2   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 2 expected died, got died
+[PASS] R cannot bypass death delay 2  expected died, got died
+[PASS] no early respawn 2             expected died, got died
+[PASS] respawn keeps run playing 2    expected playing, got playing
+[PASS] respawn preserves stock 2      expected 3, got 3
+[PASS] life count attempt 1 death 3   expected 0, got 0
+[PASS] cherries kept at death 3       expected 3, got 3
+[PASS] other items kept at death 3    expected 1, got 1
+[PASS] active power ends at death 3   expected 0, got 0
+[PASS] empty attempt waits for choice 1 expected retry_wait, got retry_wait
+[PASS] retry prompt has no automatic restart 1 expected retry_wait, got retry_wait
+[PASS] retry prompt freezes player 1  expected table: 0x0278b8add8a8, got table: 0x0278b8add8a8
+[PASS] other keys cannot exit retry prompt 1 expected retry_wait, got retry_wait
+[PASS] A cannot consume inventory while waiting 1 expected 3, got 3
+[PASS] retry screen renders 1         nil
+[PASS] retry prompt asks press r for retry 1 got true
+[PASS] retry prompt offers q to quit 1 got true
+[PASS] held R repeat cannot spend retry 1 expected retry_wait, got retry_wait
+[PASS] R retries current stage 1      expected playing, got playing
+[PASS] retry grants three lives 1     expected 3, got 3
+[PASS] retry decrements shared allowance 1 expected 1, got 1
+[PASS] retry keeps all stock 1        expected 3, got 3
+[PASS] held R cannot spend extra retry 1 expected 1, got 1
+[PASS] continue reaches next stage    expected 2, got 2
+[PASS] retries shared across Continue expected 1, got 1
+[PASS] selection keeps retries        expected 1, got 1
+[PASS] selection keeps inventory      expected 3, got 3
+[PASS] life count attempt 2 death 1   expected 2, got 2
+[PASS] cherries kept at death 4       expected 3, got 3
+[PASS] other items kept at death 4    expected 1, got 1
+[PASS] active power ends at death 4   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 4 expected died, got died
+[PASS] R cannot bypass death delay 4  expected died, got died
+[PASS] no early respawn 4             expected died, got died
+[PASS] respawn keeps run playing 4    expected playing, got playing
+[PASS] respawn preserves stock 4      expected 3, got 3
+[PASS] normal R really recreates the stage got true
+[PASS] normal R keeps remaining lives expected 2, got 2
+[PASS] normal R keeps remaining retries expected 1, got 1
+[PASS] normal R keeps cherries        expected 3, got 3
+[PASS] normal R keeps future items    expected 1, got 1
+[PASS] life count attempt 2 death 2   expected 1, got 1
+[PASS] cherries kept at death 5       expected 3, got 3
+[PASS] other items kept at death 5    expected 1, got 1
+[PASS] active power ends at death 5   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 5 expected died, got died
+[PASS] R cannot bypass death delay 5  expected died, got died
+[PASS] no early respawn 5             expected died, got died
+[PASS] respawn keeps run playing 5    expected playing, got playing
+[PASS] respawn preserves stock 5      expected 3, got 3
+[PASS] life count attempt 2 death 3   expected 0, got 0
+[PASS] cherries kept at death 6       expected 3, got 3
+[PASS] other items kept at death 6    expected 1, got 1
+[PASS] active power ends at death 6   expected 0, got 0
+[PASS] empty attempt waits for choice 2 expected retry_wait, got retry_wait
+[PASS] retry prompt has no automatic restart 2 expected retry_wait, got retry_wait
+[PASS] retry prompt freezes player 2  expected table: 0x0278b687b1b0, got table: 0x0278b687b1b0
+[PASS] other keys cannot exit retry prompt 2 expected retry_wait, got retry_wait
+[PASS] A cannot consume inventory while waiting 2 expected 3, got 3
+[PASS] retry screen renders 2         nil
+[PASS] retry prompt asks press r for retry 2 got true
+[PASS] retry prompt offers q to quit 2 got true
+[PASS] held R repeat cannot spend retry 2 expected retry_wait, got retry_wait
+[PASS] R retries current stage 2      expected playing, got playing
+[PASS] retry grants three lives 2     expected 3, got 3
+[PASS] retry decrements shared allowance 2 expected 0, got 0
+[PASS] retry keeps all stock 2        expected 3, got 3
+[PASS] held R cannot spend extra retry 2 expected 0, got 0
+[PASS] life count attempt 3 death 1   expected 2, got 2
+[PASS] cherries kept at death 7       expected 3, got 3
+[PASS] other items kept at death 7    expected 1, got 1
+[PASS] active power ends at death 7   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 7 expected died, got died
+[PASS] R cannot bypass death delay 7  expected died, got died
+[PASS] no early respawn 7             expected died, got died
+[PASS] respawn keeps run playing 7    expected playing, got playing
+[PASS] respawn preserves stock 7      expected 3, got 3
+[PASS] life count attempt 3 death 2   expected 1, got 1
+[PASS] cherries kept at death 8       expected 3, got 3
+[PASS] other items kept at death 8    expected 1, got 1
+[PASS] active power ends at death 8   expected 0, got 0
+[PASS] ordinary death uses respawn countdown 8 expected died, got died
+[PASS] R cannot bypass death delay 8  expected died, got died
+[PASS] no early respawn 8             expected died, got died
+[PASS] respawn keeps run playing 8    expected playing, got playing
+[PASS] respawn preserves stock 8      expected 3, got 3
+[PASS] life count attempt 3 death 3   expected 0, got 0
+[PASS] cherries kept at death 9       expected 3, got 3
+[PASS] other items kept at death 9    expected 1, got 1
+[PASS] active power ends at death 9   expected 0, got 0
+[PASS] ninth death ends run           expected game_over, got game_over
+[PASS] exactly nine lives available   expected 9, got 9
+[PASS] both retries have been spent   expected 0, got 0
+[PASS] inventory retained during Game Over expected 3, got 3
+[PASS] Game Over is white             got true
+[PASS] Game Over is large             got true
+[PASS] Game Over is centered          expected 255.5000 ± 10.0000, got 247.5000
+[PASS] keys cannot bypass final display expected game_over, got game_over
+[PASS] Game Over lasts three seconds  expected game_over, got game_over
+[PASS] inventory not cleared early    expected 3, got 3
+[PASS] Game Over returns to stage select expected stage_select, got stage_select
+[PASS] inventory cleared after final delay expected 0, got 0
+[PASS] other items cleared after final delay expected 0, got 0
+[PASS] run no longer active           got false
+[PASS] new run restores three lives   expected 3, got 3
+[PASS] new run restores two retries   expected 2, got 2
+[PASS] new run inventory empty        expected 0, got 0
+[PASS] quit test reaches retry choice expected retry_wait, got retry_wait
+[PASS] Q ends run through Game Over   expected game_over, got game_over
+[PASS] Q preserves inventory until final display ends expected 3, got 3
+[PASS] Q returns to stage selector    expected stage_select, got stage_select
+[PASS] Q clears inventory             expected 0, got 0
+[SUMMARY] 127/127 PASS
+[RUNNER] Starting test: powerups
+[GAME] Reloading level from disk...
+[GAME] Reloading level from disk...
+[TEST] powerups
+[PASS] first cherry grants 30s        expected 30, got 30
+[PASS] pickup disappears into collected animation got true
+[PASS] one pickup cannot be collected repeatedly expected 0, got 0
+[PASS] extra cherries are stored      expected 2, got 2
+[PASS] extra pickups do not refresh active timer expected 17, got 17
+[PASS] using a cherry consumes exactly one expected 1, got 1
+[PASS] using a cherry refreshes to 30, not 47 expected 30, got 30
+[PASS] pickup after expiry preserves stored cherries expected 1, got 1
+[PASS] pickup after expiry activates immediately expected 30, got 30
+[PASS] no power means no projectile   expected nil, got nil
+[PASS] no projectile before release frame expected nil, got nil
+[PASS] throw animation shown          expected throw, got throw
+[PASS] release frame produces projectile got table: 0x0278b8ad6968
+[PASS] projectile faces right         expected 1, got 1
+[PASS] one shot per throw             expected nil, got nil
+[PASS] holding C does not repeat throws expected nil, got nil
+[PASS] throw can happen while moving  got true
+[PASS] throw can happen while jumping got true
+[PASS] left facing projectile         expected -1, got -1
+[PASS] power expires at zero          expected 0, got 0
+[PASS] A with empty inventory has no effect got false
+[PASS] inventory supports other item IDs expected 1, got 1
+[PASS] one hit defeats dude_monster   got true
+[PASS] rock stops after first enemy dude_monster got nil
+[PASS] hit removes projectile dude_monster got true
+[PASS] dead enemy removed from physics dude_monster got false
+[PASS] dead enemy cannot hurt player dude_monster expected nil, got nil
+[PASS] death animation starts dude_monster expected death, got death
+[PASS] death animation advances dude_monster got true
+[PASS] death animation completes dude_monster got true
+[PASS] one hit defeats owlet_monster  got true
+[PASS] rock stops after first enemy owlet_monster got nil
+[PASS] hit removes projectile owlet_monster got true
+[PASS] dead enemy removed from physics owlet_monster got false
+[PASS] dead enemy cannot hurt player owlet_monster expected nil, got nil
+[PASS] death animation starts owlet_monster expected death, got death
+[PASS] death animation advances owlet_monster got true
+[PASS] death animation completes owlet_monster got true
+[PASS] wall destroys rock             got true
+[PASS] wall shields enemy behind it   got nil
+[PASS] rock stops at wall surface     expected 84, got 84
+[PASS] straight flight keeps height   expected 100, got 100
+[PASS] left rock travels left         expected 168, got 168
+[PASS] missed rocks expire            got true
+[PASS] demo loads five visual cherries expected 5, got 5
+[PASS] practice launch keeps normal stages separate expected 1, got 1
+[PASS] no initial inventory           expected 0, got 0
+[PASS] real overlap collects exported cherry expected 30, got 30
+[PASS] real pickup marked collected   got true
+[PASS] second mapped cherry enters inventory expected 1, got 1
+[PASS] A activates without pausing    expected 30, got 30
+[PASS] A does not pause game          got false
+[PASS] A consumed stored item during gameplay expected 0, got 0
+[PASS] keyboard repeat does not consume more expected 2, got 2
+[PASS] pause freezes power timer      expected 30, got 30
+[PASS] pause freezes pickup animations expected 0.3, got 0.3
+[PASS] A also works while paused      expected 1, got 1
+[PASS] inventory pause screen renders got true
+[PASS] real C input processed         nil
+[PASS] real throw creates one rock    expected 1, got 1
+[PASS] pause freezes projectile       expected 273.6, got 273.6
+[PASS] actual game projectile defeats mapped enemy got true
+[PASS] actual hit consumes projectile expected 0, got 0
+[PASS] actual game removes completed death animation expected 2, got 2
+[PASS] pit damage still removes a life expected 2, got 2
+[PASS] death removes active power     expected 0, got 0
+[PASS] death preserves carried cherries expected 1, got 1
+[PASS] death removes rocks            expected 0, got 0
+[PASS] respawn restores all cherry pickups expected 5, got 5
+[PASS] respawn resets pickup state    got false
+[PASS] respawn has no power           expected 0, got 0
+[PASS] reload preserves inventory     expected 2, got 2
+[PASS] reload restores pickups        expected 5, got 5
+[PASS] normal level loads current user-mapped cherries expected 1, got 1
+[PASS] continue preserves stored cherries into stage 2 expected 2, got 2
+[PASS] continue resets active power into stage 2 expected 0, got 0
+[PASS] inactive new-stage pickup activates 2 expected 30, got 30
+[PASS] activation keeps saved stock 2 expected 2, got 2
+[PASS] active new-stage pickup enters inventory 2 expected 3, got 3
+[PASS] extra pickup does not extend timer 2 expected 30, got 30
+[PASS] continue preserves stored cherries into stage 3 expected 3, got 3
+[PASS] continue resets active power into stage 3 expected 0, got 0
+[PASS] inactive new-stage pickup activates 3 expected 30, got 30
+[PASS] activation keeps saved stock 3 expected 3, got 3
+[PASS] active new-stage pickup enters inventory 3 expected 4, got 4
+[PASS] extra pickup does not extend timer 3 expected 30, got 30
+[PASS] continue preserves stored cherries into stage 4 expected 4, got 4
+[PASS] continue resets active power into stage 4 expected 0, got 0
+[PASS] inactive new-stage pickup activates 4 expected 30, got 30
+[PASS] activation keeps saved stock 4 expected 4, got 4
+[PASS] active new-stage pickup enters inventory 4 expected 5, got 5
+[PASS] extra pickup does not extend timer 4 expected 30, got 30
+[PASS] castle reached with accumulated stock expected 4, got 4
+[PASS] five stored cherries available in castle expected 5, got 5
+[PASS] saved cherry usable in castle  expected 30, got 30
+[PASS] castle activation consumes one saved cherry expected 4, got 4
+[PASS] changing levels through selector keeps inventory expected 4, got 4
+[PASS] explicit replay preserves run inventory expected 4, got 4
+[SUMMARY] 98/98 PASS
+[RUNNER] Starting test: narrator
+[GAME] Reloading level from disk...
+[TEST] narrator
+[PASS] level 2.1 has three authored lines expected 3, got 3
+[PASS] unconfigured levels have no unexpected text expected 0, got 0
+[PASS] intro waits for its delay      expected nil, got nil
+[PASS] intro does not appear early    expected nil, got nil
+[PASS] intro appears                  expected getting_used_to_world, got getting_used_to_world
+[PASS] intro expires                  expected nil, got nil
+[PASS] offscreen activated mutant does not trigger expected nil, got nil
+[PASS] mutant vertically outside view does not trigger expected nil, got nil
+[PASS] dead creature does not trigger expected nil, got nil
+[PASS] visible mutant arms warning    expected pending, got pending
+[PASS] player sees creature before warning expected nil, got nil
+[PASS] warning appears after delay    expected unexpected_mutant, got unexpected_mutant
+[PASS] warning is bold                got true
+[PASS] warning is red                 got true
+[PASS] shake is at most one logical pixel got true
+[PASS] horizontal shake settles       expected 0, got 0
+[PASS] vertical shake settles         expected 0, got 0
+[PASS] warning expires                expected nil, got nil
+[PASS] later mutants do not repeat surprise expected nil, got nil
+[PASS] ordinary respawn does not replay delivered lines expected nil, got nil
+[PASS] first wave cannot arm second warning expected nil, got nil
+[PASS] chasing first-wave mutant is not wave two expected nil, got nil
+[PASS] visible second-wave creature arms new line expected pending, got pending
+[PASS] second warning keeps the reveal delay expected nil, got nil
+[PASS] second wave displays requested wording expected There is something seriously wrong here..., got There is something seriously wrong here...
+[PASS] second warning uses red bold styling got true
+[PASS] second warning uses same shake strength expected 1, got 1
+[PASS] second creature in wave does not repeat line expected nil, got nil
+[PASS] warning overrides intro if encountered early expected unexpected_mutant, got unexpected_mutant
+[PASS] death cancels unseen warning timer expected nil, got nil
+[PASS] warning can trigger on next encounter if never delivered expected unexpected_mutant, got unexpected_mutant
+[PASS] custom trigger initially waits: player_x expected nil, got nil
+[PASS] custom trigger fires: player_x expected custom, got custom
+[PASS] custom trigger initially waits: region expected nil, got nil
+[PASS] custom trigger fires: region   expected custom, got custom
+[PASS] custom trigger initially waits: time expected nil, got nil
+[PASS] custom trigger fires: time     expected custom, got custom
+[PASS] game update delivers intro     expected getting_used_to_world, got getting_used_to_world
+[PASS] intro draws                    got true
+[PASS] pause freezes caption lifetime expected 0, got 0
+[PASS] pause freezes all narration timers expected 0.66, got 0.66
+[PASS] actual viewport arms warning   expected pending, got pending
+[PASS] live warning supersedes intro  expected unexpected_mutant, got unexpected_mutant
+[PASS] red warning draws              got true
+[PASS] render includes visible red warning text got true
+[PASS] R reload resets narrator instance expected not table: 0x0278b8d0e088, got table: 0x0278b8a202a0
+[PASS] R reload allows first encounter again expected nil, got nil
+[PASS] changing stage replaces warnings with tutorial expected welcome_and_move, got welcome_and_move
+[SUMMARY] 48/48 PASS
+[RUNNER] Starting test: world1_narration
+[GAME] Reloading level from disk...
+[TEST] world1_narration
+[PASS] stage has greeting and contextual guidance 1.1 got true
+[PASS] calm text before mutation 1.1/welcome_and_move expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/welcome_and_move expected nil, got nil
+[PASS] calm text before mutation 1.1/learn_jump expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/learn_jump expected nil, got nil
+[PASS] calm text before mutation 1.1/first_cherry expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/first_cherry expected nil, got nil
+[PASS] calm text before mutation 1.1/learn_run expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/learn_run expected nil, got nil
+[PASS] position cue inside stage learn_run got true
+[PASS] calm text before mutation 1.1/first_spikes expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/first_spikes expected nil, got nil
+[PASS] position cue inside stage first_spikes got true
+[PASS] calm text before mutation 1.1/first_level_confidence expected nil, got nil
+[PASS] no surprise shake before mutation 1.1/first_level_confidence expected nil, got nil
+[PASS] position cue inside stage first_level_confidence got true
+[PASS] greeting waits briefly 1.1     expected nil, got nil
+[PASS] game starts greeting 1.1       got table: 0x027828be6b38
+[PASS] greeting renders 1.1           got true
+[PASS] stage has greeting and contextual guidance 1.2 got true
+[PASS] calm text before mutation 1.2/timing_welcome expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/timing_welcome expected nil, got nil
+[PASS] calm text before mutation 1.2/wooden_platform_hint expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/wooden_platform_hint expected nil, got nil
+[PASS] position cue inside stage wooden_platform_hint got true
+[PASS] calm text before mutation 1.2/watch_the_rhythm expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/watch_the_rhythm expected nil, got nil
+[PASS] position cue inside stage watch_the_rhythm got true
+[PASS] calm text before mutation 1.2/rhythm_closure expected nil, got nil
+[PASS] no surprise shake before mutation 1.2/rhythm_closure expected nil, got nil
+[PASS] position cue inside stage rhythm_closure got true
+[PASS] greeting waits briefly 1.2     expected nil, got nil
+[PASS] game starts greeting 1.2       got table: 0x0278ad9195d0
+[PASS] greeting renders 1.2           got true
+[PASS] stage has greeting and contextual guidance 1.3 got true
+[PASS] calm text before mutation 1.3/crusher_guidance expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/crusher_guidance expected nil, got nil
+[PASS] calm text before mutation 1.3/crumbling_platform_hint expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/crumbling_platform_hint expected nil, got nil
+[PASS] position cue inside stage crumbling_platform_hint got true
+[PASS] calm text before mutation 1.3/take_the_lead expected nil, got nil
+[PASS] no surprise shake before mutation 1.3/take_the_lead expected nil, got nil
+[PASS] position cue inside stage take_the_lead got true
+[PASS] greeting waits briefly 1.3     expected nil, got nil
+[PASS] game starts greeting 1.3       got table: 0x0278bb255298
+[PASS] greeting renders 1.3           got true
+[PASS] stage has greeting and contextual guidance 1.4 got true
+[PASS] calm text before mutation 1.4/castle_companion expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/castle_companion expected nil, got nil
+[PASS] calm text before mutation 1.4/stored_cherries_and_pause expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/stored_cherries_and_pause expected nil, got nil
+[PASS] position cue inside stage stored_cherries_and_pause got true
+[PASS] calm text before mutation 1.4/castle_confidence expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/castle_confidence expected nil, got nil
+[PASS] position cue inside stage castle_confidence got true
+[PASS] calm text before mutation 1.4/mask_dude_guidance expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/mask_dude_guidance expected nil, got nil
+[PASS] calm text before mutation 1.4/world_one_closure expected nil, got nil
+[PASS] no surprise shake before mutation 1.4/world_one_closure expected nil, got nil
+[PASS] position cue inside stage world_one_closure got true
+[PASS] greeting waits briefly 1.4     expected nil, got nil
+[PASS] game starts greeting 1.4       got table: 0x0278b8d22d88
+[PASS] greeting renders 1.4           got true
+[PASS] movement taught first          expected welcome_and_move, got welcome_and_move
+[PASS] jump can arm without passing first steps expected ready, got ready
+[PASS] one caption at a time          expected welcome_and_move, got welcome_and_move
+[PASS] jump follows greeting while player waits expected learn_jump, got learn_jump
+[PASS] delivered basics do not repeat on death expected nil, got nil
+[PASS] walking below high cherry does not claim pickup expected nil, got nil
+[PASS] approaching first cherry explains C expected first_cherry, got first_cherry
+[PASS] castle companion remains confident expected castle_companion, got castle_companion
+[PASS] offscreen boss is not announced expected nil, got nil
+[PASS] castle boss arms practical guidance expected pending, got pending
+[PASS] boss guidance gives player time to look expected castle_companion, got castle_companion
+[PASS] visible boss receives calm guidance expected mask_dude_guidance, got mask_dude_guidance
+[PASS] pause freezes tutorial         expected 0, got 0
+[PASS] R creates fresh tutorial       expected not table: 0x0278afb64ac0, got table: 0x0278b89b51d0
+[PASS] R lets player read greeting again expected nil, got nil
+[SUMMARY] 78/78 PASS
+[RUNNER] Starting test: parasite_dude
+[GAME] Reloading level from disk...
+[TEST] parasite_dude
+[PASS] five initial HP                expected 5, got 5
+[PASS] larger terrain body width      expected 40, got 40
+[PASS] larger terrain body height     expected 48, got 48
+[PASS] 48px animation cells           expected 48, got 48
+[PASS] walk strip has six frames      expected 288, got 288
+[PASS] run strip has six frames       expected 288, got 288
+[PASS] distant player uses walking    expected walk, got walk
+[PASS] near player uses running       expected run, got run
+[PASS] chase stays grounded for four seconds expected 240.0000 ± 0.0010, got 240.0000
+[PASS] mutant never starts a boss hop got nil
+[PASS] grounded chase has no upward velocity expected 0, got 0
+[PASS] contact box ignores outer art  expected 28, got 28
+[PASS] rock reduces HP once 1         expected 4, got 4
+[PASS] rock stops at mutant 1         got true
+[PASS] hit does not displace X 1      expected 693.5, got 693.5
+[PASS] hit does not displace Y 1      expected 240, got 240
+[PASS] survives nonfatal hit 1        got nil
+[PASS] nonfatal hit feedback state 1  expected hit, got hit
+[PASS] rock reduces HP once 2         expected 3, got 3
+[PASS] rock stops at mutant 2         got true
+[PASS] hit does not displace X 2      expected 693.5, got 693.5
+[PASS] hit does not displace Y 2      expected 240, got 240
+[PASS] survives nonfatal hit 2        got nil
+[PASS] nonfatal hit feedback state 2  expected hit, got hit
+[PASS] rock reduces HP once 3         expected 2, got 2
+[PASS] rock stops at mutant 3         got true
+[PASS] hit does not displace X 3      expected 693.5, got 693.5
+[PASS] hit does not displace Y 3      expected 240, got 240
+[PASS] survives nonfatal hit 3        got nil
+[PASS] nonfatal hit feedback state 3  expected hit, got hit
+[PASS] rock reduces HP once 4         expected 1, got 1
+[PASS] rock stops at mutant 4         got true
+[PASS] hit does not displace X 4      expected 693.5, got 693.5
+[PASS] hit does not displace Y 4      expected 240, got 240
+[PASS] survives nonfatal hit 4        got nil
+[PASS] nonfatal hit feedback state 4  expected hit, got hit
+[PASS] rock reduces HP once 5         expected 0, got 0
+[PASS] rock stops at mutant 5         got true
+[PASS] hit does not displace X 5      expected 693.5, got 693.5
+[PASS] hit does not displace Y 5      expected 240, got 240
+[PASS] fifth rock kills               got true
+[PASS] dead mutant removed from collision got false
+[PASS] dead mutant cannot hurt player expected nil, got nil
+[PASS] same final fade interval as Mask Dude got true
+[PASS] fade draws                     got true
+[PASS] death finishes                 got true
+[PASS] larger mutant stops before cliff got true
+[PASS] cliff does not trigger falling or jumping expected 240.0000 ± 0.0100, got 240.0000
+[PASS] 2.1 registered as fifth stage  expected 5, got 5
+[PASS] direct launch starts play      expected playing, got playing
+[PASS] test stage has room for encounters got true
+[PASS] mutant preserves authored X    expected 1837.33, got 1837.33
+[PASS] mutant preserves authored Y    expected 140.667, got 140.667
+[PASS] mutant waits for camera        got false
+[PASS] all authored enemies are spawned expected 11, got 11
+[PASS] usual enemies remain for comparison got true
+[PASS] stage includes spikes          got true
+[PASS] stage includes fire bar        expected 1, got 1
+[PASS] stage includes moving deck     got true
+[PASS] cherries available             got true
+[PASS] offscreen mutant stays at authored position expected 1837.33, got 1837.33
+[PASS] camera entry activates mutant  got true
+[PASS] mixed-size encounter renders   got true
+[PASS] pause freezes mutant feedback  expected 0.2800 ± 0.0010, got 0.2800
+[PASS] dead mutant disappears from level got true
+[PASS] reload restores five HP        expected 5, got 5
+[PASS] reload restores authored placement expected 1837.33, got 1837.33
+[PASS] death respawn restores mutant  expected 5, got 5
+[PASS] selector second row opens 2.1  expected 5, got 5
+[SUMMARY] 69/69 PASS

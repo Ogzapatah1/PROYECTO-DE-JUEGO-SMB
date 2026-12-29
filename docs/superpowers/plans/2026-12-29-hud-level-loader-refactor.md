@@ -77,17 +77,17 @@ level is {map,world,hazards,castle,firebars,movingPlatforms,crushers,
 crumblingPlatforms,player,camera}. Collections are fresh arrays; castle may be nil.
 Loader uses the existing classes and map readers, not replacement algorithms.
 
-- [ ] Add construction tests for real exported maps, fresh world/instance identities, spawn/fallback and initial camera. Before implementation, fail only because src.level_loader does not exist.
-- [ ] Move map load, hazard/castle collection, bump world registration, procedural object construction, player spawn/new player and camera creation into LevelLoader.load, preserving construction order and current fallback (map width*tilewidth/2, tileheight*4).
-- [ ] In main's existing loadGame wrapper, assign returned objects to the same locals. Keep inventory transfer onto the new player in main. Do not convert all callbacks/tests to a new scene/global object.
-- [ ] Keep Display.load, input initialization, stage/run-budget decisions, lives/paused/game-state reset, enemy/pickup spawning, Narrator.forLevel and music routing in main in their current order. Existing spawnEnemies/resetPickups/respawnPlayer stay in place; do not silently rebuild the whole level on ordinary respawn.
-- [ ] Remove only imports now owned exclusively by the loader: Player, Camera, procedural hazard constructors, Castle and bump if no other main usage remains. Leave unrelated imports/formatting alone.
-- [ ] Test real map dimensions/spawn against Tilemap readers, camera bounds/initial position, world:hasItem(player), and correct hazard/world references. A second load must create different world/player/list objects. Use castle 1.4 to check lava/hazards, and 2.1 for current user-authored content; avoid fixed encounter counts/positions.
-- [ ] Exercise selector start, direct --level=2.1, --powerup-demo, R reload, ordinary death/respawn, R retry/Q Game Over, Continue/S and castle/normal music. Existing retries/powerups/narrator tests must retain budget/inventory/reset/history assertions.
-- [ ] Run --test=level_loader,levels,asset_library,visual_objects,castle,music,retries,powerups,narrator,world1_narration,parasite_dude, then the complete existing suite list plus hud and level_loader. Require zero failures.
-- [ ] Review diff and compare HUD/narrator renders to accepted Task 1. Map/animation/dialogue/AI files must remain unchanged by this refactor.
-- [ ] **STOP FOR USER PLAYTEST.** Ask the user to start a stage, export/save a map and R reload, collect/store cherries, die/respawn, Continue from 1.4 to 2.1 and check both narrator waves. Verify lives/continues/inventory feel unchanged; do not begin enemy refactoring.
-- [ ] After acceptance, record it and make a separate local commit for loader extraction. No automatic third extraction or GitHub push.
+- [x] Add construction tests for real exported maps, fresh world/instance identities, spawn/fallback and initial camera. Before implementation, fail only because src.level_loader does not exist.
+- [x] Move map load, hazard/castle collection, bump world registration, procedural object construction, player spawn/new player and camera creation into LevelLoader.load, preserving construction order and current fallback (map width*tilewidth/2, tileheight*4).
+- [x] In main's existing loadGame wrapper, assign returned objects to the same locals. Keep inventory transfer onto the new player in main. Do not convert all callbacks/tests to a new scene/global object.
+- [x] Keep Display.load, input initialization, stage/run-budget decisions, lives/paused/game-state reset, enemy/pickup spawning, Narrator.forLevel and music routing in main in their current order. Existing spawnEnemies/resetPickups/respawnPlayer stay in place; do not silently rebuild the whole level on ordinary respawn.
+- [x] Remove only imports now owned exclusively by the loader: Player, Camera, procedural hazard constructors, Castle and bump if no other main usage remains. Leave unrelated imports/formatting alone.
+- [x] Test real map dimensions/spawn against Tilemap readers, camera bounds/initial position, world:hasItem(player), and correct hazard/world references. A second load must create different world/player/list objects. Use castle 1.4 to check lava/hazards, and 2.1 for current user-authored content; avoid fixed encounter counts/positions.
+- [x] Exercise selector start, direct --level=2.1, --powerup-demo, R reload, ordinary death/respawn, R retry/Q Game Over, Continue/S and castle/normal music. Existing retries/powerups/narrator tests must retain budget/inventory/reset/history assertions.
+- [x] Run --test=level_loader,levels,asset_library,visual_objects,castle,music,retries,powerups,narrator,world1_narration,parasite_dude, then the complete existing suite list plus hud and level_loader. Require zero failures.
+- [x] Review diff and compare HUD/narrator renders to accepted Task 1. Map/animation/dialogue/AI files must remain unchanged by this refactor.
+- [x] **STOP FOR USER PLAYTEST.** User accepted level loading, then confirmed their Tiled edits in 2.1 update with R and conversations still work. No enemy refactoring started.
+- [x] After acceptance, record it and make a separate local commit for loader extraction. The user subsequently explicitly authorized merging into main, retesting and pushing to GitHub; no third extraction.
 
 ## Finish criteria
 

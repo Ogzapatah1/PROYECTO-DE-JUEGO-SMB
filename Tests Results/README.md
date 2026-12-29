@@ -1,5 +1,11 @@
 # Test results and render previews
 
+**Accepted HUD/loader refactor: 1812/1812 across 35 suites**, stderr empty.
+Reports: level_loader_full_stdout.txt and refactor_merge_preflight_stdout.txt.
+Five HUD frames and six initial stage/practice renders match their pre-extraction
+baselines. The user accepted both changes, including Tiled edits reloaded with R
+and working conversations. Historical results follow.
+
 **Latest accepted-conversation/HUD run: 1559/1559 across 33 suites**, stderr
 empty. Report: narrator_accepted_full_stdout.txt. User confirmed trust through
 World 1 and shared shock in 2.1 after their edits. Tutorial has 78 checks;
