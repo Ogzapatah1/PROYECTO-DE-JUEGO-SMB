@@ -1,6 +1,11 @@
 # Automated selftests
 
-The project now has **33 suites**, including `parasite_dude`, `narrator` and
+The project now has **34 suites**, including HUD extraction tests. Latest full
+run: **1582/1582**, stderr empty, in `Tests Results/hud_refactor_full_stdout.txt`.
+Five accepted baseline frames match exactly. User playtest is pending; loader
+work must wait. Earlier verification below is historical.
+
+Prior to extraction there were 33 suites, including `parasite_dude`, `narrator` and
 `world1_narration`. Latest full run with accepted conversations/HUD: **1559/1559**,
 including 78 World 1 checks; stderr empty. Report:
 `Tests Results/narrator_accepted_full_stdout.txt`. Optional dialogue removals
@@ -21,7 +26,7 @@ Run commands from the game folder. Tests execute through LÖVE, including its gr
 All suites:
 
 ~~~powershell
-& 'C:\Program Files\LOVE\lovec.exe' . --test=world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
+& 'C:\Program Files\LOVE\lovec.exe' . --test=hud,world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
 ~~~
 
 Selected suites:
@@ -41,13 +46,14 @@ Direct gameplay launch (bypasses the selector):
 
 ## Suite inventory
 
-All 33 suites are listed in the complete command above. Report counts vary with
+All 34 suites are listed in the complete command above. Report counts vary with
 map edits and feature changes; do not add separately dated reports into a claimed
 fresh full run. At close the latest affected counts are powerups **98** and retries
 **127**. Mask Dude has **81** checks including five-hit damage and rendered bars.
 
 | Suite | Test module |
 | --- | --- |
+| hud | [test_hud.lua](test_hud.lua) |
 | world1_narration | [test_world1_narration.lua](test_world1_narration.lua) |
 | narrator | [test_narrator.lua](test_narrator.lua) |
 | parasite_dude | [test_parasite_dude.lua](test_parasite_dude.lua) |

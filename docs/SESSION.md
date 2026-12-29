@@ -2,6 +2,15 @@
 
 ## Accepted baseline and next objective
 
+**Current refactor status: HUD accepted; level-loader extraction authorized.**
+On branch refactor/hud-level-loader, src/hud.lua now draws the same corner HUD
+from values passed by main.lua. Five before/after frames match pixel-for-pixel;
+full **1582/1582 checks in 34 suites**, stderr empty. No dialogue, maps, enemy
+behavior or overlay changes. The user confirmed the HUD looks/works the same
+and authorized the loader step. Save the accepted HUD separately, then extract
+level construction only and stop again for the user's playtest. No new push.
+[Plan](superpowers/plans/2026-12-29-hud-level-loader-refactor.md).
+
 **Level 2.1 is finished.** The user modified/tested the map, likes the mutant
 reveal and animations, and explicitly closed the level. Preserve current maps
 and artwork. **1.1–1.4** establish the cute game's mechanics and expectations;

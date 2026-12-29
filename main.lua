@@ -17,6 +17,7 @@ local Tilemap   = require("src/tilemap")
 local Camera    = require("src/camera")
 local Gameplay  = require("src/gameplay")
 local Display   = require("src.display")
+local Hud       = require("src.hud")
 local Firebar   = require("src.obstacles.firebar")
 local MovingPlatform = require("src.obstacles.moving_platform")
 local Crusher = require("src.obstacles.falling_crusher")
@@ -538,8 +539,6 @@ end
 -- ─── LOVE.DRAW ───────────────────────────────────────────────────────────────
 -- Runs every frame after update. Drawing only — no logic here.
 
-local debugFont, livesFont
-
 local function drawGame()
     if gameState == "stage_select" then
         stageSelector:draw()
@@ -580,26 +579,14 @@ local function drawGame()
     end
     love.graphics.pop()
 
-    -- HUD stays fixed on screen; small diagnostics leave the level visible.
-    if not debugFont then
-        debugFont = love.graphics.newFont(12)
-        livesFont = love.graphics.newFont(12)
-        debugFont:setFilter("nearest", "nearest")
-        livesFont:setFilter("nearest", "nearest")
-    end
-    love.graphics.push("all")
-    love.graphics.setColor(1, 1, 1, 1)
-    love.graphics.setFont(debugFont)
-    love.graphics.print("arrows=move Z=run X=jump C=throw Tab=pause R=reload", 10, 10)
-    love.graphics.print(("cam (%.0f, %.0f)"):format(camera.x, camera.y), 10, 26)
-    love.graphics.setFont(livesFont)
-    love.graphics.printf(("stage: %s"):format(stageDefinition().name), 10, 10, Display.WIDTH - 20, "right")
-    love.graphics.printf(("lives: %d"):format(lives), 10, 26, Display.WIDTH - 20, "right")
-    love.graphics.printf(("continues: %d"):format(retriesRemaining), 10, 42, Display.WIDTH - 20, "right")
-    if player.rockPowerTime > 0 then
-        love.graphics.printf(("rocks: %ds"):format(math.ceil(player.rockPowerTime)),10,58,Display.WIDTH-20,"right")
-    end
-    love.graphics.pop()
+    Hud.draw({
+        stageName = stageDefinition().name,
+        lives = lives,
+        continues = retriesRemaining,
+        rockPowerTime = player.rockPowerTime,
+        cameraX = camera.x,
+        cameraY = camera.y,
+    })
 
     if gameState=="playing" and not paused and narrator then narrator:draw() end
 
