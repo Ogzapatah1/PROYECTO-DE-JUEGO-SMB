@@ -1,234 +1,300 @@
-# 🍄 Platformer SMB — LÖVE2D Game Engine & Project
+# Platformer SMB — LÖVE2D learning project
 
-A modular, robust **Super Mario Bros-style 2D platformer engine** built from scratch in Lua using the [LÖVE2D](https://love2d.org/) framework. 
+A Lua/LÖVE2D platformer for learning game systems and building a playable game.
 
-This project is built around a **strict modular architecture**, clean separation of concerns, deterministic tile-based collision physics via [`bump.lua`](https://github.com/kikito/bump.lua), automated test suites, and live hot-reloading for rapid level design.
+**Session 3 closed, December 29, 2026: level 2.1 is finished.** The user
+accepted the edited level, mutant reveal and PixelLab animations. Preserve
+the current maps and assets, alongside accepted Mask Dude/cherry/run behavior.
 
----
+**Mutation starts in 2.1.** Cute levels 1.1–1.4 teach mechanics and establish
+expectations; larger, uglier, stronger familiar creatures start breaking them
+in 2.1. Something evil/corrupting affects the world. The narrator may hint at
+recognition and later share what they think is happening. Eventually the player
+explores more mutated, ugly, dangerous regions, initially seeking to destroy
+the source. Later the goal changes: **understand and transform it into something
+life-supporting**. A possible ending uses evasion, observation during exhaustion
+and dialogue rather than a killing blow; exact mechanics are still open.
 
-## 🎯 Purpose of the Project
+**Next session starts with the narrator in 1.1**: teach controls and build
+trust through 1.4, so the narrator and player share the shock in 2.1. This
+early narration is planned, not implemented; current dialogue is in 2.1 only.
+Then **plan 2.2–2.4** and work on **mutated Owlet for 2.2** and a
+**second, more mutated Dude Monster as the 2.4 castle's final boss**.
+**2.3 returns to normal**, sustaining uncertainty for player and narrator.
+Future attacks, sizes, HP, layouts and source/narrator details remain open.
+[Confirmed story plan](docs/WORLD_2_AND_STORY.md).
 
-The primary goals of this project are:
-1. **Engine Mastery & Educational Clarity**: To build a clean, extensible 2D platformer engine in LÖVE2D without relying on monolithic frameworks or heavy Box2D physics.
-2. **Strict Modular Architecture**: To establish clear boundaries between game systems (Input, Animation, Physics, Tilemaps, Camera, Entities, Scenes) so any module can be modified or tested independently.
-3. **High-Precision Game Feel**: To replicate responsive platforming mechanics such as variable jump height, gravity integration, wall/ceiling slide responses, and smooth camera tracking with map clamping.
-4. **Developer Workflow & Reliability**: To provide built-in automated testing (277 checks across 10 suites in the latest run) and instant live hot-reloading (`R` key) for rapid level editing in Tiled.
+Parasite Dude in 2.1 walks/chases without jumping, takes five rocks and fades
+away on defeat. Its 48px runtime walk/run frames come from the user's PixelLab
+export. The narrator has an opening line and two delayed red/bold shaking
+warnings for the two waves, on a translucent brown panel. Edit messages and
+triggers in src/narration/levels.lua, then save and R. Engine edits need relaunch.
+[Narrator guide](docs/NARRATOR.md), [enemy/art guide](docs/PARASITE_DUDE.md).
 
----
+Current run mechanics remain: cherry pickup grants 30s when inactive; while
+active, pickups enter inventory. C throws, A activates stored cherries, Tab
+pauses/shows inventory. Stock persists across deaths/retries/reloads/levels.
+Three lives + two shared retries; zero lives offers R/Q. Final loss/Q shows
+Game Over for 3s, clears stock and returns to selection.
 
-## 🛠️ Tools & Libraries Used
+Start with [the handoff](docs/SESSION.md), [Session 3 summary](docs/SESSION_2026-12-29.md),
+[progress](docs/PROGRESS.md) and [story plan](docs/WORLD_2_AND_STORY.md).
 
-| Tool / Library | Role & Description |
-| :--- | :--- |
-| **[LÖVE2D](https://love2d.org/)** (v11.x+) | 2D game framework based on Lua / LuaJIT runtime. Handles window creation, rendering, input polling, and game loop execution (`load`, `update`, `draw`). |
-| **[bump.lua](https://github.com/kikito/bump.lua)** | Simple AABB (Axis-Aligned Bounding Box) collision detection engine. Handles tile collisions, wall/ceiling bumps, sliding, and tunneling prevention without Box2D overhead. |
-| **[anim8](https://github.com/kikito/anim8)** | Sprite sheet animation library. Handles frame timing, looping, sprite clipping (`Quads`), and animation state stepping. |
-| **[STI (Simple Tiled Implementation)](https://github.com/karai17/Simple-Tiled-Implementation)** | Tiled map loader for LÖVE2D. Reads exported `.lua` tilemaps, renders tile layers, and integrates collidable tiles directly into the `bump.lua` physics world. |
-| **[Tiled Map Editor](https://www.mapeditor.org/)** | External visual level editor used to lay out tile maps, spawn points, and collision object layers. |
-| **Custom Camera Module (`src/camera.lua`)** | Custom-built camera replacing HUMP camera to avoid double-transformation bugs with STI. Manages viewport centering, configurable scale (currently 1x), and map boundary clamping. |
-| **Automated Test Runner (`src/selftest/`)** | Custom test suite framework and test dispatcher (`--test`) verifying input states, animations, player physics, map loading, camera behavior, and tile collisions. |
+## Run the game
 
----
+Install LÖVE2D and Tiled. From this game folder, use PowerShell:
 
-## 🧠 Modular Architecture & Design Philosophy
+~~~powershell
+& 'C:\Program Files\LOVE\lovec.exe' .
+~~~
 
-The project adheres to five key design principles:
+Start directly in level 1.2 for testing:
 
-### 1. Separation of Concerns
-- `main.lua` wires the modules together and currently also owns the lives, death/respawn, game-over, stage-finish, and enemy-spawn flow.
-- Input, animation, movement, map loading, camera, and enemy behavior live in focused modules inside `src/`.
+~~~powershell
+& 'C:\Program Files\LOVE\lovec.exe' . --level=1.2
+~~~
 
-### 2. Object-Oriented Instantiation & Clean Interfaces
-- **Static Singletons** (e.g., [`src/input.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/input.lua)) use **Dot notation** (`Input.isDown("jump")`) because there is only one global input manager.
-- **Instantiable Classes** (e.g., [`src/entities/player.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/entities/player.lua), [`src/animation.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/animation.lua), [`src/camera.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/camera.lua)) use **Colon notation** (`player:update(dt)`) and Lua metatables to maintain independent instance state.
+If LÖVE is on PATH, `love .` or `lovec .` also works. Code and window-configuration changes require a **game relaunch**. After exporting a map edit, **R** reloads the current stage.
 
-### 3. Top-Left Coordinate System Standardization
-- All world positions (`x, y`) and bounding box definitions across entities, `bump.lua`, and STI tilemaps standardly use **Top-Left coordinates**.
-- Translating to center offset is deferred exclusively to draw time (`self.x + self.width / 2, self.y + self.height / 2`), eliminating 16px frame-drift collision bugs.
+An ordinary launch shows the stage selector first. `--level=1.4` skips it; arrow keys navigate its twelve boxes, while Z/X/C start only available levels. Names ending in `.4` are red castle stages.
 
-### 4. Input Snapshot Architecture (Two-Frame State)
-- The input engine snapshots keyboard state between the current and previous frames to provide distinct checks:
-  - `isDown(action)`: Sustained key press (e.g., running right).
-  - `isPressed(action)`: Initial press triggered for exactly 1 frame (e.g., jumping).
-  - `isReleased(action)`: Release event triggered for exactly 1 frame (e.g., variable jump cut).
+| Control | Action |
+| --- | --- |
+| Left / Right | Move |
+| Z | Run |
+| X | Jump; hold for a higher jump |
+| C during gameplay | Throw one rock while cherry power is active |
+| A during gameplay or pause | Use one stored cherry for 30s rock power |
+| Tab (left side of keyboard) | Pause/resume gameplay; centered white PAUSED text |
+| R during play/completion | Reload/repeat while preserving lives, inventory and retries |
+| R at the retry prompt | Spend one retry and restart with three lives; keep inventory |
+| Q at the retry prompt | End the run via Game Over, then return to stage selection |
+| C | After completion: continue to the next stage |
+| F | After completion: finish/quit |
+| S | After completion: return to the stage selector |
 
-### 5. Automated Self-Testing & Live Feedback Loop
-- The engine includes an integrated selftest dispatcher. The latest run passed 277 checks across 10 suites, including Dude Monster patrol/attack behavior, safe Tiled placement, contact death, respawn, game over, and stage-finish priority. These checks do not measure code coverage or replace a playtest.
-- Pressing `R` in-game triggers live hot-reloading of map exports from disk without restarting the game.
+The game renders internally at **512×288**, then enlarges the complete frame to a **1280×720** window (2.5×) with nearest-neighbor filtering. Pixel edges stay sharp, with alternating 2/3-pixel widths at this fractional scale. The camera remains at 1× world scale; enlarging the window does not change the visible area, movement or hitboxes.
 
----
+While playing, **Tab** freezes the player, enemies, camera, animations and hazard
+timers. Press Tab again to continue from the same position. PAUSED disappears;
+the level and lives are preserved. Other shortcuts are ignored while paused.
+Pause applies during gameplay, not the selector, death or completion screens.
+Music continues playing. Relaunch after installing this code change.
 
-## 📂 Folder Structure & File Inventory
+## What is implemented
 
-```
-PROYECTO DE JUEGO SMB/
-├── conf.lua                             # LÖVE2D window configuration & module toggles
-├── main.lua                             # Main game orchestrator & test dispatcher
-├── README.md                            # Project documentation (this file)
-│
-├── assets/                              # Game art assets & level maps
-│   ├── maps/
-│   │   ├── level_1_1.tmx                # Editable Tiled source
-│   │   └── level_1_1.lua                # Tiled map export (currently 80x11 tiles)
-│   ├── sounds/                          # Audio directory (reserved for Phase 3)
-│   └── sprites/
-│       ├── Pink_Monster_*.png           # Horizontal PNG animation strips (32x32px per frame)
-│       └── Tileset.png                  # Cave tileset PNG (320x192px)
-│
-├── lib/                                 # Third-party Lua libraries
-│   ├── anim8.lua                        # Sprite animation library by Enrique García Cota
-│   ├── bump.lua                         # 2D AABB collision detection library by Enrique García Cota
-│   ├── hump/                            # Helper Utilities for Multithreaded Programming
-│   └── sti/                             # Simple Tiled Implementation loader & STI bump plugin
-│
-├── src/                                 # Game source code & core engine modules
-│   ├── animation.lua                    # Multi-file state animation loader & anim8 wrapper
-│   ├── camera.lua                       # Viewport tracking, configurable scale, & boundary clamping
-│   ├── gameplay.lua                     # Contact, finish priority, and life-state rules
-│   ├── input.lua                        # Two-frame input engine with customizable key bindings
-│   ├── tilemap.lua                      # STI map loader, bump collider registration, & bounds helper
-│   ├── ai/
-│   │   └── dude_monster.lua             # Patrol/attack decisions and tuning values
-│   ├── entities/
-│   │   ├── player.lua                   # Player class (physics, gravity, jump, bump collision, anims)
-│   │   └── enemy.lua                    # Dude Monster physics, ground sensing, terrain collision, anims
-│   ├── scenes/                          # Reserved for Phase 3 scene management
-│   └── selftest/                        # Automated unit testing suite
-│       ├── runner.lua                   # Test assertion runner & summary reporter
-│       ├── test_animation.lua           # Selftest: animation state transitions & frame stepping
-│       ├── test_bump.lua                # Selftest: AABB box collisions, tile sliding, & responses
-│       ├── test_camera.lua              # Selftest: viewport centering & map boundary clamping
-│       ├── test_enemy.lua               # Selftest: Dude Monster behavior and level spawns (56 checks)
-│       ├── test_gameplay.lua            # Selftest: outcome and life-state rules (27 checks)
-│       ├── test_contact.lua             # Selftest: contact through the real game loop (31 checks currently)
-│       ├── test_full.lua                # Selftest: core integration flow
-│       ├── test_input.lua               # Selftest: input keybinding & snapshot state testing
-│       ├── test_player.lua              # Selftest: player gravity, velocity integration, & movement
-│       ├── test_tilemap.lua             # Selftest: STI loading, tile bounds, & spawn point parsing
-│       └── TESTING.md                   # Documentation on running & expanding selftests
-│
-├── docs/                                # Technical documentation & design logs
-│   ├── CONCEPTS.md                      # Glossary of Lua, LÖVE2D, & game-dev concepts with examples
-│   ├── DECISIONS.md                     # Technical decision log (#001 – #012) with trade-offs
-│   ├── LUA_LOVE_REFERENCE.md            # Syntax reference for Lua & LÖVE2D APIs
-│   ├── PROGRESS.md                      # Feature roadmap tracking Phases 1 through 4
-│   ├── SESSION.md                       # Latest session handoff & immediate status
-│   └── WORKFLOW.md                      # AI-Human pair-programming guidelines & rules
-│
-└── 99 Notes and Concepts/               # Initial project design notes & learning material
-    ├── lua_concepts.md                  # Introductory Lua notes on tables, functions, & scope
-    └── project_summary.md               # Initial project vision document
-```
+- Pink Monster walks, runs and jumps using 32×32 animation frames, gravity, variable jump height and tile collision.
+- Three lives; pits, enemies, spikes and fireballs each use the same single-life-loss transition.
+- With lives remaining: **2-second** death screen, then respawn with inventory intact. At zero lives, retries remaining show **press r for retry / q to quit**. Two retries are shared across the run. Final exhaustion/Q shows **Game Over** in large white text for **3 seconds**, then clears inventory and returns to stage selection.
+- Completion has **Continue / Repeat / Stage selector / Quit**. S highlights the completed stage in the selector. Continuing, repeating or choosing another stage preserves remaining lives/retries/inventory. A fresh run after Game Over starts with three lives and two retries. After 1.4, Continue opens 2.1; after 2.1 it shows the existing no-more-stages message.
+- Quit and no-more-stages messages use a **3-second** ending delay before the game closes.
+- Death/respawn restores mapped enemies, resets fire-bar angles and returns platforms to their starting positions. Stage completion wins a same-frame tie with damage.
+- Shared Tiled assets and templates work across stages. Runtime behavior is not duplicated for each map.
 
-### Key Source File Descriptions
+| Feature | Current behavior |
+| --- | --- |
+| Dude Monster | Patrols at 30 px/s, chases at 45 px/s; avoids gaps |
+| Owlet Monster | Same patrol/chase speeds, but walks off platform edges |
+| Mask Dude | Optional 1.4 boss; five hits, safe chase hops every 2s, five-segment health bar |
+| Parasite Dude | First mutation in finished 2.1; five hits, ground patrol/chase, 48px frames, hit tint and death fade |
+| Owlet activation | Waits at its spawn until first entering the camera's horizontal view; then remains active offscreen |
+| Enemy contact | Living enemies have a 20×24 damage box inside a 32×32 terrain box; Dude/Owlet take one rock, Mask Dude takes five |
+| Spikes | 32×32 transparent PNG; art occupies the lower half; forgiving **20×12** damage box at offset **(6,20)** |
+| Fire bars | Code-drawn 32×32 solid pivot and 16×16 fireballs; only fireballs hurt, with a 6-pixel circular damage radius and swept rotation checks |
+| Moving platform | Code-drawn **64×16** two-block wooden deck; travels left/right and carries the player |
+| Falling crusher | Code-drawn **64×64** stone block; proximity warning, fast drop, slow rise; touching costs one life |
+| Crumbling platform | Code-drawn **64×16** cracked stone deck; standing starts collapse, then it reforms after a delay |
+| Platform collision | One-way top; jump through from below, walk/jump off, respect walls, and avoid double carrying on overlapping decks |
 
-- **[`conf.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/conf.lua)**: Sets window dimensions (512x288, 16:9 friendly at 16x9 tiles of 32px), vsync (`1`), stdout console logging (`t.console = true`), and disables unused LÖVE2D Box2D physics.
-- **[`main.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/main.lua)**: Initializes game state, sets pixel-art filter (`nearest`), wires input/player/tilemap/camera, handles camera transform math in `love.draw`, and parses `--test` CLI flags.
-- **[`src/input.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/input.lua)**: Maps virtual actions (`left`, `right`, `jump`, `run`) to keyboard keys. Maintains `downState` and `prevState` tables.
-- **[`src/animation.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/animation.lua)**: Accepts state definitions mapping animation names to PNG strip paths and frame counts. Manages frame stepping and guard-clause state changes.
-- **[`src/camera.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/camera.lua)**: Calculates target camera position based on player center and clamps it to map boundaries. `main.lua` currently sets `CAMERA_SCALE = 1`.
-- **[`src/tilemap.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/tilemap.lua)**: Loads STI maps, initializes collidable tiles via `map:bump_init(world)`, reads the player spawn and every matching enemy point from the `spawn` object layer, and returns map boundary dimensions.
-- **[`src/entities/player.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/entities/player.lua)**: Encapsulates player physics (acceleration, gravity, max speed, variable jump), registers bounding box in `bump.lua`, updates position with `world:move()`, and synchronizes state machine with animation states (`idle`, `walk`, `run`, `jump`).
-- **`src/ai/dude_monster.lua`**: Chooses each Dude Monster's patrol or attack direction and speed. Patrol walks left first and turns at gaps; attack follows a nearby player but waits at gaps. Separate enter/exit distances prevent rapid state switching.
-- **`src/entities/enemy.lua`**: Applies those decisions using idle/walk/run animation, gravity, and terrain collision through `bump.lua`. Patrol moves at 30 px/s and attack at 45 px/s. Its 20×24 contact box remains inside the 32×32 terrain box.
-- **`src/gameplay.lua`**: Checks the player's box against the enemy's smaller contact box after movement, gives the stage finish priority over contact on the same frame, and handles life loss and recovery timers.
-- **`main.lua` gameplay state**: Starts with three lives. Falling below `y = 350` or touching an enemy costs one life, shows a death overlay for 5 seconds, then respawns the player and all mapped enemies. At zero lives, a game-over overlay appears for 6 seconds before the game restarts with three lives. Reaching the right edge of the map opens a stage-finish prompt; `C` shows that no more stages are available and `F` ends the game, each after a 5-second message.
+Dude and Owlet share the enemy physics/animation class. Their behavior modules provide the different cliff rules. Owlet activation was added after reproducing enemies falling out of the map before the player reached them.
 
-### Placing Dude Monsters in Tiled
+## Current stages
 
-Open `assets/maps/level_1_1.tmx`. In the `spawn` object layer, add a **Point** object named exactly `dude_monster_spawn` for each enemy. The point marks the **top-left** of its 32×32 terrain box: put it 32 pixels above the platform surface and ensure the entire 32-pixel width has solid floor underneath. A point overlapping a floor tile or straddling a pit edge can be pushed sideways by collision resolution and fall. Duplicate, move, or delete points to change the enemy count and positions. Keep `player_spawn` for the player.
+The following is a saved-map snapshot at session close; object counts are level-design choices, not engine limits.
 
-Save and export the map to `assets/maps/level_1_1.lua`, then press `R` in the game to reload it. The game creates one Dude Monster per point and restores all of them to those positions after a death. With no `dude_monster_spawn` points, no Dude Monsters appear; random placement is no longer used.
+| Stage | Tiles / world size | Saved content | Status |
+| --- | --- | --- | --- |
+| 1.1 | 80×11 / 2560×352 px | 2 Dude Monsters, 2 Owlets, 5 spikes | User considers the level good |
+| 1.2 | 160×11 / 5120×352 px | 13 fire bars, 2 moving platforms, 3 spikes | User is happy with the level |
+| 1.3 | 150×11 / 4800×352 px | User-edited enemies, crushers and crumbling platforms; consult current TMX | User's active design layout |
+| 1.4 | 128×11 / 4096×352 px | Dude/Owlet, accepted Mask Dude boss, prior hazards and lava; consult current TMX | Castle and end boss accepted |
+| 2.1 | 112×11 / 3584×352 px | User-edited layout, two mutant waves, ordinary enemies, cherries and hazards; consult current TMX | Finished and accepted |
 
----
+All maps have a player start and the `ground`, `obstacles`, `spawn` and `hazards` layers. Level 1.3 was exported by Tiled with embedded tilesets and detached templates. The accepted 1.1/1.2 map files were left byte-for-byte unchanged. The initial 80-tile/four-fire-bar starter no longer describes the expanded 1.2.
 
-## 🛠️ Major Technical Decisions & Solutions
+## Edit any stage in Tiled
 
-All architectural decisions are documented in detail in [`docs/DECISIONS.md`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/docs/DECISIONS.md). Below is a summary of key issues resolved:
+Start with [the complete Tiled guide](docs/TILED_GUIDE.md) for step-by-step editing,
+level length, every asset, saving/exporting and troubleshooting.
 
-### 1. Decision #001 & #002: Sprite Strip Selection vs. XML Atlases
-- **Issue**: Initial sprite sheets (Kenney XML atlas) used non-uniform frame sizes requiring custom atlas parsing. `anim8` requires uniform grid layouts.
-- **Solution**: Adopted 32x32px **Pink Monster** horizontal sprite strips. Each animation state is stored in its own PNG file, allowing uniform grid creation (`anim8.newGrid(32, 32, w, h)`).
+Open [Platformer SMB.tiled-project](<Platformer SMB.tiled-project>). The Project panel exposes maps, sprite files, reusable tilesets and templates.
 
-### 2. Decision #003: Multi-File PNG Animation Architecture
-- **Issue**: Standard `anim8` examples assume one single massive spritesheet with multiple rows. The character assets came as individual PNG files per action (`Pink_Monster_Idle_4.png`, `Pink_Monster_Walk_6.png`).
-- **Solution**: Rewrote [`src/animation.lua`](file:///C:/Users/Admin/Desktop/AI%20and%20Programing/Proyects/LOVE2D/PROYECTO%20DE%20JUEGO%20SMB/src/animation.lua) to accept a state table of PNG paths. Key discovery: `anim8.newGrid` parameter order must be `grid("1-N", 1)` (columns first, row second).
+| Asset | Select / place | Layer | Anchor |
+| --- | --- | --- | --- |
+| Terrain | `cave` tileset, Stamp Brush | `ground` tile layer | Tile grid |
+| Spikes | `spikes` tileset, Stamp Brush | `obstacles` tile layer | 32×32 tile |
+| Dude | Drag `assets/editor/visual_templates/dude_monster.tx` | `spawn` object layer | Bottom-left of image frame |
+| Owlet | Drag `assets/editor/visual_templates/owlet_monster.tx` | `spawn` object layer | Bottom-left of image frame |
+| Cherry | Drag `assets/editor/visual_templates/cherry.tx` | `spawn` object layer | Bottom-left of image frame |
+| Fire bar | Drag `assets/editor/visual_templates/fire_bar.tx` | `hazards` object layer | Bottom-left of preview; pivot is 16px from its top-left |
+| Wooden platform | Drag `assets/editor/visual_templates/moving_platform.tx` | `hazards` object layer | Bottom-left of 64×16 image |
+| Player start | Drag `assets/editor/visual_templates/player_spawn.tx` if missing; otherwise move the existing start | `spawn` object layer | Visual: bottom-left; legacy Point: top-left |
 
-### 3. Decision #005: World Scale & STI Camera Integration
-- **Issue**: Combining HUMP camera with STI's native rendering (`map:draw(tx, ty, sx)`) caused double transformation (translating and scaling twice).
-- **Solution**: Replaced HUMP camera with a clean custom camera (`src/camera.lua`). Standardized world physics to 32px tile space and isolated configurable visual scaling inside the camera transform in `love.draw`.
+Templates supply names expected by the game and image previews for new placements.
+The game creates animated entities/procedural hazards at those positions and removes
+the editor pictures before rendering. Old Point templates remain supported in existing
+levels. Keep terrain solid with `collidable = true`; other layers use their runtime
+rules. See [visual placement](docs/VISUAL_OBJECTS.md) for image/legacy anchor differences.
 
-### 4. Decision #006: Top-Left Coordinate Standardization & Bump Drift Fix
-- **Issue**: The original player entity stored its center position in `(x, y)`. When passing goal coordinates to `bump.lua`'s `world:move(self, goalX, goalY)`, bump interpreted them as top-left corner coordinates. This created a cumulative 16px displacement error per frame, breaking ground checks and wall collision.
-- **Solution**: Standardized `self.x, self.y` as **Top-Left coordinates** across all entities, `bump.lua`, and STI tilemaps. Drawing offsets the origin by `+ width / 2` and `+ height / 2` at draw time.
+Select a placed instance to adjust its settings:
 
-### 5. Decision #007: Automated Selftest Suite & Hot-Reload
-- **Issue**: Manual testing for physics, tile collision, and map boundary bounds was slow and error-prone.
-- **Solution**: Built an automated test suite runner (`src/selftest/runner.lua`) with modular tests (`input`, `animation`, `player`, `tilemap`, `bump`, `camera`, `full`). Added `R` key binding in `main.lua` to hot-reload Tiled `.lua` map files instantaneously.
+| Object | Property | Units / allowed values | Lua default |
+| --- | --- | --- | --- |
+| Fire bar | `length` | Number of fireballs, integer 1–12 | 6 |
+| Fire bar | `speed` | Degrees/second, 0–360 | 60 |
+| Fire bar | `direction` | `clockwise` / `counterclockwise` | `clockwise` |
+| Fire bar | `angle` | Starting degrees, -360–360; 0 right, 90 down | 0 |
+| Moving platform | `speed` | Pixels/second, 0–600 | 60 |
+| Moving platform | `distance` | Rightward travel from its starting X, 0–4096 px | 128 |
 
----
+Use **Tiled for per-instance encounter tuning**; use Lua for shared defaults and new behavior. A platform at X=160 with distance=128 moves between X=160 and X=288, then repeats. Its 64-pixel width is separate from that distance.
 
-## 🚦 Current Project Status & Next Steps
+### Save and export
 
-### Current Status: Core systems complete; first gameplay systems underway
-- **Phase 1 (Core Engine)**: Fully complete. Input system, player physics, variable jump, gravity, multi-file animation engine operational.
-- **Phase 2 (World & Physics)**: STI map loading, `bump.lua` AABB collision resolution, custom camera tracking with map clamping, and hot-reloading are implemented.
-- **Gameplay added**: Three lives, pit or enemy-contact death and respawn, game over, a stage-finish prompt, and Dude Monsters positioned through Tiled. Each enemy patrols safely until the player is near, then pursues without crossing gaps. The four level 1.1 points now start clear of terrain and stay on their platforms. All 10 selftest suites passed on September 29, 2026 (277/277 checks). The user confirmed in a playtest that all four enemies appear and work with the corrected positions; encounter tuning can continue during level design.
+- **TMX** is the editable source. **Lua** is the map the game reads.
+- Under **Edit → Preferences → General**, enable **Repeat last export on save**, **Embed tilesets**, and **Detach templates**.
+- Export each map to its matching `assets/maps/level_1_1.lua` or `level_1_2.lua`. Once configured, Ctrl+S can repeat that export.
+- Press **R while playing that stage**. Saving only the TMX does not update the game.
+- If a map was changed outside Tiled, reopen it before editing so an old open tab does not overwrite the newer file.
 
-### Next Steps & Roadmap 🚀
+This STI version rejects external tilesets in the **runtime Lua export**. Editable source maps/templates may use reusable external resources when the export embeds tilesets and detaches templates.
 
-#### 🎨 Phase 3 — Game Feel & Level Design (In Progress)
-- [ ] Implement remaining character animation states (`hurt`, `climb`, `attack`, `push`).
-- [ ] Add sound effects (jumping, landing, bump tile hit) and background music.
-- [ ] Create multi-screen levels in Tiled using `assets/maps/level_1_1.lua` as a template.
-- [ ] Implement a `SceneManager` module for level transitions, title screens, and game over screens.
+### Make a stage longer or create another one
 
-#### 👾 Phase 4 — Enemies & Gameplay Mechanics
-- [x] Add an initial Dude Monster entity with animation, gravity, terrain collision, and chase movement.
-- [x] Add three lives, pit death/respawn, game over, and an end-of-stage prompt.
-- [x] Add death on player-enemy contact, with stage completion winning a same-frame tie.
-- [x] Place multiple Dude Monsters precisely through Tiled points and recreate them there after respawn or map reload.
-- [x] Separate Dude Monster patrol/attack decisions from physics and animation; prevent both states from walking into gaps.
-- [x] Fix unsafe spawn positions and test that all four start clear of terrain and remain on their platforms.
-- [ ] Add enemy defeat or stomp behavior if desired.
-- [ ] Build a generic base Entity system if multiple enemy types require it.
-- [ ] Add distinct AI for future enemy types (Goomba / Pink Monster).
-- [ ] Add collectibles (coins, power-ups) and interactive hazard tiles (pits, spikes).
-- [ ] Add score tracking and a finished gameplay HUD; lives currently appear in the debug HUD.
+Use **Map → Resize Map**, increase Width, and anchor existing content to the left. Extend the ground and encounters into the added area. Camera bounds and the finish condition use the loaded map width.
 
----
+For a new stage, open [stage_template.tmx](assets/maps/stage_template.tmx), then **Save As** a new file in `assets/maps`. It includes the shared tilesets and four editing layers. Export the matching Lua file and add the new name/path to `STAGES` in [main.lua](main.lua). Behaviors already work across registered stages.
 
-## 🚀 How to Run the Game & Tests
+## Theme music
 
-### Running the Game
-Using LÖVE2D installed on your system:
-```bash
-love .
-```
-Or via Windows console (`lovec`):
-```bash
-lovec .
-```
+The selector loops **Stage Selection Theme.mp3**; regular levels use **Main Theme.mp3**;
+castle 1.4 and future `.4`/explicitly marked castle stages use **Castle Theme Loop.mp3**.
+All three files are in `assets/sounds/music/`. Returning with **S** restores selector
+music. Reload/respawn keeps the current track; Continue switches if the stage type
+changes. Change paths, volume (default 0.5) or enabled state
+in [src/audio/config.lua](src/audio/config.lua). Missing/unreadable audio leaves
+the game playable. Relaunch after code/config changes. See [the audio guide](docs/AUDIO.md).
 
-### In-Game Controls
-- **Arrow Keys**: Move Left / Right
-- **Z**: Jump (Variable jump height: hold for higher jump, release early for short hop)
-- **X**: Run (Increased movement speed)
-- **R**: Hot-reload map from disk live
-- **C / F**: At the stage-finish prompt, continue (no further stage yet) or finish
+## Code and assets
 
-### Running Automated Selftests
-All selftest `.txt` reports are stored in `C:\Users\Admin\Desktop\AI and Programing\Proyects\LOVE2D\PROYECTO DE JUEGO SMB\Tests Results`. The test runner writes them there automatically.
+~~~text
+Platformer SMB.tiled-project       Shared Tiled browser/project
+conf.lua                          Window configuration
+main.lua                          Level loading, game states, update/draw wiring
+assets/
+  maps/                           1.1–1.4 (.tmx + .lua), stage_template.tmx
+  editor/templates/               player, Dude, Owlet, fire bar, moving platform
+  editor/tilesets/cave.tsx         Reusable terrain tileset
+  sprites/                        Player/enemy art and the spike PNG/tileset
+  sounds/music/                   Selector, Main Theme and Castle Theme Loop MP3s
+  sounds/sfx/                     Reserved for future sound effects
+src/
+  input.lua, animation.lua         Input snapshots and animation states
+  camera.lua, display.lua          Logical camera and final 2.5× frame scaling
+  tilemap.lua                      STI loading and Tiled object/tile readers
+  gameplay.lua                     Damage, finish priority and life-state rules
+  entities/player.lua              Player movement and one-way platform landing
+  entities/enemy.lua               Shared Dude/Owlet/Mask physics, health and animation
+  entities/cherry.lua, rock.lua     Pickup animation and swept straight projectiles
+  inventory.lua                    Item counts preserved across the run
+  ai/dude_monster.lua              Gap-aware patrol/chase
+  ai/owlet_monster.lua             Cliff-blind patrol/chase
+  ai/mask_dude.lua                  Safe boss hop planning, 2s chase interval
+  obstacles/firebar.lua            Procedural drawing, rotation and circle damage
+  obstacles/moving_platform.lua    Procedural deck, travel and carrying
+  obstacles/falling_crusher.lua    Warning, drop, pause, return and swept damage
+  obstacles/crumbling_platform.lua One-way cracking deck, collapse and return
+  stage_select.lua                 Startup grid, navigation and pixel-art UI
+  castle.lua                       Castle brickwork and rectangle lava hazards
+  audio/config.lua, music.lua       Theme path/volume and streamed looping playback
+  selftest/                        32 test suites and Tiled export fixtures
+docs/                             Guides, concepts, decisions, progress and handoff
+Tests Results/                    Generated reports and render previews
+~~~
 
-Run the core integration selftest via CLI:
-```bash
-lovec . --test=full
-```
-Run all 10 current suites (277 checks in the latest run):
-```bash
-lovec . --test=input,animation,player,tilemap,bump,camera,full,enemy,gameplay,contact
-```
-Run specific module tests:
-```bash
-lovec . --test=player,bump,camera
-```
+The runtime spike image is `assets/sprites/enemies/Obstacles/Spike/spikes-brown-32x32.png`. Enlarged source/concept images are not interchangeable with that prepared tile. AI-generated platform/fire-bar images were design references; their implemented game art is Lua drawing code.
+
+Libraries: **bump.lua** for collision, **anim8** for sprite animation, and **STI** for Tiled maps. The camera is custom; the older HUMP library remains in the repository but is not the active camera. `main.lua` still owns game flow; a separate SceneManager has not been implemented.
+
+## Verification
+
+Latest Session 3 full implementation run: **1473/1473 in 32 suites**, including
+narrator, Parasite Dude and existing boss/cherry/run behavior. Narrator previews
+were inspected. The user accepted the edited 2.1 map and mutant animations;
+2.1 is now finished. Full report: `Tests Results/narrator_full_stdout.txt`.
+That full run preceded second-wave narration; the latest affected run afterward
+passed **229/229 in four suites** (narrator 48, Parasite Dude 69, Mask Dude 81,
+pause 31), recorded in `Tests Results/narrator_waves_stdout.txt`. No fresh game
+tests for this documentation-only close; the totals are distinct runs.
+User acceptance is recorded separately from automated checks.
+
+Run all 32 suites from the game folder:
+
+~~~powershell
+& 'C:\Program Files\LOVE\lovec.exe' . --test=narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
+~~~
+
+Reports are in `Tests Results/`. `--test=full` runs only the core integration
+suite, not every suite. Automated checks/renders do not establish full coverage
+or replace manual playtesting. See [testing](src/selftest/TESTING.md) and
+[results](<Tests Results/README.md>).
+
+## Continue next session
+
+1. Add narrator/tutorial in **1.1**, teaching one control at a time as needed.
+2. Build trust through **1.2–1.4** with dependable help and encouragement before
+   the shared shock in 2.1; author/test dialogue without changing accepted maps.
+3. Plan **2.2–2.4**: mutated Owlet → normal interlude → second-mutation Dude boss.
+4. Prototype **mutated Owlet for 2.2**: warning → committed charge → recovery.
+   Tune before full art investment; HP/size, wall/cliff rules and art are open.
+   [Behavior plan](docs/MUTATED_OWLET_PLAN.md).
+5. Develop **second-mutation Dude for castle 2.4**: boss mechanics, art and arena.
+6. Reuse the PixelLab reference/export/integration workflow, preferring free-tier
+   options and explicitly reviewing feet, colliders, anchors and clearance.
+
+2.1 is finished; preserve it. No 2.2–2.4 stage or future mutation is implemented.
+Extra life/other power-ups remain backlog with rules/art undecided, alongside
+sound effects, score, optional UI/1.3 tuning and SceneManager when useful.
+[Next-session plan](docs/WORLD_2_AND_STORY.md).
+
+Develop both introduce/challenge/test-or-twist/closure level design and the
+mutation story. Mutation gradually takes precedence as danger increases,
+leading to difficult exploration and the possible observation/transformation
+ending; normal 2.3 remains deliberate. Future systems are still plans.
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Session handoff](docs/SESSION.md) | Current state and next session's entry point |
+| [Narrator guide](docs/NARRATOR.md) | Editable dialogue, delays, triggers and encounter waves |
+| [Session 3 summary](docs/SESSION_2026-12-29.md) | Finished 2.1, PixelLab/narrator work and story direction |
+| [World 2 and story](docs/WORLD_2_AND_STORY.md) | Mutation from 2.1, normal 2.3, mutated Owlet and second Dude boss |
+| [December 23 summary](docs/SESSION_2026-12-23.md) | Completed work, accepted 1.4, validation limits and session close |
+| [Animation learning plan](docs/ANIMATION_LEARNING_PLAN.md) | Supporting pixel-art/animation learning for larger corrupted monsters/stages |
+| [Stage selector](docs/STAGE_SELECT.md) | Startup navigation, available levels and direct launch |
+| [Castle stages](docs/CASTLE_LEVELS.md) | Four-column selector, red fourth stages, level 1.4, brickwork and lava |
+| [December 22 summary](docs/SESSION_2026-12-22.md) | Completed work, fixes and validation |
+| [Progress](docs/PROGRESS.md) | Completed milestones and remaining roadmap |
+| [Decisions](docs/DECISIONS.md) | Architectural/gameplay/story decision history |
+| [Tiled asset library](docs/TILED_ASSET_LIBRARY.md) | Shared assets, layers, templates and new stages |
+| [Complete Tiled guide](docs/TILED_GUIDE.md) | All editing instructions, level length, object settings, saving/exporting and troubleshooting |
+| [Enemies](docs/ENEMIES.md) | Dude/Owlet placement and activation |
+| [Spikes](docs/SPIKES.md) | Artwork versus damage bounds |
+| [Fire bars](docs/FIREBARS.md) | Procedural obstacle and per-instance settings |
+| [Moving platforms](docs/MOVING_PLATFORMS.md) | Travel, one-way landing and carrying |
+| [Concepts](docs/CONCEPTS.md) | Learning notes using this game's examples |
+| [Lua/LÖVE reference](docs/LUA_LOVE_REFERENCE.md) | Syntax, APIs and project patterns |
+| [Workflow](docs/WORKFLOW.md) | Session and documentation routine |
+
+Work from this session is local and uncommitted; no GitHub synchronization is claimed by this closeout.

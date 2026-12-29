@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<template>
+ <tileset firstgid="1" source="../tilesets/preview_owlet_monster.tsx" />
+ <object name="owlet_monster_spawn" gid="1" width="32" height="32">
+  <properties>
+   <property name="editor_preview" type="bool" value="true" />
+  </properties>
+ </object>
+</template>

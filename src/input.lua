@@ -20,8 +20,9 @@ local Input = {}    -- this table is returned to whoever requires this file
 local bindings = {
     move_left  = "left",
     move_right = "right",
-    jump       = "z",       -- z/x is more Mario-like than arrow keys for actions
-    run        = "x",
+    jump       = "x",
+    run        = "z",
+    throw      = "c",
     -- Add more as needed: pause = "escape", interact = "up", etc.
 }
 

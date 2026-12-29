@@ -1,0 +1,321 @@
+[DISPATCHER] Tests requested: narrator, parasite_dude, pause, levels, stage_select
+[RUNNER] Starting test: narrator
+[GAME] Reloading level from disk...
+[TEST] narrator
+[PASS] level 2.1 has two authored lines expected 2, got 2
+[PASS] other levels have no unexpected text expected 0, got 0
+[PASS] intro waits for its delay      expected nil, got nil
+[PASS] intro does not appear early    expected nil, got nil
+[PASS] intro appears                  expected getting_used_to_world, got getting_used_to_world
+[PASS] intro expires                  expected nil, got nil
+[PASS] offscreen activated mutant does not trigger expected nil, got nil
+[PASS] mutant vertically outside view does not trigger expected nil, got nil
+[PASS] dead creature does not trigger expected nil, got nil
+[PASS] visible mutant arms warning    expected pending, got pending
+[PASS] player sees creature before warning expected nil, got nil
+[PASS] warning appears after delay    expected unexpected_mutant, got unexpected_mutant
+[PASS] warning is bold                got true
+[PASS] warning is red                 got true
+[PASS] shake is at most one logical pixel got true
+[PASS] horizontal shake settles       expected 0, got 0
+[PASS] vertical shake settles         expected 0, got 0
+[PASS] warning expires                expected nil, got nil
+[PASS] later mutants do not repeat surprise expected nil, got nil
+[PASS] ordinary respawn does not replay delivered lines expected nil, got nil
+[PASS] warning overrides intro if encountered early expected unexpected_mutant, got unexpected_mutant
+[PASS] death cancels unseen warning timer expected nil, got nil
+[PASS] warning can trigger on next encounter if never delivered expected unexpected_mutant, got unexpected_mutant
+[PASS] custom trigger initially waits: player_x expected nil, got nil
+[PASS] custom trigger fires: player_x expected custom, got custom
+[PASS] custom trigger initially waits: region expected nil, got nil
+[PASS] custom trigger fires: region   expected custom, got custom
+[PASS] custom trigger initially waits: time expected nil, got nil
+[PASS] custom trigger fires: time     expected custom, got custom
+[PASS] game update delivers intro     expected getting_used_to_world, got getting_used_to_world
+[PASS] intro draws                    got true
+[PASS] pause freezes caption lifetime expected 0, got 0
+[PASS] pause freezes all narration timers expected 0.66, got 0.66
+[PASS] actual viewport arms warning   expected pending, got pending
+[PASS] live warning supersedes intro  expected unexpected_mutant, got unexpected_mutant
+[PASS] red warning draws              got true
+[PASS] render includes visible red warning text got true
+[PASS] R reload resets narrator instance expected not table: 0x018b8f8e2920, got table: 0x018b9099cd40
+[PASS] R reload allows first encounter again expected nil, got nil
+[PASS] changing stage removes 2.1 dialogue expected 0, got 0
+[SUMMARY] 40/40 PASS
+[RUNNER] Starting test: parasite_dude
+[GAME] Reloading level from disk...
+[TEST] parasite_dude
+[PASS] five initial HP                expected 5, got 5
+[PASS] larger terrain body width      expected 40, got 40
+[PASS] larger terrain body height     expected 48, got 48
+[PASS] 48px animation cells           expected 48, got 48
+[PASS] walk strip has six frames      expected 288, got 288
+[PASS] run strip has six frames       expected 288, got 288
+[PASS] distant player uses walking    expected walk, got walk
+[PASS] near player uses running       expected run, got run
+[PASS] chase stays grounded for four seconds expected 240.0000 ± 0.0010, got 240.0000
+[PASS] mutant never starts a boss hop got nil
+[PASS] grounded chase has no upward velocity expected 0, got 0
+[PASS] contact box ignores outer art  expected 28, got 28
+[PASS] rock reduces HP once 1         expected 4, got 4
+[PASS] rock stops at mutant 1         got true
+[PASS] hit does not displace X 1      expected 693.5, got 693.5
+[PASS] hit does not displace Y 1      expected 240, got 240
+[PASS] survives nonfatal hit 1        got nil
+[PASS] nonfatal hit feedback state 1  expected hit, got hit
+[PASS] rock reduces HP once 2         expected 3, got 3
+[PASS] rock stops at mutant 2         got true
+[PASS] hit does not displace X 2      expected 693.5, got 693.5
+[PASS] hit does not displace Y 2      expected 240, got 240
+[PASS] survives nonfatal hit 2        got nil
+[PASS] nonfatal hit feedback state 2  expected hit, got hit
+[PASS] rock reduces HP once 3         expected 2, got 2
+[PASS] rock stops at mutant 3         got true
+[PASS] hit does not displace X 3      expected 693.5, got 693.5
+[PASS] hit does not displace Y 3      expected 240, got 240
+[PASS] survives nonfatal hit 3        got nil
+[PASS] nonfatal hit feedback state 3  expected hit, got hit
+[PASS] rock reduces HP once 4         expected 1, got 1
+[PASS] rock stops at mutant 4         got true
+[PASS] hit does not displace X 4      expected 693.5, got 693.5
+[PASS] hit does not displace Y 4      expected 240, got 240
+[PASS] survives nonfatal hit 4        got nil
+[PASS] nonfatal hit feedback state 4  expected hit, got hit
+[PASS] rock reduces HP once 5         expected 0, got 0
+[PASS] rock stops at mutant 5         got true
+[PASS] hit does not displace X 5      expected 693.5, got 693.5
+[PASS] hit does not displace Y 5      expected 240, got 240
+[PASS] fifth rock kills               got true
+[PASS] dead mutant removed from collision got false
+[PASS] dead mutant cannot hurt player expected nil, got nil
+[PASS] same final fade interval as Mask Dude got true
+[PASS] fade draws                     got true
+[PASS] death finishes                 got true
+[PASS] larger mutant stops before cliff got true
+[PASS] cliff does not trigger falling or jumping expected 240.0000 ± 0.0100, got 240.0000
+[PASS] 2.1 registered as fifth stage  expected 5, got 5
+[PASS] direct launch starts play      expected playing, got playing
+[PASS] test stage has room for encounters got true
+[PASS] mutant preserves authored X    expected 1837.33, got 1837.33
+[PASS] mutant preserves authored Y    expected 140.667, got 140.667
+[PASS] mutant waits for camera        got false
+[PASS] all authored enemies are spawned expected 11, got 11
+[PASS] usual enemies remain for comparison got true
+[PASS] stage includes spikes          got true
+[PASS] stage includes fire bar        expected 1, got 1
+[PASS] stage includes moving deck     got true
+[PASS] cherries available             got true
+[PASS] offscreen mutant stays at authored position expected 1837.33, got 1837.33
+[PASS] camera entry activates mutant  got true
+[PASS] mixed-size encounter renders   got true
+[PASS] pause freezes mutant feedback  expected 0.2800 ± 0.0010, got 0.2800
+[PASS] dead mutant disappears from level got true
+[PASS] reload restores five HP        expected 5, got 5
+[PASS] reload restores authored placement expected 1837.33, got 1837.33
+[PASS] death respawn restores mutant  expected 5, got 5
+[PASS] selector second row opens 2.1  expected 5, got 5
+[SUMMARY] 69/69 PASS
+[RUNNER] Starting test: pause
+[TEST] pause
+[PASS] selector does not pause        got false
+[PASS] Tab pauses active gameplay     got true
+[PASS] held key repeats do not toggle pause got true
+[PASS] player X freezes               expected 64, got 64
+[PASS] player Y freezes               expected 256, got 256
+[PASS] enemy freezes                  expected 2136, got 2136
+[PASS] moving platform freezes        expected 0, got 0
+[PASS] fire bar freezes               expected 0, got 0
+[PASS] crusher warning timer freezes  expected 0.2, got 0.2
+[PASS] crumbling countdown freezes    expected 0.4, got 0.4
+[PASS] lava animation freezes         expected 0, got 0
+[PASS] camera freezes                 expected 256, got 256
+[PASS] lives freeze                   expected 3, got 3
+[PASS] stage stays the same           expected 4, got 4
+[PASS] reload is ignored during pause expected table: 0x018b92b73188, got table: 0x018b92b73188
+[PASS] paused screen renders          got true
+[PASS] pause text is white            got true
+[PASS] pause text is horizontally centered expected 255.5000 ± 3.0000, got 256.5000
+[PASS] pause text is vertically centered expected 143.5000 ± 6.0000, got 144.5000
+[PASS] second Tab resumes             got false
+[PASS] resume keeps the same player   expected table: 0x018b92b73188, got table: 0x018b92b73188
+[PASS] resume does not reset position expected 64, got 64
+[PASS] resume erases pause overlay    expected 0, got 0
+[PASS] movement resumes               got true
+[PASS] jump held during pause does not cause a jump got true
+[PASS] hazard countdown resumes       got true
+[PASS] resume input checks run        nil
+[PASS] Tab ignores died               got false
+[PASS] Tab ignores game_over          got false
+[PASS] Tab ignores stage_finished     got false
+[PASS] fresh level clears pause       got false
+[SUMMARY] 31/31 PASS
+[RUNNER] Starting test: levels
+[GAME] Repeating level...
+[GAME] Reloading level from disk...
+[TEST] levels
+[PASS] level 1.1 can finish           expected stage_finished, got stage_finished
+[PASS] continue loads level 1.2       expected 2, got 2
+[PASS] next level starts playing      expected playing, got playing
+[PASS] continuing carries remaining lives expected 2, got 2
+[PASS] level 1.2 has firebars         got true
+[PASS] one firebar per Tiled point    expected 13, got 13
+[PASS] Tiled length 1                 expected 6, got 6
+[PASS] Tiled speed 1                  expected 60, got 60
+[PASS] Tiled direction 1              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 2                 expected 6, got 6
+[PASS] Tiled speed 2                  expected 60, got 60
+[PASS] Tiled direction 2              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 3                 expected 6, got 6
+[PASS] Tiled speed 3                  expected 60, got 60
+[PASS] Tiled direction 3              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 4                 expected 5, got 5
+[PASS] Tiled speed 4                  expected 60, got 60
+[PASS] Tiled direction 4              expected clockwise, got clockwise
+[PASS] Tiled length 5                 expected 6, got 6
+[PASS] Tiled speed 5                  expected 60, got 60
+[PASS] Tiled direction 5              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 6                 expected 6, got 6
+[PASS] Tiled speed 6                  expected 60, got 60
+[PASS] Tiled direction 6              expected clockwise, got clockwise
+[PASS] Tiled length 7                 expected 6, got 6
+[PASS] Tiled speed 7                  expected 60, got 60
+[PASS] Tiled direction 7              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 8                 expected 6, got 6
+[PASS] Tiled speed 8                  expected 60, got 60
+[PASS] Tiled direction 8              expected counterclockwise, got counterclockwise
+[PASS] Tiled length 9                 expected 3, got 3
+[PASS] Tiled speed 9                  expected 45, got 45
+[PASS] Tiled direction 9              expected clockwise, got clockwise
+[PASS] Tiled length 10                expected 6, got 6
+[PASS] Tiled speed 10                 expected 60, got 60
+[PASS] Tiled direction 10             expected counterclockwise, got counterclockwise
+[PASS] Tiled length 11                expected 4, got 4
+[PASS] Tiled speed 11                 expected 45, got 45
+[PASS] Tiled direction 11             expected counterclockwise, got counterclockwise
+[PASS] Tiled length 12                expected 6, got 6
+[PASS] Tiled speed 12                 expected 60, got 60
+[PASS] Tiled direction 12             expected counterclockwise, got counterclockwise
+[PASS] Tiled length 13                expected 6, got 6
+[PASS] Tiled speed 13                 expected 60, got 60
+[PASS] Tiled direction 13             expected counterclockwise, got counterclockwise
+[PASS] fire contact opens death screen expected died, got died
+[PASS] fire contact removes one life  expected 1, got 1
+[PASS] death countdown remains two seconds expected died, got died
+[PASS] waiting cannot remove extra lives expected 1, got 1
+[PASS] fire death returns to same level expected 2, got 2
+[PASS] fire death respawns            expected playing, got playing
+[PASS] firebar resets on respawn      expected 1.5708 ± 0.0010, got 1.5708
+[PASS] last-life fire contact offers retry expected retry_wait, got retry_wait
+[PASS] retry stays on level 1.2       expected 2, got 2
+[PASS] retry grants three lives       expected 3, got 3
+[PASS] level 1.2 respawn X            expected 64, got 64
+[PASS] level 1.2 respawn Y            expected 256, got 256
+[PASS] level 1.2 renders              nil
+[PASS] replay keeps level 1.2         expected 2, got 2
+[PASS] replay returns to play         expected playing, got playing
+[PASS] continue loads level 1.3       expected 3, got 3
+[PASS] level 1.3 starts playing       expected playing, got playing
+[PASS] continuing into 1.3 carries lives expected 3, got 3
+[PASS] continue loads castle 1.4      expected 4, got 4
+[PASS] castle starts playing          expected playing, got playing
+[PASS] continuing to castle carries lives expected 3, got 3
+[PASS] continue from castle loads 2.1 expected 5, got 5
+[PASS] 2.1 starts playing             expected playing, got playing
+[PASS] continuing into World 2 carries lives expected 3, got 3
+[PASS] continue after final level reports end expected no_more_stages, got no_more_stages
+[PASS] no-more-stages countdown is three seconds expected 3, got 3
+[PASS] no-more-stages does not quit early expected 0, got 0
+[PASS] no-more-stages quits after three seconds expected 1, got 1
+[PASS] no-more-stages countdown runs  nil
+[PASS] quit still available           expected ending, got ending
+[PASS] quit countdown is three seconds expected 3, got 3
+[PASS] quit does not quit early       expected 0, got 0
+[PASS] quit quits after three seconds expected 1, got 1
+[PASS] quit countdown runs            nil
+[PASS] direct level 1.2 launch        expected 2, got 2
+[PASS] completed stage returns to selector 1 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 1 expected 1, got 1
+[PASS] selector pauses completed world 1 expected 2496, got 2496
+[PASS] returned selector renders 1    got true
+[PASS] selector starts other stage 1  expected 2, got 2
+[PASS] selected stage starts playing 1 expected playing, got playing
+[PASS] selected stage preserves remaining lives 1 expected 1, got 1
+[PASS] selected stage rebuilds player 1 got true
+[PASS] completed stage returns to selector 2 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 2 expected 2, got 2
+[PASS] selector pauses completed world 2 expected 5056, got 5056
+[PASS] returned selector renders 2    got true
+[PASS] selector starts other stage 2  expected 1, got 1
+[PASS] selected stage starts playing 2 expected playing, got playing
+[PASS] selected stage preserves remaining lives 2 expected 1, got 1
+[PASS] selected stage rebuilds player 2 got true
+[PASS] completed stage returns to selector 3 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 3 expected 3, got 3
+[PASS] selector pauses completed world 3 expected 4736, got 4736
+[PASS] returned selector renders 3    got true
+[PASS] selector starts other stage 3  expected 2, got 2
+[PASS] selected stage starts playing 3 expected playing, got playing
+[PASS] selected stage preserves remaining lives 3 expected 1, got 1
+[PASS] selected stage rebuilds player 3 got true
+[PASS] completed stage returns to selector 4 expected stage_select, got stage_select
+[PASS] selector highlights completed stage 4 expected 4, got 4
+[PASS] selector pauses completed world 4 expected 4032, got 4032
+[PASS] returned selector renders 4    got true
+[PASS] selector starts other stage 4  expected 3, got 3
+[PASS] selected stage starts playing 4 expected playing, got playing
+[PASS] selected stage preserves remaining lives 4 expected 1, got 1
+[PASS] selected stage rebuilds player 4 got true
+[PASS] test restores level 1.1        expected 1, got 1
+[SUMMARY] 113/113 PASS
+[RUNNER] Starting test: stage_select
+[TEST] stage_select
+[PASS] stage selector module loads    table: 0x018b89c64100
+[PASS] selection starts at first box  expected 1, got 1
+[PASS] right selects level 1.2        expected 2, got 2
+[PASS] Z chooses available level      expected 2, got 2
+[PASS] empty box can be highlighted   expected 3, got 3
+[PASS] empty box cannot start with z  expected nil, got nil
+[PASS] empty box cannot start with x  expected nil, got nil
+[PASS] empty box cannot start with c  expected nil, got nil
+[PASS] down moves four cards to next row expected 7, got 7
+[PASS] navigation stays inside bottom-right expected 12, got 12
+[PASS] left and up follow four-column grid expected 7, got 7
+[PASS] navigation stays inside top-left expected 1, got 1
+[PASS] available level starts with z  expected 1, got 1
+[PASS] available level starts with x  expected 1, got 1
+[PASS] available level starts with c  expected 1, got 1
+[PASS] ordinary launch opens selector expected stage_select, got stage_select
+[PASS] menu does not simulate a level expected stage_select, got stage_select
+[PASS] selector renders without a loaded level nil
+[PASS] fourth stage is a castle       got true
+[PASS] future fourth stage is a castle got true
+[PASS] ordinary stage is not a castle got false
+[PASS] available box 1 has white label got true
+[PASS] available box 2 has white label got true
+[PASS] available box 3 has white label got true
+[PASS] castle 1.4 label is red        got true
+[PASS] castle label is not white      expected 0, got 0
+[PASS] available box 5 has white label got true
+[PASS] unused box 6 stays black       expected 0, got 0
+[PASS] unused box 7 stays black       expected 0, got 0
+[PASS] unused box 8 stays black       expected 0, got 0
+[PASS] unused box 9 stays black       expected 0, got 0
+[PASS] unused box 10 stays black      expected 0, got 0
+[PASS] unused box 11 stays black      expected 0, got 0
+[PASS] unused box 12 stays black      expected 0, got 0
+[PASS] X starts chosen stage          expected playing, got playing
+[PASS] chosen stage is 1.2            expected 2, got 2
+[PASS] menu start restores three lives expected 3, got 3
+[PASS] third card starts level 1.3    expected 3, got 3
+[PASS] level 1.3 starts from selector expected playing, got playing
+[PASS] fourth card starts castle 1.4  expected 4, got 4
+[PASS] castle starts from selector    expected playing, got playing
+[PASS] main loop rejects empty slot   expected stage_select, got stage_select
+[PASS] C also starts chosen stage     expected 2, got 2
+[PASS] X starts first stage           expected 1, got 1
+[PASS] held start X does not trigger jump got true
+[PASS] held-key start path succeeds   nil
+[PASS] direct launch still bypasses selector expected playing, got playing
+[PASS] direct launch still chooses 1.2 expected 2, got 2
+[SUMMARY] 48/48 PASS

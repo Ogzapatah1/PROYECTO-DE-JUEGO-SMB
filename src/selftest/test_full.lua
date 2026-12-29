@@ -111,7 +111,7 @@ local function run()
     player.y = 100
     world:update(player, player.x, player.y)
     cam:update(dt, player.x + player.width / 2, player.y + player.height / 2)
-    c:close("camera clamped right", cam.x, mapW - (love.graphics.getWidth() / (2 * cam.scale)), 0.5)
+    c:close("camera clamped right", cam.x, mapW - (require("src.display").WIDTH / (2 * cam.scale)), 0.5)
 
     -- ─── World-to-screen conversion works ────────────────────────────────────
     local sx, sy = cam:worldToScreen(player.x, player.y)

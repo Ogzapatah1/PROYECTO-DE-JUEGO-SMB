@@ -1,5 +1,7 @@
 # DECISIONS.md — Log de decisiones técnicas
 
+**Actualización 22 de diciembre de 2026:** decisiones #001–#020. Dos niveles, selector inicial, ventana 2×, pinchos 20×12, Fire Bars y plataformas procedurales; **603/603 comprobaciones en 19 suites** tras los ajustes posteriores al cierre. Los valores anteriores de cada entrada describen su hito original. Consultar [SESSION.md](SESSION.md) y [el resumen de sesión](SESSION_2026-12-22.md).
+
 Cada vez que aparece una bifurcación técnica importante, se documenta aquí
 antes de decidir. El objetivo es no elegir basado en lo primero que encontramos,
 sino evaluar opciones con criterio claro.
@@ -299,4 +301,386 @@ Para verificar rápidamente la física, el mapa, la cámara y el cargador de map
 
 ---
 
+## #013 — Pinchos como tiles dañinos en Tiled
+
+**Fecha:** 22 de diciembre de 2026
+**Estado:** Implementada
+
+**Solicitud:** Integrar el pincho elegido en la carpeta de obstáculos del usuario y permitir colocarlo en Tiled. El contacto debe restar una vida y reiniciar con el mismo flujo de los enemigos.
+
+**Decisión:** Tileset reutilizable `spikes.tsx` con propiedad `hazard = spike`, pintado en una capa separada no sólida. Se conserva el original ampliado y se añade el PNG preparado de 32×32 junto a él. La zona de daño ocupa los 32×16 inferiores, dejando segura la mitad transparente. STI dibuja; `Tilemap.getHazards` obtiene las zonas y `Gameplay.outcome` reutiliza las reglas de muerte existentes.
+
+**Resultado:** Un ejemplo sincronizado en el nivel 1.1, detección por propiedad en vez de GID fijo, recarga con `R`, pérdida única de vida, respawn y game over. Las 11 suites pasan: 315/315. Pendiente la prueba manual del encuentro. Guía en `SPIKES.md`.
+
+---
+
+## #014 — Owlet comparte física y pierde la detección de huecos
+
+**Fecha:** 22 de diciembre de 2026
+**Estado:** Implementada
+
+**Solicitud:** Owlet Monster debe comportarse igual que Dude Monster salvo que no se detiene ante un borde y cae de las plataformas.
+
+**Decisión:** Mantener `Enemy` como entidad compartida, con selección de sprites y módulo de comportamiento por tipo. `src/ai/owlet_monster.lua` reutiliza las decisiones de Dude permitiendo ambas direcciones sin comprobar suelo. `Enemy.new` mantiene Dude como tipo por defecto. Nuevos puntos `owlet_monster_spawn` en la misma capa `spawn`, leídos en orden junto a los de Dude.
+
+**Resultado:** Mismas velocidades, rangos de persecución, animaciones equivalentes, colisión con terreno y contacto letal. Owlet cae por ambos bordes, puede aterrizar más abajo y se elimina si sale por debajo del mapa; reaparece con los demás enemigos tras muerte/recarga/repetición. Un ejemplo en `(896, 256)` y una suite `owlet` ejercen la integración. Ver `ENEMIES.md`.
+
+---
+
+## #015 — Activación de Owlet al entrar en cámara
+
+**Fecha:** 22 de diciembre de 2026
+**Estado:** Implementada
+
+**Problema reproducido:** Los dos Owlets del mapa editado sí se creaban, pero caminaban y caían fuera de pantalla. Con el jugador quieto al inicio, ambos habían salido del mundo a los 6–7 segundos.
+
+**Decisión:** Solo Owlet espera sin moverse en su punto hasta que su caja entra en la vista horizontal de la cámara. Actualizar la cámara antes de evaluar esa entrada y mantener la activación después del primer encuentro. Conservar el movimiento sin detección de huecos y la eliminación bajo el mapa. Restablecer la activación al recrear enemigos; Dude no cambia.
+
+**Resultado:** La regresión `enemy_activation` falló antes de la corrección y pasó después: los dos Owlets siguen presentes tras diez segundos de espera, empiezan a moverse al entrar en cámara y continúan fuera de ella. Se preservaron los puntos y el mapa del usuario.
+
+---
+
+## #016 — Ventana a 2× sin ampliar el mundo visible
+
+**Fecha:** 22 de diciembre de 2026
+**Estado:** Implementada
+
+**Solicitud:** Ventana más grande conservando la resolución y el tamaño de píxel internos, física y encuadre.
+
+**Decisión:** Renderizar mapa, entidades, HUD y overlays a un canvas fijo de 512×288 y ampliar únicamente el fotograma final a la ventana de 1024×576 con filtro nearest. `src/display.lua` centraliza dimensiones y composición. Cámara, canvas de STI y rango de activación de Owlet usan dimensiones lógicas.
+
+**Resultado:** Cada píxel interno ocupa exactamente 2×2 píxeles de la ventana. Suite `display` valida dimensiones, filtrado, límites de cámara, estado gráfico y píxeles renderizados. No cambian tiles, hitboxes, velocidades ni el área visible.
+
+---
+
+## #017 — Fire Bars por código y configuración por instancia en Tiled
+
+**Fecha:** 22 de diciembre de 2026
+**Estado:** Implementada
+
+**Solicitud:** Obstáculo giratorio sin sprites para nivel 1.2, con longitud, velocidad y dirección ajustables en Tiled; contacto con bolas resta una vida.
+
+**Decisión:** `src/obstacles/firebar.lua` dibuja pivote y bolas con rectángulos pixelados. Puntos `fire_bar` marcan el centro; Tiled guarda `length`, `speed`, `direction` y `angle` opcional por instancia. Lua conserva defaults y validación. El pivote es sólido e inofensivo; bolas visuales de 16×16 usan colisión circular de radio 6 y barrido angular entre frames. Reutilizar `Gameplay.outcome` y los temporizadores de vidas existentes.
+
+**Flujo de niveles:** `STAGES` registra 1.1/1.2. Continuar conserva las vidas; recargar/repetir y game over mantienen el nivel actual y restauran tres vidas. `--level=1.2` permite pruebas directas. Respawn restablece los ángulos iniciales. El nivel 1.1 no se modifica.
+
+**Resultado:** Nuevo nivel editable de 80×11 con cuatro encuentros de ejemplo. Exportación real con Tiled y comprobación de render. **466/466 comprobaciones pasan en 16 suites**, incluidas `firebar` y `levels`. Pendiente prueba manual del ritmo de 1.2. Instrucciones en `FIREBARS.md`.
+
+---
+
+## #018 — Biblioteca de assets compartida entre etapas en Tiled
+
+**Fecha:** 22 de diciembre de 2026
+**Estado:** Implementada
+
+**Solicitud:** Poder elegir pinchos, enemigos y demás assets existentes en cualquier etapa, incluido 1.2.
+
+**Decisión:** Proyecto `Platformer SMB.tiled-project` con carpetas de mapas, editor y sprites; templates de puntos para Dude, Owlet, Fire Bar y player spawn. Añadir a ambos niveles las capas que faltaban y el tileset de pinchos incrustado. Crear `stage_template.tmx` con el mismo esquema para futuros mapas. Resolver templates e incrustar tilesets al exportar; no duplicar comportamientos por etapa.
+
+**Resultado:** 1.2 ofrece pinchos en su paleta y capa `obstacles`; enemigos se eligen desde templates del Project y se arrastran a `spawn`, y Fire Bars a `hazards`. Se preservaron los tiles y objetos previos. Una fixture exportada realmente por Tiled verifica los tres obstáculos/tipos y ambos enemigos en otro mapa. **488/488 comprobaciones pasan en 17 suites**. Guía en `TILED_ASSET_LIBRARY.md`.
+
+---
+
+## #019 — Plataforma horizontal de dos bloques con transporte del jugador
+
+**Fecha:** 22 de diciembre de 2026
+**Estado:** Implementada
+
+**Solicitud:** Dibujar la plataforma de madera por código, moverla izquierda/derecha y transportar a Pink Monster; exponer velocidad/distancia por instancia en Tiled para cualquier nivel.
+
+**Decisión:** `moving_platform` como Point en capa `hazards`, anclado a la esquina superior izquierda de un deck 64×16. Template común con `speed` en px/s y `distance` positiva desde el origen hacia la derecha. Movimiento triangular periódico con extremos exactos, colisión de terreno y reversión ante paredes. Colisión superior de una vía: saltar desde abajo o despegar no arrastra al jugador. Resolver el transporte mediante bump antes de su movimiento propio y elegir un único soporte por frame.
+
+**Resultado:** Arte procedural de madera con dos bloques; transporte en ambos sentidos, caminar/saltar, paredes y plataformas superpuestas comprobados. Respawn/repetición/recarga restauran posición. Se añadió un ejemplo en `(160,224)` al nivel 1.2 ampliado, conservando su geometría y objetos anteriores. Exportación real del template y ejemplo con Tiled. **558/558 comprobaciones pasan en 18 suites**. Guía en `MOVING_PLATFORMS.md`; pendiente prueba manual del recorrido.
+
+---
+
+## #020 — Selector de etapa al iniciar
+
+**Fecha:** 22 de diciembre de 2026
+**Estado:** Implementada
+
+**Solicitud:** Pantalla inicial inspirada en la referencia morada/plata, rejilla 3×3 con etiquetas blancas 1.1 y 1.2, resto negro; flechas para elegir y Z/X/C para empezar.
+
+**Decisión:** Módulo procedural `src/stage_select.lua` con lettering bitmap y estado `stage_select`. No cargar/simular el nivel hasta confirmar una casilla disponible. Las siete vacías admiten resaltado pero no inicio. La tabla `STAGES` controla etiquetas/disponibilidad. Conservar bypass por `--level` y por modo de tests. Sembrar el estado de teclado al confirmar para que Z sostenida no provoque un salto inicial.
+
+**Resultado:** UI verificada mediante render y navegación/inicio reales; suite `stage_select` pasa 37/37 y regresión completa 603/603 en 19 suites. El ajuste anterior de cierre a 3 segundos queda cubierto por la suite `levels`. Ver `STAGE_SELECT.md`.
+
+---
+
+## #021 — Crushers y plataformas que se desmoronan, reutilizables en Tiled
+
+**Fecha:** 23 de diciembre de 2026
+**Estado:** Implementada
+
+El usuario confirmó crusher activado por proximidad y plataformas que se
+desmoronan y reaparecen. Ambos usan dibujo procedural y templates compartidos
+en `hazards`. El crusher avisa, cae, espera y regresa; contacto resta una vida.
+La plataforma inicia su cuenta al pisarla, pierde colisión y regresa cuando el
+espacio está libre. Muerte/recarga restablecen ambos.
+
+El ancla del crusher pasó a **centro superior**, por solicitud del usuario; él
+ajusta los puntos del mapa. Un riel vertical evita que un solapamiento con el
+techo invierta la caída. Los decks mantienen ancla top-left y colisión superior
+de una vía, corregida para esquinas y pequeños desniveles de hasta 2px.
+
+## #022 — Cuatro etapas por mundo y castillos de consolidación
+
+**Fecha:** 23 de diciembre de 2026
+**Estado:** Implementada y 1.4 aceptado por el usuario
+
+El selector pasó a **4 columnas × 3 filas**; 1.1–1.4 ocupan la primera fila.
+Nombres terminados en `.4`, o marcados `isCastle = true`, llevan texto rojo para
+señalar mayor dificultad. 1.4 combina enemigos y obstáculos previos en un
+castillo inspirado en la referencia del usuario. `theme = castle` activa
+brickwork procedural y lava rectangular; el template `lava.tx` permite reutilizarla.
+El usuario confirmó estar contento con 1.4 al cerrar la sesión.
+
+## #023 — Música por contexto y loop de castillo
+
+**Fecha:** 23 de diciembre de 2026
+**Estado:** Implementada
+
+Usar Stage Selection Theme en el selector, Main Theme en niveles normales y
+**Castle Theme Loop** en 1.4 y futuros castillos. La misma regla que colorea los
+castillos selecciona su música. Una sola fuente en streaming, con looping;
+cambiar de categoría libera la anterior, recargar/reaparecer conserva la pista.
+El loop de castillo se editó del audio aportado por el usuario: 45.01s, crossfade
+circular de 80ms, sin cambiar tempo/instrumentos; original preservado.
+
+## #024 — Z correr, X saltar y Tab para pausa
+
+**Fecha:** 23 de diciembre de 2026
+**Estado:** Implementada
+
+Z corre, X salta y su duración controla la altura. Tab alterna pausa durante
+gameplay, congela mundo/temporizadores y muestra **PAUSED blanco centrado**.
+La segunda pulsación continúa desde la misma posición, sin reiniciar el nivel.
+Se ignoran repeticiones de Tab y otros atajos durante pausa; música continúa.
+Al reanudar se absorbe el salto sostenido para evitar una acción accidental.
+
+El cierre y el próximo objetivo del usuario —aprender animación con Pixelorama
+y PixelLab antes de enemigos más complejos— están en
+[SESSION_2026-12-23.md](SESSION_2026-12-23.md) y
+[ANIMATION_LEARNING_PLAN.md](ANIMATION_LEARNING_PLAN.md).
+
+---
+
+## #025 — Imágenes como default para nuevas instancias de Tiled
+
+**Fecha:** 27 de diciembre de 2026, sesión 2
+**Estado:** Implementado; revisión del usuario pendiente antes de migrar
+
+El usuario pidió ver enemigos y hazards como imágenes y probar el flujo antes
+de migrar 1.1–1.4. Se agregaron templates nuevos en `visual_templates`, usando
+frames existentes y previews exportados del dibujo procedural del juego. Se
+preservaron los templates antiguos y los ocho archivos de niveles para evitar
+alteraciones por herencia. El proyecto muestra primero los templates visuales.
+
+El loader convierte imágenes bottom-left a los anclajes existentes antes de
+crear batches de STI; así no quedan copias estáticas ni colliders extra. El
+starter usa player visual; lava puede redimensionarse, los otros objetos usan
+su tamaño original y propiedades de comportamiento. Fire bar es un preview
+estático; sus propiedades no redibujan el editor. Compatibilidad con points
+conservada. 503/503 checks en 11 suites; 73 nuevos checks visuales, export real
+y render en Tiled. La migración requiere la revisión solicitada por el usuario,
+no está realizada. Guía: [VISUAL_OBJECTS.md](VISUAL_OBJECTS.md).
+
+## #026 — Cherry: poder temporal, inventario y proyectiles rectos
+
+**Fecha:** 27 de diciembre de 2026, sesión 2
+**Estado:** Implementado; playtest del usuario pendiente
+
+Primera cherry activa 30s para lanzar piedras con C. Todas las cherries siguientes
+se guardan en inventario, incluso después de expirar el primer poder. El usuario
+aclaró que **A debe funcionar durante gameplay sin abrir inventario**, además de
+funcionar en pausa. Cada activación consume una cherry y deja 30s (no suma tiempo).
+Tab muestra icono/cantidad. Pausa congela timers, animaciones y proyectiles.
+
+Piedra recta Rock2 de 16×16 a 320px/s; no gravedad/rebote, un disparo por pulsación
+y cooldown de 0.35s. Release sincronizado con throw de Pink; movimiento/salto
+siguen activos. Swept bump query evita atravesar paredes/enemigos; primer impacto
+destruye la piedra. Un golpe derrota Dude/Owlet, reproduce death y elimina su
+daño/collider. Las piedras no son colliders del mundo. Muerte/reload/nueva etapa
+vacían poder e inventario; respawn restaura pickups. Inventario por item ID permite
+ampliarlo en el futuro.
+
+Nuevo template visual cherry sobre spawn y mapa separado de práctica, con launcher.
+Los ocho archivos de 1.1–1.4 siguen iguales. 1126/1126 checks en 28 suites, incluidos
+74 de powerups. Guía: [CHERRY_POWERUP.md](CHERRY_POWERUP.md).
+
+## #027 — Conservar inventario al cambiar de etapa
+
+**Estado:** Implementado por solicitud del usuario durante sesión 2.
+Cherries almacenadas se conservan al continuar o elegir etapa desde el selector
+tras completar otra. También se conserva el flag de primera recogida para que
+cherries posteriores se acumulen sin autoactivarse al entrar en una etapa.
+El timer activo se reinicia; muerte/reload siguen vaciando inventario. Objetivo:
+guardar stock de etapas anteriores para facilitar el castillo. 250/250 checks
+en tres suites, con progresión comprobada por 1.1–1.4 y uso de A en castillo.
+
+## #028 — Mask Dude como boss opcional del castillo
+
+**Estado:** Implementado en sesión 2; playtest del usuario pendiente.
+Usuario confirmó saltos cada **3 segundos** al perseguir, aterrizaje seguro,
+sin saltar gaps/doble/wall jump, 32×32, 3 golpes de piedra y colocación cerca del
+final de 1.4. Se reutiliza patrol/chase de Dude. Planner exige suelo permanente
+continuo y espacio libre; guard de bordes y substeps de física evitan caídas
+voluntarias. Hurt sin knockback/invulnerabilidad; 3 segmentos de salud. Tercer
+golpe usa Hit y fade (no hay Death sheet). Boss espera a entrar en cámara.
+
+Se agregó un único objeto visual en (3712,256) y su tileset; terreno/objetos
+anteriores de castillo y niveles 1.1–1.3 preservados. Salir del nivel no depende
+de matar al boss. Template nuevo `mask_dude.tx`; pause/reset/respawn cubiertos.
+1209/1209 checks en 29 suites, incluidos 64 de Mask Dude. [Guía](MASK_DUDE.md).
+
+## #029 — Inventario persistente, nueve vidas y retries compartidos
+
+**Estado:** Implementado por confirmación explícita del usuario en sesión 2.
+3 vidas iniciales + dos retries de 3 vidas = 9 por run, compartidos entre niveles.
+Inventario genérico se conserva en muerte, respawn, retry y reload. Poder activo
+termina. Cero vidas con retries: prompt `press r for retry` / `q to quit`, sin
+reinicio automático. R consume uno y reinicia etapa con 3 vidas y stock intacto.
+Q termina el run mediante Game Over (no cierra la aplicación).
+
+Última derrota/Q: Game Over grande blanco, 3s sin saltar con teclas; después se
+vacía inventario/mundo y vuelve al selector. Run nuevo: 3 vidas, 2 retries, vacío.
+R normal/completion recarga/repite sin rellenar vidas/retries ni vaciar stock;
+Continue y S/selector mantienen el presupuesto. 1355/1355 checks en 30 suites,
+127 del flujo de retries y renders revisados. [Guía](LIVES_AND_RETRIES.md).
+
+## #030 — Cierre sesión 2, aceptación y dirección narrativa del mundo 2
+
+**Fecha:** 27 diciembre 2026. **Estado:** decisión de dirección confirmada;
+contenido del mundo 2 aún no implementado.
+
+Usuario confirma estar contento con el monstruo final de 1.4 (Mask Dude) y todo
+el comportamiento de cherry, inventario, vidas y continues. Mantenerlo como
+baseline aceptado. Próxima sesión: desarrollar 2.1–2.4 y power-ups adicionales,
+incluida extra vida; mecánica/cap/arte del item y nuevos encuentros se definirán.
+
+Desde **2.2 en adelante**, aparecen enemigos más difíciles y el arte se vuelve
+menos «cute» y más «ugly»: enemigos y escenarios se corrompen y endurecen como
+parte de la historia. El juego comienza pareciendo un clon de SMB y cambia
+después. No adelantar el punto definido a 2.1 ni presentarlo como algo ya creado.
+Usuario necesitará aprender más pixel art para monstruos y escenarios futuros
+más grandes; aprendizaje de apoyo, no bloqueo obligatorio del desarrollo.
+
+Reglas finales de cherry: pickup sin poder activo → 30s inmediatamente; pickup
+durante poder → inventario sin extender timer. Sin flag de primera recogida.
+Validación: último full 1355/1355 antes del ajuste final, luego 225/225 afectados.
+Cierre solo documental, sin nuevo test/commit/push. [Plan](WORLD_2_AND_STORY.md),
+[resumen](SESSION_2026-12-27.md).
+
 _(Las nuevas decisiones se agregan abajo en orden cronológico)_
+
+## #031 — Session 3: first mutation, PixelLab integration and finished 2.1
+
+**Date:** December 29, 2026. **Status:** implemented; level 2.1 accepted/finished.
+
+User chose Parasite Dude from three concepts and supplied PixelLab PNG/JSON
+with six east-facing walk/run frames. Original 64px cells are preserved and
+cropped/aligned losslessly into 48px runtime frames. Grounded patrol/chase,
+five HP, health segments, hit tint and death fade/removal; no jumps. Collision
+and editor template are deliberately larger. User edited the map and added a
+second wave, then accepted the level/animations. Preserve authored layouts.
+Missing Tiled export target was fixed; do not regenerate the starter over edits.
+
+## #032 — Reusable narrator and two-wave reactions
+
+**Date:** December 29, 2026. **Status:** implemented.
+
+Per-level dialogue/triggers in src/narration/levels.lua reload with R.
+Opening white line; visibility-delayed red/bold warnings for first and second
+mutant waves. Delay 0.8s, duration 5s, text-only shake up to 1px settling in 0.7s;
+dark-brown panel at 62% opacity. Stable original spawn-X filters split waves at
+X2400; a chasing first-wave enemy cannot arm the second-wave line.
+Start/time/position/region/visibility triggers, priorities, pause and one-time
+delivery/respawn rules are reusable. See [NARRATOR.md](NARRATOR.md).
+
+Last full run 1473/1473 (32 suites) preceded the final second-wave addition;
+latest affected run 229/229 (four suites) followed it. Separate runs.
+
+## #033 — Session 3 story direction supersedes #030's 2.2 onset
+
+**Date:** December 29, 2026. **Status:** user-confirmed plan; future content pending.
+
+**2.1 is finished and starts mutation.** 1.1–1.4 establish cute-game expectations.
+Next plan **2.2–2.4**: **mutated Owlet in 2.2**, **normal 2.3**, **second, more
+mutated Dude final boss in castle 2.4**. This explicitly supersedes #030's
+instruction not to start corruption in 2.1. The temporary normality is deliberate.
+
+Something evil/corrupting affects the world. Player initially does not know;
+narrator may hint at knowledge, later confess what they think is happening.
+Player eventually explores worse-mutated regions to locate/destroy the source.
+Exact source, narrator identity/motivation and confession timing remain open.
+
+Future art, HP, attacks, sizes, layouts and boss defeat rules are unchosen.
+Assistant examples (charges, restoration, clues, dialogue) are possibilities,
+not implementation instructions. Extra life remains backlog. Retain free-tier
+PixelLab preference; no paid subscription is authorized.
+[Current story plan](WORLD_2_AND_STORY.md), [Session 3](SESSION_2026-12-29.md).
+
+## #034 — Introduce narrator in 1.1; build trust before 2.1
+
+**Status:** user-confirmed planning follow-up to Session 3; not implemented.
+
+**First task next session:** introduce the narrator as a conventional,
+reassuring guide in **1.1**, teaching controls one action at a time when useful.
+Build trust/familiarity through **1.2–1.4** using dependable help, encouragement
+and increasing independence. The player then shares the initial mutation shock
+in **2.1** with an established companion. Avoid premature ominous hints; later
+recognition/confession remains part of the longer narrative.
+
+Reuse existing narrator data/triggers and preserve accepted maps/mechanics.
+Exact wording/timing/locations need authoring and playtests; example dialogue
+from discussion is not a finalized script. Current data has only 2.1 narration.
+The mutated Owlet/normal 2.3/second-mutation boss plan from #033 remains, after
+the earlier narrator work. Documentation-only update; no new game tests/code.
+
+## #035 — Understand and transform the source; possible nonlethal ending
+
+**Status:** user-confirmed story direction; possible ending mechanics open.
+
+The narrator first proposes finding/destroying the source of evil. Later the
+characters discover it cannot simply be destroyed and consider alternatives.
+The resolution now points toward **understanding and transforming the source
+into something life-supporting**, rather than eliminating it. This reframes
+the destruction objective in #033 as the initial belief, not the final answer.
+The user connects the idea with confronting/integrating unwanted or shadow
+traits, desires and behaviors; retain this as artistic metaphor, not diagnosis.
+
+User's possible final encounter: evade attacks, notice exhaustion, observe
+without attacking; the source relaxes, speaks and can transform. Exact inputs,
+phases, timing, dialogue and art remain open/unimplemented. Earlier teaching
+and readable feedback should make the alternative discoverable. Specific
+assistant examples (defensive cycles, supportive growths, narrator apology)
+are optional, not confirmed mechanics or script.
+
+Do not assume this ultimate encounter is the 2.4 boss, change accepted combat,
+or apply nonviolence to every enemy. Next-session priority remains narrator
+tutorial in 1.1 and trust through 1.4, followed by the existing World 2 plan.
+Documentation-only update, no fresh game tests/code. [Story](WORLD_2_AND_STORY.md).
+
+## #036 — Mutated Owlet charge cycle and mutation taking precedence
+
+**Status:** user-approved behavior/progression direction; not implemented.
+
+Mutated Owlet in 2.2 will use **walk → visible warning → committed short charge
+without mid-charge turning → recovery/exhaustion**. Dodge/jump, then attack or
+pass. Prototype the simple state cycle before full sprite investment; reused
+walk/run and held warning/recovery poses are starting options. Exact timing,
+speed, HP, dimensions, wall/cliff behavior and vulnerability remain open.
+Recovery-only damage is not chosen. [Owlet plan](MUTATED_OWLET_PLAN.md).
+
+Develop two tracks: standard **introduce mechanic → develop challenge → harder
+test/twist → closure**, alongside mutation. Initially they coexist; mutation
+gradually becomes severe/dangerous enough to take precedence, leading to hard
+exploration stages and the possible non-attacking observation/transformation
+ending. The transformed final creature becomes useful/life-supporting in its
+world; exact aftermath and exploration systems remain open. Normal 2.3 stands.
+
+Reading exhaustion can recur, but earlier reward for attacking recovery does
+not by itself teach the final alternative: introduce clear opportunities/cues
+for restraint later. The ultimate source is not automatically the 2.4 boss.
+First next-session task remains narrator in 1.1/trust through 1.4. No gameplay,
+art or new tests in this documentation update.

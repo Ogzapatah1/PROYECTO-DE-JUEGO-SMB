@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="40" height="11" tilewidth="32" tileheight="32" infinite="0" nextlayerid="6" nextobjectid="30" backgroundcolor="#3a3a6e">
+ <properties>
+  <property name="theme" value="castle" />
+ </properties>
+ <tileset firstgid="1" source="../editor/tilesets/cave.tsx" />
+ <tileset firstgid="61" source="../editor/tilesets/preview_player_spawn.tsx" />
+ <tileset firstgid="62" source="../editor/tilesets/preview_dude_monster.tsx" />
+ <tileset firstgid="63" source="../editor/tilesets/preview_owlet_monster.tsx" />
+ <tileset firstgid="64" source="../editor/tilesets/preview_moving_platform.tsx" />
+ <tileset firstgid="65" source="../editor/tilesets/preview_crumbling_platform.tsx" />
+ <tileset firstgid="66" source="../editor/tilesets/preview_falling_crusher.tsx" />
+ <tileset firstgid="67" source="../editor/tilesets/preview_fire_bar.tsx" />
+ <tileset firstgid="68" source="../editor/tilesets/preview_lava.tsx" />
+ <layer id="1" name="ground" width="40" height="11">
+  <properties>
+   <property name="collidable" type="bool" value="true" />
+  </properties>
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,2,2
+</data>
+ </layer>
+ <layer id="2" name="obstacles" width="40" height="11">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="3" name="spawn" draworder="index">
+  <object id="1" template="../editor/visual_templates/player_spawn.tx" x="64" y="320" />
+  <object id="2" template="../editor/visual_templates/dude_monster.tx" x="192" y="320" />
+  <object id="3" template="../editor/visual_templates/owlet_monster.tx" x="320" y="320" />
+  <object id="9" name="dude_monster_spawn" x="384" y="288">
+   <point />
+  </object>
+ </objectgroup>
+ <objectgroup id="4" name="hazards" draworder="index">
+  <object id="4" template="../editor/visual_templates/moving_platform.tx" x="448" y="256" />
+  <object id="5" template="../editor/visual_templates/crumbling_platform.tx" x="576" y="304" />
+  <object id="6" template="../editor/visual_templates/falling_crusher.tx" x="704" y="240" />
+  <object id="7" template="../editor/visual_templates/fire_bar.tx" x="864" y="304" />
+  <object id="8" template="../editor/visual_templates/lava.tx" x="1088" y="352" width="128" height="32" />
+ </objectgroup>
+ <objectgroup id="5" name="Editor labels" draworder="index">
+  <object id="11" x="48" y="80" width="128" height="50">
+   <text pixelsize="12" color="#ffffff" wrap="1">player spawn</text>
+  </object>
+  <object id="12" x="176" y="80" width="128" height="50">
+   <text pixelsize="12" color="#ffffff" wrap="1">dude monster</text>
+  </object>
+  <object id="13" x="304" y="80" width="128" height="50">
+   <text pixelsize="12" color="#ffffff" wrap="1">owlet monster</text>
+  </object>
+  <object id="14" x="432" y="80" width="128" height="50">
+   <text pixelsize="12" color="#ffffff" wrap="1">moving platform</text>
+  </object>
+  <object id="15" x="560" y="80" width="128" height="50">
+   <text pixelsize="12" color="#ffffff" wrap="1">crumbling platform</text>
+  </object>
+  <object id="16" x="688" y="80" width="128" height="50">
+   <text pixelsize="12" color="#ffffff" wrap="1">falling crusher</text>
+  </object>
+  <object id="17" x="848" y="80" width="128" height="50">
+   <text pixelsize="12" color="#ffffff" wrap="1">fire bar</text>
+  </object>
+  <object id="18" x="1072" y="80" width="128" height="50">
+   <text pixelsize="12" color="#ffffff" wrap="1">lava</text>
+  </object>
+  <object id="19" x="368" y="200" width="96" height="50">
+   <text pixelsize="12" color="#ffffff" wrap="1">Old point
+(still works)</text>
+  </object>
+ </objectgroup>
+</map>

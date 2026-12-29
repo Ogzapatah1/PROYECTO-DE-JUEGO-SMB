@@ -1,0 +1,245 @@
+[DISPATCHER] Tests requested: narrator, parasite_dude, mask_dude, pause
+[RUNNER] Starting test: narrator
+[GAME] Reloading level from disk...
+[TEST] narrator
+[PASS] level 2.1 has three authored lines expected 3, got 3
+[PASS] other levels have no unexpected text expected 0, got 0
+[PASS] intro waits for its delay      expected nil, got nil
+[PASS] intro does not appear early    expected nil, got nil
+[PASS] intro appears                  expected getting_used_to_world, got getting_used_to_world
+[PASS] intro expires                  expected nil, got nil
+[PASS] offscreen activated mutant does not trigger expected nil, got nil
+[PASS] mutant vertically outside view does not trigger expected nil, got nil
+[PASS] dead creature does not trigger expected nil, got nil
+[PASS] visible mutant arms warning    expected pending, got pending
+[PASS] player sees creature before warning expected nil, got nil
+[PASS] warning appears after delay    expected unexpected_mutant, got unexpected_mutant
+[PASS] warning is bold                got true
+[PASS] warning is red                 got true
+[PASS] shake is at most one logical pixel got true
+[PASS] horizontal shake settles       expected 0, got 0
+[PASS] vertical shake settles         expected 0, got 0
+[PASS] warning expires                expected nil, got nil
+[PASS] later mutants do not repeat surprise expected nil, got nil
+[PASS] ordinary respawn does not replay delivered lines expected nil, got nil
+[PASS] first wave cannot arm second warning expected nil, got nil
+[PASS] chasing first-wave mutant is not wave two expected nil, got nil
+[PASS] visible second-wave creature arms new line expected pending, got pending
+[PASS] second warning keeps the reveal delay expected nil, got nil
+[PASS] second wave displays requested wording expected There is something seriously wrong here..., got There is something seriously wrong here...
+[PASS] second warning uses red bold styling got true
+[PASS] second warning uses same shake strength expected 1, got 1
+[PASS] second creature in wave does not repeat line expected nil, got nil
+[PASS] warning overrides intro if encountered early expected unexpected_mutant, got unexpected_mutant
+[PASS] death cancels unseen warning timer expected nil, got nil
+[PASS] warning can trigger on next encounter if never delivered expected unexpected_mutant, got unexpected_mutant
+[PASS] custom trigger initially waits: player_x expected nil, got nil
+[PASS] custom trigger fires: player_x expected custom, got custom
+[PASS] custom trigger initially waits: region expected nil, got nil
+[PASS] custom trigger fires: region   expected custom, got custom
+[PASS] custom trigger initially waits: time expected nil, got nil
+[PASS] custom trigger fires: time     expected custom, got custom
+[PASS] game update delivers intro     expected getting_used_to_world, got getting_used_to_world
+[PASS] intro draws                    got true
+[PASS] pause freezes caption lifetime expected 0, got 0
+[PASS] pause freezes all narration timers expected 0.66, got 0.66
+[PASS] actual viewport arms warning   expected pending, got pending
+[PASS] live warning supersedes intro  expected unexpected_mutant, got unexpected_mutant
+[PASS] red warning draws              got true
+[PASS] render includes visible red warning text got true
+[PASS] R reload resets narrator instance expected not table: 0x0212a5da66c0, got table: 0x0212a5e7d200
+[PASS] R reload allows first encounter again expected nil, got nil
+[PASS] changing stage removes 2.1 dialogue expected 0, got 0
+[SUMMARY] 48/48 PASS
+[RUNNER] Starting test: parasite_dude
+[GAME] Reloading level from disk...
+[TEST] parasite_dude
+[PASS] five initial HP                expected 5, got 5
+[PASS] larger terrain body width      expected 40, got 40
+[PASS] larger terrain body height     expected 48, got 48
+[PASS] 48px animation cells           expected 48, got 48
+[PASS] walk strip has six frames      expected 288, got 288
+[PASS] run strip has six frames       expected 288, got 288
+[PASS] distant player uses walking    expected walk, got walk
+[PASS] near player uses running       expected run, got run
+[PASS] chase stays grounded for four seconds expected 240.0000 ± 0.0010, got 240.0000
+[PASS] mutant never starts a boss hop got nil
+[PASS] grounded chase has no upward velocity expected 0, got 0
+[PASS] contact box ignores outer art  expected 28, got 28
+[PASS] rock reduces HP once 1         expected 4, got 4
+[PASS] rock stops at mutant 1         got true
+[PASS] hit does not displace X 1      expected 693.5, got 693.5
+[PASS] hit does not displace Y 1      expected 240, got 240
+[PASS] survives nonfatal hit 1        got nil
+[PASS] nonfatal hit feedback state 1  expected hit, got hit
+[PASS] rock reduces HP once 2         expected 3, got 3
+[PASS] rock stops at mutant 2         got true
+[PASS] hit does not displace X 2      expected 693.5, got 693.5
+[PASS] hit does not displace Y 2      expected 240, got 240
+[PASS] survives nonfatal hit 2        got nil
+[PASS] nonfatal hit feedback state 2  expected hit, got hit
+[PASS] rock reduces HP once 3         expected 2, got 2
+[PASS] rock stops at mutant 3         got true
+[PASS] hit does not displace X 3      expected 693.5, got 693.5
+[PASS] hit does not displace Y 3      expected 240, got 240
+[PASS] survives nonfatal hit 3        got nil
+[PASS] nonfatal hit feedback state 3  expected hit, got hit
+[PASS] rock reduces HP once 4         expected 1, got 1
+[PASS] rock stops at mutant 4         got true
+[PASS] hit does not displace X 4      expected 693.5, got 693.5
+[PASS] hit does not displace Y 4      expected 240, got 240
+[PASS] survives nonfatal hit 4        got nil
+[PASS] nonfatal hit feedback state 4  expected hit, got hit
+[PASS] rock reduces HP once 5         expected 0, got 0
+[PASS] rock stops at mutant 5         got true
+[PASS] hit does not displace X 5      expected 693.5, got 693.5
+[PASS] hit does not displace Y 5      expected 240, got 240
+[PASS] fifth rock kills               got true
+[PASS] dead mutant removed from collision got false
+[PASS] dead mutant cannot hurt player expected nil, got nil
+[PASS] same final fade interval as Mask Dude got true
+[PASS] fade draws                     got true
+[PASS] death finishes                 got true
+[PASS] larger mutant stops before cliff got true
+[PASS] cliff does not trigger falling or jumping expected 240.0000 ± 0.0100, got 240.0000
+[PASS] 2.1 registered as fifth stage  expected 5, got 5
+[PASS] direct launch starts play      expected playing, got playing
+[PASS] test stage has room for encounters got true
+[PASS] mutant preserves authored X    expected 1837.33, got 1837.33
+[PASS] mutant preserves authored Y    expected 140.667, got 140.667
+[PASS] mutant waits for camera        got false
+[PASS] all authored enemies are spawned expected 11, got 11
+[PASS] usual enemies remain for comparison got true
+[PASS] stage includes spikes          got true
+[PASS] stage includes fire bar        expected 1, got 1
+[PASS] stage includes moving deck     got true
+[PASS] cherries available             got true
+[PASS] offscreen mutant stays at authored position expected 1837.33, got 1837.33
+[PASS] camera entry activates mutant  got true
+[PASS] mixed-size encounter renders   got true
+[PASS] pause freezes mutant feedback  expected 0.2800 ± 0.0010, got 0.2800
+[PASS] dead mutant disappears from level got true
+[PASS] reload restores five HP        expected 5, got 5
+[PASS] reload restores authored placement expected 1837.33, got 1837.33
+[PASS] death respawn restores mutant  expected 5, got 5
+[PASS] selector second row opens 2.1  expected 5, got 5
+[SUMMARY] 69/69 PASS
+[RUNNER] Starting test: mask_dude
+[GAME] Reloading level from disk...
+[TEST] mask_dude
+[PASS] boss uses original 32px size   expected 32, got 32
+[PASS] boss starts with five hits     expected 5, got 5
+[PASS] boss starts on floor           expected true, got true
+[PASS] continuous ground permits safe hop got true
+[PASS] no jump before 2 seconds       got false
+[PASS] chase hops at about 2 seconds  got true
+[PASS] hop rises                      got true
+[PASS] hop falls                      got true
+[PASS] hop lands on original platform got true
+[PASS] landing stays at original floor expected 96.0000 ± 0.0100, got 96.0000
+[PASS] no double jump before next cooldown got true
+[PASS] distant player leaves normal patrol expected patrol, got patrol
+[PASS] patrol does not spend jump timer expected 2, got 2
+[PASS] patrol does not jump           expected nil, got nil
+[PASS] safe-ground planner rejects a gap got false
+[PASS] chase stops at cliff even across a long frame got true
+[PASS] edge guard keeps boss on floor expected 96.0000 ± 0.0100, got 96.0000
+[PASS] edge guard never starts unsafe hop got nil
+[PASS] tiny platform does not cause a fall expected 96.0000 ± 0.0100, got 96.0000
+[PASS] tiny platform never walks off  got true
+[PASS] low ceiling rejects jump       got false
+[PASS] crumbling decks are not safe hop supports got false
+[PASS] rock 1 reduces HP once         expected 4, got 4
+[PASS] rock 1 disappears on impact    got true
+[PASS] rock 1 does not knock boss horizontally expected 200.375, got 200.375
+[PASS] rock 1 does not knock boss vertically expected 96, got 96
+[PASS] boss survives hit 1            got nil
+[PASS] nonfatal hit plays hit strip 1 expected hit, got hit
+[PASS] boss remains in collision world 1 got true
+[PASS] living boss still hurts on contact 1 expected death, got death
+[PASS] rock 2 reduces HP once         expected 3, got 3
+[PASS] rock 2 disappears on impact    got true
+[PASS] rock 2 does not knock boss horizontally expected 200.375, got 200.375
+[PASS] rock 2 does not knock boss vertically expected 96, got 96
+[PASS] boss survives hit 2            got nil
+[PASS] nonfatal hit plays hit strip 2 expected hit, got hit
+[PASS] boss remains in collision world 2 got true
+[PASS] living boss still hurts on contact 2 expected death, got death
+[PASS] rock 3 reduces HP once         expected 2, got 2
+[PASS] rock 3 disappears on impact    got true
+[PASS] rock 3 does not knock boss horizontally expected 200.375, got 200.375
+[PASS] rock 3 does not knock boss vertically expected 96, got 96
+[PASS] boss survives hit 3            got nil
+[PASS] nonfatal hit plays hit strip 3 expected hit, got hit
+[PASS] boss remains in collision world 3 got true
+[PASS] living boss still hurts on contact 3 expected death, got death
+[PASS] rock 4 reduces HP once         expected 1, got 1
+[PASS] rock 4 disappears on impact    got true
+[PASS] rock 4 does not knock boss horizontally expected 200.375, got 200.375
+[PASS] rock 4 does not knock boss vertically expected 96, got 96
+[PASS] boss survives hit 4            got nil
+[PASS] nonfatal hit plays hit strip 4 expected hit, got hit
+[PASS] boss remains in collision world 4 got true
+[PASS] living boss still hurts on contact 4 expected death, got death
+[PASS] rock 5 reduces HP once         expected 0, got 0
+[PASS] rock 5 disappears on impact    got true
+[PASS] rock 5 does not knock boss horizontally expected 200.375, got 200.375
+[PASS] rock 5 does not knock boss vertically expected 96, got 96
+[PASS] fifth rock defeats boss        got true
+[PASS] defeated boss leaves physics   got false
+[PASS] defeated boss stops contact damage expected nil, got nil
+[PASS] boss has a final fade interval got true
+[PASS] final pose renders during fade got true
+[PASS] final hit and fade complete    got true
+[PASS] ordinary Dude still takes one hit got true
+[PASS] castle boss loads from actual Tiled export expected 5, got 5
+[PASS] castle boss near end at X3712  expected 3712, got 3712
+[PASS] castle image anchor converts to Y256 expected 256, got 256
+[PASS] boss waits before camera encounter got false
+[PASS] waiting boss keeps its intended position expected 3712, got 3712
+[PASS] boss activates on camera entry got true
+[PASS] five segment health display renders got true
+[PASS] rendered image contains five distinct health bars expected 5, got 5
+[PASS] pause freezes boss jump cooldown expected 2, got 2
+[PASS] pause freezes boss hit animation timer expected 0.28, got 0.28
+[PASS] respawn restores boss health   expected 5, got 5
+[PASS] respawn restores boss placement expected 3712, got 3712
+[PASS] reload restores boss health    expected 5, got 5
+[PASS] exit completes castle without killing boss expected stage_finished, got stage_finished
+[PASS] boss can remain alive at completion got nil
+[PASS] boss remains full strength at completion expected 5, got 5
+[SUMMARY] 81/81 PASS
+[RUNNER] Starting test: pause
+[TEST] pause
+[PASS] selector does not pause        got false
+[PASS] Tab pauses active gameplay     got true
+[PASS] held key repeats do not toggle pause got true
+[PASS] player X freezes               expected 64, got 64
+[PASS] player Y freezes               expected 256, got 256
+[PASS] enemy freezes                  expected 2136, got 2136
+[PASS] moving platform freezes        expected 0, got 0
+[PASS] fire bar freezes               expected 0, got 0
+[PASS] crusher warning timer freezes  expected 0.2, got 0.2
+[PASS] crumbling countdown freezes    expected 0.4, got 0.4
+[PASS] lava animation freezes         expected 0, got 0
+[PASS] camera freezes                 expected 256, got 256
+[PASS] lives freeze                   expected 3, got 3
+[PASS] stage stays the same           expected 4, got 4
+[PASS] reload is ignored during pause expected table: 0x0212a95662b0, got table: 0x0212a95662b0
+[PASS] paused screen renders          got true
+[PASS] pause text is white            got true
+[PASS] pause text is horizontally centered expected 255.5000 ± 3.0000, got 256.5000
+[PASS] pause text is vertically centered expected 143.5000 ± 6.0000, got 144.5000
+[PASS] second Tab resumes             got false
+[PASS] resume keeps the same player   expected table: 0x0212a95662b0, got table: 0x0212a95662b0
+[PASS] resume does not reset position expected 64, got 64
+[PASS] resume erases pause overlay    expected 0, got 0
+[PASS] movement resumes               got true
+[PASS] jump held during pause does not cause a jump got true
+[PASS] hazard countdown resumes       got true
+[PASS] resume input checks run        nil
+[PASS] Tab ignores died               got false
+[PASS] Tab ignores game_over          got false
+[PASS] Tab ignores stage_finished     got false
+[PASS] fresh level clears pause       got false
+[SUMMARY] 31/31 PASS

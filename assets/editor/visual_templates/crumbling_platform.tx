@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<template>
+ <tileset firstgid="1" source="../tilesets/preview_crumbling_platform.tsx" />
+ <object name="crumbling_platform" gid="1" width="64" height="16">
+  <properties>
+   <property name="crumble_delay" type="float" value="0.65" />
+   <property name="respawn_delay" type="float" value="3" />
+   <property name="editor_preview" type="bool" value="true" />
+  </properties>
+ </object>
+</template>

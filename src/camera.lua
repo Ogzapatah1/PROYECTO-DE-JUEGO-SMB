@@ -11,6 +11,7 @@
 --   map:draw(-cam.x, -cam.y, cam.scale)
 
 local Camera = {}
+local Display = require("src.display")
 Camera.__index = Camera
 
 
@@ -37,8 +38,8 @@ end
 -- dt = delta time (unused, kept for API compatibility)
 
 function Camera:update(dt, targetX, targetY)
-    local halfW = love.graphics.getWidth() / (2 * self.scale)
-    local halfH = love.graphics.getHeight() / (2 * self.scale)
+    local halfW = Display.WIDTH / (2 * self.scale)
+    local halfH = Display.HEIGHT / (2 * self.scale)
 
     -- Desired camera center = target position
     local desiredX = targetX
@@ -58,15 +59,15 @@ end
 -- Convert between world and screen coordinates (accounting for camera).
 
 function Camera:worldToScreen(wx, wy)
-    local sx = (wx - self.x) * self.scale + love.graphics.getWidth() / 2
-    local sy = (wy - self.y) * self.scale + love.graphics.getHeight() / 2
+    local sx = (wx - self.x) * self.scale + Display.WIDTH / 2
+    local sy = (wy - self.y) * self.scale + Display.HEIGHT / 2
     return sx, sy
 end
 
 
 function Camera:screenToWorld(sx, sy)
-    local wx = (sx - love.graphics.getWidth() / 2) / self.scale + self.x
-    local wy = (sy - love.graphics.getHeight() / 2) / self.scale + self.y
+    local wx = (sx - Display.WIDTH / 2) / self.scale + self.x
+    local wy = (sy - Display.HEIGHT / 2) / self.scale + self.y
     return wx, wy
 end
 

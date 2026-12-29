@@ -1,0 +1,77 @@
+local Runner = require("src.selftest.runner")
+local Platform = require("src.obstacles.crumbling_platform")
+local Player = require("src.entities.player")
+local Input = require("src/input")
+local bump = require("lib.bump")
+
+local function run()
+    local c = Runner.checks("crumbling_platform")
+    Input.setTestMode(true)
+    Input.load()
+    local function create(properties)
+        local world = bump.newWorld(32)
+        local deck = Platform.new(100, 100, properties, world)
+        local hero = Player.new(112, 68, world)
+        return deck, hero, world
+    end
+    local deck, hero, world = create()
+    deck:update(0.1, hero, true)
+    c:eq("jumping off does not trigger untouched deck", deck.state, "ready")
+    deck:update(0.1, hero, false)
+    c:eq("standing starts cracking", deck.state, "cracking")
+    c:truthy("cracking remains solid", world:hasItem(deck))
+    hero.x = 200; world:update(hero,hero.x,hero.y)
+    deck:update(0.55, hero, false)
+    c:eq("walking away does not cancel collapse", deck.state, "gone")
+    c:falsy("collapse removes collision", world:hasItem(deck))
+    c:truthy("debris draws without collision", pcall(function() deck:draw() end))
+    deck:update(2.9, hero, false)
+    c:eq("return delay is observed", deck.state, "gone")
+    deck:update(0.2, hero, false)
+    c:eq("deck returns automatically", deck.state, "ready")
+    c:truthy("return restores collision", world:hasItem(deck))
+
+    deck, hero, world = create()
+    for _=1,40 do deck:update(1/60,hero,false); hero:update(1/60); Input.update() end
+    c:eq("standing through timer collapses deck", deck.state, "gone")
+    c:falsy("lost support clears grounded flag", hero.grounded)
+    c:truthy("player falls when deck crumbles", hero.y > 68)
+    hero.x, hero.y = 112, 100; world:update(hero,hero.x,hero.y)
+    deck:update(4, hero, false)
+    c:eq("return waits for overlapping player", deck.state, "gone")
+    hero.x=200; world:update(hero,hero.x,hero.y)
+    deck:update(0,hero,false)
+    c:eq("return succeeds when space clears", deck.state, "ready")
+
+    deck, hero, world = create()
+    hero.y, hero.vy, hero.grounded = 120,-200,false
+    world:update(hero,hero.x,hero.y)
+    hero:update(0.1)
+    c:truthy("can jump through underside", hero.y < 116)
+    c:eq("underside does not trigger deck", deck.state, "ready")
+    hero.y, hero.vy = 30,0; world:update(hero,hero.x,hero.y)
+    for _=1,30 do hero:update(1/60); Input.update() end
+    c:close("falling player lands on deck",hero.y,68,0.01)
+    c:truthy("landing sets grounded",hero.grounded)
+    deck:update(0.1,hero,false)
+    c:eq("landed player activates cracking",deck.state,"cracking")
+    c:truthy("cracking artwork renders",pcall(function() deck:draw() end))
+
+    deck,hero,world = create({respawn_delay=0})
+    deck:update(1,hero,false)
+    deck:update(30,hero,false)
+    c:eq("zero return delay means until reset",deck.state,"gone")
+    deck:reset()
+    c:eq("reset restores ready state",deck.state,"ready")
+    c:truthy("reset re-adds physics body",world:hasItem(deck))
+    deck:reset()
+    c:truthy("reset twice is safe",world:hasItem(deck))
+    for _, properties in ipairs({{crumble_delay=0},{crumble_delay="bad"},{respawn_delay=-1},{respawn_delay=math.huge}}) do
+        c:falsy("bad crumbling property rejected",pcall(Platform.new,0,0,properties))
+    end
+    Input.setTestMode(false)
+    Input.load()
+    return c:summary()
+end
+
+return { run = run }

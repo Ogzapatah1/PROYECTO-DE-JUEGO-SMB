@@ -1,0 +1,57 @@
+{
+  "character": {
+    "id": "0bb8a07c-98ce-4323-9c0b-9473aba2480b",
+    "name": "Idle",
+    "prompt": "A corrupted cyan cyclops monster with an oversized head, one huge bloodshot yellow eye, a tiny dark pupil, and a crooked mouth with two uneven teeth. Purple and pink parasite growths cover the back of its head and one shoulder, with three short fleshy tendrils extending backward. It has a small hunched body, one swollen arm, short legs, and a torn red scarf. Grotesque cartoon horror, chunky pixel art, dark navy outlines, limited colors. 48\u00d748 pixels, transparent background.",
+    "size": {
+      "width": 48,
+      "height": 48
+    },
+    "directions": 4,
+    "view": "side"
+  },
+  "spritesheet": {
+    "path": "A_corrupted_cyan_cyclops-Idle.png",
+    "cell_size": {
+      "width": 64,
+      "height": 64
+    },
+    "sheet_size": {
+      "width": 384,
+      "height": 192
+    },
+    "columns": 6,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 4,
+        "directions": [
+          "south",
+          "west",
+          "east",
+          "north"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "Walking",
+        "animation_group_id": "34bf231c-e608-4001-9b45-35098dd3524e",
+        "direction": "east"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "Running",
+        "animation_group_id": "b0e058b3-0b8b-400b-a8d1-66adb79eff48",
+        "direction": "east"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-29T02:36:22.815512+00:00"
+}

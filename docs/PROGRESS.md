@@ -1,104 +1,93 @@
-# PROGRESS.md — Estado del proyecto
+# Project progress — Session 3 closed
 
----
+Closed **December 29, 2026**. **2.1 is finished and accepted.** Mutation starts
+there after World 1 establishes cute-game expectations. **Next first introduce
+the narrator/tutorial in 1.1 and build trust through 1.4**, then **plan 2.2–2.4**,
+**mutated Owlet for 2.2**, **second-mutation Dude boss for castle 2.4**.
+**2.3 returns to normal**. [Story plan](WORLD_2_AND_STORY.md).
 
-## ✅ Completado
+## Completed this session
 
-- Elección de tecnología: Love2D + Lua
-- Elección de herramientas: Tiled, bump.lua, anim8, HUMP camera, STI
-- Arquitectura modular definida (Input, Animation, Tilemap, Collision, Camera, Entity, Scene)
-- Sistema de documentación creado
-- **Estructura de carpetas creada** en el proyecto real
-- **conf.lua** — ventana 512×288, physics desactivado, vsync activado, `t.console = true` (log terminal en Windows)
-- **main.lua** — orquestador con Input, Animation, Player, Tilemap, Camera, dispatcher `--test`, y hot-reload (`R` key)
-- **src/input.lua** — completo: isDown, isPressed, isReleased, bindings configurables, testMode
-- **src/animation.lua** — animación por estados con tiras PNG horizontales
-- **src/entities/player.lua** — estandarizado a coordenadas top-left, movimiento, gravedad, salto variable, bump collision, anim state sync
-- **src/tilemap.lua** — STI loader, `getSpawn`, `getSpawns` y `getBounds`
-- **src/camera.lua** — tracking al centro del jugador y clamping a límites del mapa; `main.lua` usa actualmente `CAMERA_SCALE = 1`
-- **Colisión con tiles via bump.lua** — alineación top-left corregida, colisión con suelo y plataformas
-- **Assets elegidos** — Pink Monster (32×32) + cave tileset (32×32, sheet 320×192)
-- **Mapa editable en Tiled** — `assets/maps/level_1_1.tmx` y exportación `.lua`; la versión actual mide 80×11 tiles (2560×352 px), con suelo colisionable, `player_spawn` y cuatro puntos `dude_monster_spawn`
-- **Hot-Reload en vivo** — presionar `R` recarga el nivel desde el archivo `.lua` de Tiled en caliente
-- **Suite de Selftests Automatizada** — 10 módulos (`input`, `animation`, `player`, `tilemap`, `bump`, `camera`, `full`, `enemy`, `gameplay`, `contact`); ejecución del 29 de septiembre de 2026: **277/277 PASS**, incluyendo patrulla/ataque ante huecos, posiciones seguras de aparición, contacto, vidas, respawn, game over y prioridad de fin de etapa.
+- [x] Explore three corrupt Dude concepts; user selected Parasite Dude.
+- [x] Prepare exact 48×48 transparent front/right PixelLab references.
+- [x] Import PNG/JSON with rotations and six east walk/run frames.
+- [x] Preserve source export; crop/align lossless 48px runtime art.
+- [x] Implement larger grounded mutant: five HP, health bar, hit feedback,
+  cliff avoidance, camera activation, fade/removal and reset.
+- [x] Create 2.1, then preserve the user's edited/accepted layout and two waves.
+- [x] Fix 2.1's missing Tiled export target.
+- [x] Add reusable per-level narrator with timed/position/visibility triggers.
+- [x] Add opening text, two delayed bold-red warnings and subtle caption shake.
+- [x] Tune panel to dark brown, 62% opacity.
+- [x] Confirm mutation onset at 2.1 and the narrator/source long-term story.
 
-- **Documentation & GitHub**: README.md exhaustivo creado y repositorio sincronizado en GitHub.
-- **Workflow de Niveles con Tiled**: Creación del archivo de proyecto `assets/maps/level_1_1.tmx` y configuración de auto-exportación a `.lua`.
-- **Ajustes de Cámara & Viewport**: La escala evolucionó de 3x a 2x y la versión actual de `main.lua` usa `CAMERA_SCALE = 1` para ver más del mapa.
-- **Tuning de Física de Salto**: `JUMP_SPEED = -340` en `player.lua` permite superar obstáculos de 2 tiles (64 px) de altura.
-- **Sistema de Vidas y Muerte por Foso**: Empieza con 3 vidas. Caer hasta `player.y >= 350` resta una vida; aparece "YOU DIED!" durante 5 segundos y luego se reaparece en el punto de inicio. Al llegar a 0 vidas, "GAME OVER!" dura 6 segundos antes de reiniciar con 3 vidas.
-- **Sistema de Finalización de Etapa (Stage Finish)**: Al llegar a `player.x >= mapW - 64`, el juego se pausa en un mensaje de felicitación y espera `C` o `F`. `C` muestra "Sorry, no more Stages available!" y `F` muestra "Ending..."; cada mensaje permanece 5 segundos antes de cerrar el juego. No hay una segunda etapa todavía.
-- **Dude Monster y contacto**: Cada punto `dude_monster_spawn` del layer `spawn` crea un enemigo; el nivel 1.1 contiene cuatro. Sus puntos se ajustaron para que la caja inicial de 32×32 no se solape con el suelo ni sobresalga de plataformas. `src/ai/dude_monster.lua` decide el estado individual: patrulla inicialmente hacia la izquierda a 30 px/s, gira antes de huecos y ante paredes; si el jugador se acerca, ataca a 45 px/s. Durante el ataque espera ante un hueco, aunque el jugador esté cerca al otro lado, y vuelve a perseguirlo cuando hay terreno seguro en su dirección. `src/entities/enemy.lua` aplica movimiento, gravedad, colisión y animaciones. La caja de contacto mide 20×24. El contacto activa la muerte salvo que la meta se alcance en el mismo frame. Aún no se puede derrotar al enemigo.
+## Existing foundations
 
----
+Player movement/run/variable jump, bump collision, STI/Tiled, camera, 512×288
+rendering at 1280×720, selector, pause/inventory, cherry/rocks, lives/retries,
+Dude/Owlet and accepted Mask Dude remain implemented. Shared spikes, fire bars,
+moving/crumbling decks, crushers and lava remain reusable. Visual templates
+now include Parasite Dude.
 
-## 🔄 En progreso
+## Level status
 
-- **Transición a Fase 3 — Game Feel & Level Design** — motor de nivel y cámara ajustados; listo para diseñar niveles completos y agregar FX.
-- **Fase 4 — Gameplay** — sistemas de vidas, fin de etapa y contacto con Dude Monster implementados y cubiertos por selftests; los cuatro enemigos ya se confirmaron en juego. Queda seguir evaluando el ritmo de los encuentros y las pantallas de muerte/respawn en partidas completas.
+| Level | State |
+| --- | --- |
+| 1.1 | Previously accepted; preserve later user edits |
+| 1.2 | Previously accepted; preserve expanded encounters |
+| 1.3 | User layout; no new whole-level acceptance claimed |
+| 1.4 | Accepted castle and Mask Dude baseline |
+| **2.1** | **Finished and accepted**, first mutations, two waves and narrator |
+| 2.2 | Mutated Owlet warning/committed charge/recovery chosen; not implemented |
+| 2.3 | Planned return to normal; not implemented |
+| 2.4 | Planned second-mutation Dude castle boss; not implemented |
 
----
+## Next session
 
-## ⬜ Pendiente
+- [ ] Introduce a conventional, reassuring narrator in **1.1**, teaching controls
+  one action at a time near relevant encounters; early dialogue is not yet implemented.
+- [ ] Build dependable guidance, encouragement and increasing independence
+  through **1.2–1.4**, making the shock in 2.1 shared with a trusted companion.
+- [ ] Author/test exact lines and triggers while preserving accepted layouts.
+- [ ] Plan pacing/layout roles for **2.2–2.4**.
+- [ ] Prototype mutated Owlet's chosen warning → committed charge → recovery
+  cycle; tune it before full art/animation investment. [Plan](MUTATED_OWLET_PLAN.md).
+- [ ] Structure 2.2 as introduce → develop → harder test/twist → closure.
+- [ ] Develop second-mutation Dude concept and 2.4 boss requirements.
+- [ ] Keep 2.3 normal to sustain uncertainty.
+- [ ] Reuse the PixelLab workflow; prefer free-tier tools and verify credits.
+- [ ] Review sizes, colliders, feet, anchors and clearance before integration.
 
-### Phase 1 — Core
-- [x] Reescribir src/animation.lua para formato multi-archivo (una imagen por estado)
-- [x] Escribir src/entities/player.lua (posición, velocidad, input, cambio de estado de animación)
-- [x] Actualizar main.lua para cargar y dibujar el player
-- [x] Hito visible: Pink Monster aparece en pantalla, idle, camina, salta
-- [x] Física básica (gravedad, velocidad, salto) con dt
-- [x] Colisión con suelo plano
+## Longer narrative and backlog
 
-### Phase 2 — World
-- [x] Tilemap module con STI
-- [x] Colisión con tiles via bump.lua
-- [x] Camera module con límites del mundo
-- [x] Estandarización de coordenadas Top-Left y resolución de bugs de desalineación
-- [x] Unpacking de dimensiones de cámara (`mapW`, `mapH`)
-- [x] Recarga de mapa en caliente (`R` key)
-- [x] Suite de selftest progresiva (157 checks, 100% PASS)
-- [x] Integración editable en Tiled (.tmx) + documentación completa README.md
-- [x] Ampliación del mapa actual a 80×11 tiles
-- [ ] Diseñar niveles completos en Tiled usando `level_1_1.tmx` / `level_1_1.lua`
+The standard platformer progression and mutation develop together. Mutation
+gradually becomes severe/dangerous enough to take precedence, leading to hard
+exploration stages and the possible observation/transformation ending. Normal
+2.3 remains deliberate. The final transformed creature should become useful
+or life-supporting; exact aftermath gameplay and exploration systems are open.
 
-### Phase 3 — Game Feel
-- [ ] Estados de animación adicionales (hurt, climb, attack)
-- [ ] Efectos de sonido (salto, aterizaje) y música de fondo
-- [ ] Transiciones de escena via Scene Manager
+An evil/corrupting influence affects the world. The narrator hints at recognition,
+later may share what they think is happening. The player eventually explores
+worse-mutated regions initially to find/destroy the source, as the narrator
+suggests. Later destruction proves insufficient/impossible; the direction is
+to **understand and transform the source into something life-supporting**.
+Possible final encounter: evade attacks, observe during exhaustion without
+attacking, allow relaxation/dialogue and transformation. Exact cause, narrator
+motivation, revelations and ending mechanics remain undecided/unimplemented;
+this does not assign the ultimate ending to the 2.4 boss.
 
-### Phase 4 — Enemies y Gameplay
-- [x] Entidad inicial Dude Monster: animación, gravedad, colisión con terreno y seguimiento horizontal del jugador
-- [x] Velocidad de seguimiento reducida a 45 px/s; contacto causa muerte, salvo si se alcanza el fin de etapa en el mismo frame
-- [x] Tres vidas, caída en foso, respawn y game over
-- [x] Mensaje de fin de etapa con opciones `C` y `F`
-- [x] Pruebas automáticas de contacto, pérdida única de vida, respawn, game over y prioridad de fin de etapa
-- [x] Posicionar varios Dude Monsters desde puntos en Tiled y restaurarlos al reaparecer
-- [x] IA modular del Dude Monster: patrulla, persecución cercana y espera segura ante huecos
-- [x] Corregir los cuatro puntos para que la caja inicial quede libre y apoyada sobre plataformas; verificarlo con selftest
-- [x] Confirmar en juego que los cuatro Dude Monsters aparecen y funcionan con las posiciones corregidas
-- [ ] Prueba manual del ritmo, contacto y pantallas de muerte/respawn
-- [ ] Sistema base de entidades, si lo requieren varios tipos de enemigos
-- [ ] Movimiento de enemigos y AI básica (patrullaje Pink Monster / Goomba)
-- [ ] Coleccionables y obstáculos
-- [ ] Puntaje y HUD de juego final (las vidas están en el HUD de depuración)
+- [ ] Later prototype a readable alternative to attacking the ultimate source;
+  preserve this long-term direction without displacing next session's tutorial.
 
----
+Extra life/other power-ups remain unimplemented backlog with activation, cap,
+art and retry rules open. Other backlog: sound effects, score/collectibles,
+optional 1.3/UI tuning, SceneManager when needed and a deliberate commit review.
 
-## 📋 Historial de sesiones
+## Verification at close
 
-| Fecha | Qué se hizo |
-|-------|-------------|
-| Mayo 2026 — Sesión 1 | Setup del proyecto, definición de arquitectura, creación del sistema docs/ |
-| Mayo 2026 — Sesión 2 | Estructura de carpetas real, conf.lua, main.lua, input.lua, animation.lua, evaluación y elección de arte, assets organizados |
-| Septiembre 2026 — Sesión 3 | animation.lua reescrito a multi-archivo, player.lua MVP (movimiento, gravedad, salto variable, animación), HUD de debug — Fase 1 completa |
-| Septiembre 2026 — Sesión 4 | Tiled instalado, libs descargadas (bump, STI, HUMP camera), mapa de prueba 20×11 creado como .lua, STI + bump plugin + cámara integrados, player usa bump para colisión con tiles — Fase 2 funcional |
-| Septiembre 2026 — Sesión 5 | Solución de desalineación de coordenadas Player-Bump (Top-Left), fix de desempacado de dimensiones de cámara `Tilemap.getBounds`, adición de hot-reload con tecla `R`, activación de `t.console = true` en `conf.lua`, suite de selftests corregida y validada con **157/157 PASS (100%)** — Fase 2 100% Probada y Operativa |
-| Septiembre 2026 — Sesión 6 | Creación de README.md, .gitignore y sincronización en GitHub; creación de `level_1_1.tmx` para edición visual en Tiled; ajuste de viewport (`CAMERA_SCALE = 2`) y tuning de física de salto (`JUMP_SPEED = -340` para superar 2 tiles). |
-| Septiembre 2026 — Sesión 7 | Implementación de sistema de fin de etapa (Stage Finish) con felicitaciones, selección mediante teclas 'C' / 'F', mensajes contextuales ("Sorry, no more Stages available!" y "Ending...") y temporizadores de 5 segundos. |
-| Septiembre 2026 — Mapa y enemigo inicial | Mapa ampliado a 80×11, cámara a escala 1x, tres vidas con muerte por foso/respawn/game over y Dude Monster con colisión de terreno; este hito se subió a GitHub. |
-| Septiembre 2026 — Contacto enemigo | Dude Monster reducido a 45 px/s; solapamiento con jugador causa muerte y resta una vida. La meta gana ante contacto simultáneo. Añadidos `gameplay` y `contact` selftests; 202/202 checks pasan. |
-| 29 septiembre 2026 — Encuentros e IA | Caja de contacto enemiga reducida a 20×24 sin alterar su colisión con terreno; múltiples apariciones precisas desde Tiled; patrulla y ataque modular con detección de huecos; corregidos los puntos que hacían caer a los dos enemigos intermedios. 277/277 checks pasan y el usuario confirmó jugando que los cuatro aparecen y funcionan. |
+Last full run: **1473/1473, 32 suites**, before final second-wave narration.
+Latest affected run afterward: **229/229**, narrator 48 + Parasite Dude 69 +
+Mask Dude 81 + pause 31. Separate runs, not a combined full total. No game tests
+rerun or commit/push for this documentation-only close.
 
----
-
-_(Actualizar al final de cada sesión)_
+[Handoff](SESSION.md), [Session 3](SESSION_2026-12-29.md), [decisions](DECISIONS.md).

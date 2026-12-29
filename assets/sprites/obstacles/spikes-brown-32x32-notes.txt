@@ -1,0 +1,3 @@
+Built-in image_gen edit using the selected three-spike image as reference.
+Prompt: Preserve the brown three-spike design, dark outline, tan highlights and narrow flat base. Place the 32x16 spike artwork at the bottom of a transparent 32x32 canvas, with the entire top half transparent. No redesign, text, scenery or blur.
+Export: Generated artwork bounds sampled with nearest-neighbor to 32x16 and placed in rows 16-31 of a transparent 32x32 PNG. Not yet integrated into Tiled or hazard logic.

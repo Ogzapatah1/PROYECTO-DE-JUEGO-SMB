@@ -1,46 +1,119 @@
-# SESSION.md — Estado de sesión actual
+# Session handoff — Session 3 closed, December 29, 2026
 
-Comparte este archivo al inicio de cada sesión junto con DECISIONS.md.
+## Accepted baseline and next objective
 
----
+**Level 2.1 is finished.** The user modified/tested the map, likes the mutant
+reveal and animations, and explicitly closed the level. Preserve current maps
+and artwork. **1.1–1.4** establish the cute game's mechanics and expectations;
+**mutation starts breaking those expectations in 2.1**. This supersedes the
+Session 2 plan to begin at 2.2.
 
-## Dónde estamos
+**Next session starts with introducing the narrator in 1.1**, teaching controls
+and building trust through 1.4 before the shared shock of mutation in 2.1.
+This tutorial/trust arc is approved direction, **not yet implemented**; current
+narration data only contains 2.1. Preserve the finished layouts and mechanics.
 
-Phase 2 (World) está implementada. El mapa actual de Tiled (`level_1_1.tmx` / `.lua`) mide 80×11 tiles; `main.lua` usa `CAMERA_SCALE = 1` y el salto del jugador sigue en `JUMP_SPEED = -340`.
+Then **plan levels 2.2–2.4** and work on the **mutated Owlet for
+2.2** and the **second, more mutated Dude Monster final boss for castle 2.4**.
+**2.3 returns to normal**, keeping player and narrator uncertain.
+Read [the story plan](WORLD_2_AND_STORY.md).
 
-La versión actual tiene tres vidas, muerte por foso o contacto con Dude Monster, respawn, game over y un mensaje de fin de etapa con teclas `C`/`F`. Los enemigos se crean desde todos los puntos `dude_monster_spawn` del mapa exportado; ahora son cuatro. Cada uno tiene estado `patrol` o `attack`: patrulla hacia la izquierda a 30 px/s, gira antes de huecos o ante paredes, y persigue a 45 px/s si el jugador se acerca. En ataque espera ante un hueco hasta que el jugador esté en su mismo lado o se aleje y vuelva a patrulla. `src/ai/dude_monster.lua` decide; `src/entities/enemy.lua` aplica física y animación. La caja de contacto mide 20×24 dentro de la de terreno de 32×32. La meta prevalece ante contacto simultáneo. El 29 de septiembre de 2026 se ejecutaron las 10 suites: **277/277 PASS**. El usuario confirmó jugando que los cuatro enemigos aparecen y funcionan bien con los puntos corregidos.
+**Owlet behavior is now chosen:** walk → visible warning → short committed
+charge (no turning mid-charge) → recovery/exhaustion. Dodge/jump, then attack
+or pass. Prototype before full art investment; timing/speed/HP/size, wall/cliff
+rules and vulnerability remain open. [Owlet plan](MUTATED_OWLET_PLAN.md).
 
-**Puntos de aparición corregidos:** Los dos enemigos intermedios empezaban con parte de su caja sobre un hueco y dentro de un tile sólido. En su primer update, `bump` los movía lateralmente al hueco y caían fuera del nivel. Se corrigieron los cuatro puntos para que comiencen fuera de tiles y totalmente sobre plataformas. `level_1_1.tmx` y `level_1_1.lua` están sincronizados; el selftest comprueba que los cuatro sigan visibles y aterrizados después de un segundo.
+## Story to preserve
 
-**Cierre de esta sesión (29 de septiembre de 2026):** El nivel 1.1 usa cuatro puntos de aparición editables en Tiled. La IA modular del Dude Monster separa decisiones de patrulla/ataque de física y animación; evita huecos en ambos estados. Se redujo solo su caja de contacto con el jugador, conservando la caja de terreno. Se resolvió la desaparición de los dos enemigos intermedios corrigiendo sus puntos de aparición. Las 10 suites automáticas pasaron y el usuario confirmó la aparición y funcionamiento de los cuatro durante el juego.
+An evil/corrupting influence is affecting the world. The player initially knows
+nothing. Introduce the narrator as a conventional, dependable tutorial guide
+in 1.1: teach movement, running and jumping one action at a time when useful.
+Build familiarity through 1.2–1.4 with brief, reliable help and encouragement,
+gradually allowing more independence. Avoid early ominous hints that spoil the
+cute-game expectation. In 2.1, the trusted guide is disturbed alongside the
+player; the existing opening line now follows an established relationship.
+Later the narrator may hint at recognition and confess what
+they think is happening. The narrator's initial quest is to explore mutated,
+ugly, dangerous regions to **find and destroy the source of evil**. Later the
+characters discover it cannot simply be destroyed. **The revised direction
+is understanding and transforming the source into something life-supporting**,
+potentially expressing integration of unwanted/shadow aspects of the self.
 
-**Hitos anteriores (Sesión 6; valores históricos donde se indica):**
-- **Documentación del Proyecto**: `README.md` creado cubriendo arquitectura, inventario de archivos, decisiones técnicas y roadmap.
-- **Git & GitHub Sync**: `.gitignore` creado y todo el proyecto commiteado y pusheado a `https://github.com/Ogzapatah1/PROYECTO-DE-JUEGO-SMB`.
-- **Integración Tiled (.tmx)**: Archivo `assets/maps/level_1_1.tmx` creado para editar niveles visualmente y exportar a `.lua` mediante "Repeat last export on save".
-- **Ajuste de Viewport**: `CAMERA_SCALE = 2` configurado en `main.lua` para ampliar el campo de visión.
-- **Tuning de Salto**: `JUMP_SPEED = -340` configurado en `player.lua` para poder saltar sobre estructuras de 2 tiles de altura (64px).
+Possible ending: avoid attacks, notice the source's exhaustion, observe rather
+than attack; it relaxes, speaks and can transform. This structure is a proposal,
+not implemented or mechanically finalized. Teach/communicate the alternative
+through play; do not rely on unexplained inactivity. Exact source, narrator
+identity/motivation, revelations and ending details remain open. The ultimate
+final encounter is not automatically the 2.4 boss. See the story plan's ending
+section. Existing combat and accepted levels remain unchanged.
 
-**Pendiente (próxima sesión — Game Feel, nivel y gameplay):**
-- Afinar manualmente el ritmo de los encuentros si al seguir jugando se observan ajustes necesarios; comprobar también el flujo completo de muerte/respawn, game over y fin de etapa en una partida.
-- Diseñar escenarios más extensos y complejos en Tiled usando `level_1_1.tmx`.
-- Agregar animaciones adicionales del jugador (`hurt`, `climb`, `attack`).
-- Integrar efectos de sonido (FX de salto, impacto) y música de fondo.
-- Crear el módulo `SceneManager` para transiciones de pantalla.
+Two design tracks coexist: familiar **introduce → develop challenge → harder
+test/twist → closure** platformer progression, and mutation/story progression.
+Mutation initially works inside that structure, then gradually becomes severe
+enough to take precedence, leading to difficult exploration and the possible
+observation/transformation ending. Normal 2.3 remains intentional. Reading an
+enemy's recovery is an early skill; later clearly teach when restraint produces
+a different outcome. Post-transformation usefulness is desired, specifics open.
 
-## Objetivo de la próxima sesión
+## Current playable state
 
-- Continuar el diseño de nivel en Tiled y decidir si conviene ajustar velocidades, distancias de detección o disposición de encuentros según la experiencia de juego.
+- Five registered stages: **1.1–1.4 and 2.1**. No 2.2–2.4 is built.
+  Current TMX/Lua files own placements/counts, not initial-layout snapshots.
+- **Parasite Dude:** 48px frames, 40×48 terrain body, 28×40 contact; patrol/chase,
+  no jumps; five rocks, health bar, hit tint/held pose and death fade/removal.
+  Two authored waves in 2.1; later pair spawns beyond X2400.
+- **PixelLab:** original PNG/JSON in art/imports/parasitic_dude_pixellab/.
+  Six east frames per walk/run; 64px exported cells cropped/aligned to 48px.
+  Runtime art: assets/sprites/enemies/Parasite Dude/. Left-facing is mirrored.
+- **Narrator (implemented in 2.1 only):** opening white line and two delayed red/bold shaking warnings.
+  Dark-brown panel at 62% opacity. Edit src/narration/levels.lua, save and R.
+  Engine edits need relaunch. Visibility uses the camera rectangle; stable
+  spawn-X ranges identify waves. Pause freezes timers; delivered lines do not
+  repeat on ordinary respawn. [Guide](NARRATOR.md).
+- **Tiled:** 2.1 has its export target saved. Save TMX → repeat export to
+  level_2_1.lua with embedded tilesets/detached templates → R in game. Reopen
+  externally changed maps before editing. **Do not regenerate the user's
+  accepted map** with tools/build_level_2_1.ps1; that rebuilds the starter.
+- Existing accepted Mask Dude/castle 1.4 and cherry/inventory/run rules remain
+  baselines. Mask Dude has five HP, safe chase hops and optional defeat.
+  Cherry: 30s power when inactive, stock while active; C throws, A uses stock,
+  Tab pauses. Inventory persists through deaths/retries/reloads/stages.
+  Three lives + two shared retries; final Game Over clears stock and selection.
 
-## Bloqueado / pendiente de decisión
+## Next-session steps
 
-- Ninguno para la interacción actual. La decisión de muerte por contacto y prioridad de la meta está documentada en `DECISIONS.md` #009.
+1. Read this handoff, [story plan](WORLD_2_AND_STORY.md) and
+   [Session 3 summary](SESSION_2026-12-29.md).
+2. Inspect current 1.1 controls and encounters; author short narrator tutorial
+   lines and triggers using the existing system. Teach one action at a time
+   shortly before it is needed, without stopping gameplay or overwhelming text.
+3. Extend reliable guidance/encouragement through 1.2–1.4 to build trust and
+   independence. Exact dialogue/trigger locations remain to be authored and
+   playtested. Preserve accepted map layouts and the 2.1 reveal.
+4. Then plan 2.2–2.4 around mutated Owlet → normal interlude → second-mutation boss.
+5. Prototype Owlet warning → committed charge → recovery; decide tuning,
+   wall/cliff rules, HP, size and art/animations. Plan 2.2's introduction,
+   development, harder test/twist and closure. Then use PixelLab within the
+   free-tier preference as needed. See the Owlet plan rather than reopening
+   the core behavior choice as undecided.
+6. Plan second-mutation Dude for 2.4; boss attacks, size, HP and art are open.
+   Do not assume this enemy inherits the first mutant's five-HP/no-jump rules.
+7. Integrate art in focused tests; review frame/collider/feet/anchor/clearance
+   and preserve accepted shared mechanics and maps.
 
-## Recordatorio para próxima sesión
+Extra-life item, other power-ups, sound effects and optional UI remain backlog.
 
-- Para probar el juego manualmente: `lovec .` (o `love .`).
-- Para ejecutar las 10 suites automáticas: `lovec . --test=input,animation,player,tilemap,bump,camera,full,enemy,gameplay,contact`. `--test=full` ejecuta solo la suite de integración `full`.
-- Guardar siempre los reportes `.txt` de selftest en `Tests Results/` (el runner ya los escribe allí).
-- En el juego: Flechas = Mover, Z = Saltar, X = Correr, R = Recargar Mapa.
-- El juego inicia con 3 vidas. El foso resta una; tras 5 segundos hay respawn. Con 0 vidas se muestra game over 6 segundos y se reinicia. Al llegar al extremo derecho, `C` indica que no hay más etapas y `F` finaliza; ambos caminos cierran tras 5 segundos.
-- Al editar en Tiled (`assets/maps/level_1_1.tmx`), presionar `Ctrl + S` auto-exporta a `level_1_1.lua`. Presionar `R` en el juego recarga el nivel al instante.
+## Verification and closeout limits
+
+- Last full implementation run: **1473/1473 across 32 suites**, before final
+  second-wave narrator addition.
+- Latest affected run afterward: **229/229 in four suites**: narrator 48,
+  Parasite Dude 69, Mask Dude 81, pause 31. Do not combine these into a new full
+  total.
+- Opening/first-warning renders and dark-brown panel were inspected during
+  implementation. User acceptance and automated verification are distinct.
+- This closeout is documentation-only: no fresh game tests, gameplay/new-art
+  changes, commit or push. Work remains local/uncommitted.
+
+[Progress](PROGRESS.md), [decisions](DECISIONS.md), [art plan](ANIMATION_LEARNING_PLAN.md),
+[testing](../src/selftest/TESTING.md), [archive](archive/README.md).

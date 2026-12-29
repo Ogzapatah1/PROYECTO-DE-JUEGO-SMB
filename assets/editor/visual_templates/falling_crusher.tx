@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<template>
+ <tileset firstgid="1" source="../tilesets/preview_falling_crusher.tsx" />
+ <object name="falling_crusher" gid="1" width="64" height="64">
+  <properties>
+   <property name="distance" type="float" value="160" />
+   <property name="fall_speed" type="float" value="420" />
+   <property name="rise_speed" type="float" value="90" />
+   <property name="warning_delay" type="float" value="0.35" />
+   <property name="hold_delay" type="float" value="0.8" />
+   <property name="trigger_range" type="float" value="32" />
+   <property name="editor_preview" type="bool" value="true" />
+  </properties>
+ </object>
+</template>

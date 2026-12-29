@@ -66,9 +66,9 @@ local function run()
     c:truthy("respawn requested", respawn)
 
     state, lives, timer, respawn = Gameplay.advanceDeath("game_over", 0, 0.1, 0.2, 3)
-    c:eq("game over returns to play", state, "playing")
-    c:eq("game over restores initial lives", lives, 3)
-    c:truthy("game over requests respawn", respawn)
+    c:eq("game over requests stage selector", state, "stage_select")
+    c:eq("game over does not restore lives mid-run", lives, 0)
+    c:falsy("game over does not request respawn", respawn)
 
     return c:summary()
 end

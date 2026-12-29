@@ -7,3 +7,4 @@ selftest_*.txt
 Thumbs.db
 .vscode/
 .idea/
+*.tiled-session

@@ -22,9 +22,9 @@ Runner._VERSION = "0.1"
 
 
 -- ─── RESULT DIRECTORY ────────────────────────────────────────────────────────
--- Fixed path so PowerShell can find it without env vars.
+-- Resolve from the running project, including after moving to another computer.
 
-local RESULT_DIR = "C:\\Users\\Admin\\Desktop\\AI and Programing\\Proyects\\LOVE2D\\PROYECTO DE JUEGO SMB\\Tests Results"
+local RESULT_DIR = love.filesystem.getSource() .. "/Tests Results"
 
 
 -- ─── CHECKS BUILDER ──────────────────────────────────────────────────────────

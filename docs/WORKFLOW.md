@@ -1,5 +1,20 @@
 # Flujo de trabajo — My Game Project
 
+## Puntos de entrada actuales (cierre sesión 3, 29 diciembre 2026)
+
+- `README.md`: vista consolidada de ejecución, controles, assets y Tiled.
+- `docs/SESSION.md`: handoff de la sesión siguiente; mantenerlo limpio y actual.
+- `docs/SESSION_2026-12-22.md`: relato permanente del trabajo de esta sesión.
+- `docs/SESSION_2026-12-27.md`: cierre histórico de sesión 2 y aceptación del boss/cherry/run.
+- `docs/SESSION_2026-12-29.md`: cierre actual; 2.1 terminado, PixelLab, narrador y dirección de historia.
+- `docs/WORLD_2_AND_STORY.md`: corrupción desde 2.1; Owlet mutado en 2.2, normalidad en 2.3, segunda mutación de Dude en 2.4; fuente corruptora y arco del narrador.
+- `docs/NARRATOR.md`: mensajes, condiciones, delays y dos oleadas; datos editables con Save/R.
+- `docs/ANIMATION_LEARNING_PLAN.md`: aprendizaje de apoyo para pixel art/animación de monstruos y escenarios más grandes; no bloquea iniciar mundo 2.
+- `docs/PROGRESS.md`: progreso actual y backlog; las versiones previas están en `docs/archive`.
+- `src/selftest/TESTING.md`: lista/comando de las 32 suites; distinguir último full de tests afectados posteriores.
+- Actualizar las guías de cada feature cuando cambien sus valores; no acumular parches contradictorios al comienzo del README.
+- Registrar al cerrar qué probó el usuario y qué solo fue comprobado automáticamente. El cierre de documentación no implica commit/push.
+
 Este archivo define cómo trabajamos juntos en cada sesión de desarrollo.
 El objetivo es no perder contexto entre sesiones y tomar mejores decisiones técnicas.
 

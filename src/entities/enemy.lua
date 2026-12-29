@@ -1,31 +1,68 @@
 -- src/entities/enemy.lua
 --
--- PURPOSE: Apply Dude Monster behavior decisions to animation, gravity, and
---          bump collision. The patrol/attack rules live in src/ai/dude_monster.lua.
+-- Shared enemy animation, gravity, and bump collision.
+-- Each enemy type selects its own sprites and behavior module.
 
 local Animation = require("src/animation")
-local Behavior = require("src/ai/dude_monster")
+local parasitePath = "assets/sprites/enemies/Parasite Dude/"
+local function parasiteState(file, frames, duration)
+    return {path=parasitePath..file..".png", frames=frames, duration=duration, frameW=48, frameH=48}
+end
+local enemyTypes = {
+    parasite_dude = {
+        behavior = require("src.ai.dude_monster"),
+        health = 5, width = 40, height = 48, drawOffsetY = 1,
+        states = {
+            idle=parasiteState("Idle",1,1),
+            walk=parasiteState("Walk",6,0.12),
+            run=parasiteState("Run",6,0.08),
+            -- PixelLab supplied locomotion only: hold the idle pose for hit/fade.
+            hit=parasiteState("Idle",1,1),
+            death=parasiteState("Idle",1,1),
+        },
+    },
+    dude_monster = {
+        behavior = require("src/ai/dude_monster"),
+        prefix = "assets/sprites/enemies/3 Dude_Monster/Dude_Monster_",
+    },
+    owlet_monster = {
+        behavior = require("src/ai/owlet_monster"),
+        prefix = "assets/sprites/enemies/2 Owlet_Monster/Owlet_Monster_",
+    },
+    mask_dude = {
+        behavior = require("src.ai.mask_dude"),
+        health = 5,
+        states = {
+            idle={path="assets/sprites/enemies/Mask Dude/Idle (32x32).png",frames=11,duration=0.10},
+            walk={path="assets/sprites/enemies/Mask Dude/Run (32x32).png",frames=12,duration=0.08},
+            run={path="assets/sprites/enemies/Mask Dude/Run (32x32).png",frames=12,duration=0.06},
+            jump={path="assets/sprites/enemies/Mask Dude/Jump (32x32).png",frames=1,duration=1},
+            fall={path="assets/sprites/enemies/Mask Dude/Fall (32x32).png",frames=1,duration=1},
+            hit={path="assets/sprites/enemies/Mask Dude/Hit (32x32).png",frames=7,duration=0.04},
+            death={path="assets/sprites/enemies/Mask Dude/Hit (32x32).png",frames=7,duration=0.07},
+        },
+    },
+}
 
 local GRAVITY    = 700    -- px per second²
 local CONTACT_INSET_X = 6 -- contact only; keep the full 32x32 terrain collider
 local CONTACT_INSET_Y = 4
 
-local animStates = {
-    idle = { path = "assets/sprites/enemies/3 Dude_Monster/Dude_Monster_Idle_4.png",  frames = 4, duration = 0.15 },
-    walk = { path = "assets/sprites/enemies/3 Dude_Monster/Dude_Monster_Walk_6.png",  frames = 6, duration = 0.12 },
-    run  = { path = "assets/sprites/enemies/3 Dude_Monster/Dude_Monster_Run_6.png",   frames = 6, duration = 0.08 },
-}
-
 local Enemy = {}
 Enemy.__index = Enemy
 
-function Enemy.new(x, y, world)
+function Enemy.new(x, y, world, kind)
     local self = setmetatable({}, Enemy)
+    self.kind = kind or "dude_monster"
+    local definition = assert(enemyTypes[self.kind], "Unknown enemy type: " .. self.kind)
+    self.behavior = definition.behavior
 
     self.x = x
     self.y = y
-    self.width = 32
-    self.height = 32
+    self.spawnX = x -- Stable encounter identity, even after patrol/chase movement.
+    self.width = definition.width or 32
+    self.height = definition.height or 32
+    self.drawOffsetY = definition.drawOffsetY or 0
     self.vx = 0
     self.vy = 0
     self.grounded = false
@@ -33,9 +70,19 @@ function Enemy.new(x, y, world)
     self.direction = -1
     self.behaviorState = "patrol"
     self.isEnemy = true
+    self.maxHealth = definition.health or 1
+    self.health, self.hitTime = self.maxHealth, 0
+    self.isBoss = self.maxHealth > 1
+    self.canHop = self.kind == "mask_dude"
+    self.jumpCooldown = self.behavior.jumpInterval
 
     -- Build animation controller
-    self.anim = Animation.new(animStates)
+    self.anim = Animation.new(definition.states or {
+        idle = { path = definition.prefix .. "Idle_4.png", frames = 4, duration = 0.15 },
+        walk = { path = definition.prefix .. "Walk_6.png", frames = 6, duration = 0.12 },
+        run = { path = definition.prefix .. "Run_6.png", frames = 6, duration = 0.08 },
+        death = { path = definition.prefix .. "Death_8.png", frames = 8, duration = 0.08 },
+    })
     self.anim:setState("idle")
 
     -- Add to bump collision world if provided
@@ -49,6 +96,11 @@ end
 -- Pass through the player for movement; Gameplay.outcome applies contact death.
 -- Slide against solid terrain tiles.
 function Enemy.filter(item, other)
+    if other.isCrusher then return "cross" end
+    if other.isCrumblingPlatform then
+        if item.vy >= 0 and item.y + item.height <= other.y + 0.05 then return "slide" end
+        return nil
+    end
     if other.isPlayer or (other.getInfo and other:getInfo()) then
         return "cross"
     end
@@ -64,8 +116,29 @@ function Enemy:getContactBox()
     }
 end
 
+function Enemy:defeat()
+    if self.dead then return end
+    self.health = 0
+    self.dead, self.deathRemaining, self.vx, self.vy = true, self.isBoss and 0.79 or 0.64, 0, 0
+    self.deathElapsed = 0
+    if self.world and self.world:hasItem(self) then self.world:remove(self) end
+    self.anim:setState("death")
+end
+
+function Enemy:takeHit()
+    if self.dead then return false end
+    self.health = math.max(0,self.health-1)
+    if self.health == 0 then self:defeat()
+    elseif self.isBoss then
+        self.hitTime=0.28
+        self.anim:setState("hit")
+        self.anim.currentAnim:gotoFrame(1)
+    end
+    return true
+end
+
 local function isTerrain(item)
-    return not item.isPlayer and not item.isEnemy
+    return not item.isPlayer and not item.isEnemy and not item.isCrusher
 end
 
 -- Ask bump whether the leading foot will still have terrain after a step.
@@ -80,14 +153,58 @@ function Enemy:hasGroundAhead(direction, distance)
 end
 
 function Enemy:update(dt, playerX)
+    -- Small physics steps make edge checks reliable even on a slow frame.
+    if self.isBoss and dt > 1/120+0.000001 then
+        local remaining=dt
+        while remaining>0.000001 do
+            local step=math.min(remaining,1/120)
+            self:update(step,playerX)
+            remaining=remaining-step
+        end
+        return
+    end
+    if self.dead then
+        local stripDuration=self.isBoss and 0.49 or 0.64
+        self.anim:update(math.min(dt,math.max(0,stripDuration-self.deathElapsed-0.001)))
+        self.deathElapsed=self.deathElapsed+dt
+        self.deathRemaining = math.max(0,self.deathRemaining-dt)
+        self.finished = self.deathRemaining == 0
+        return
+    end
+    self.hitTime=math.max(0,self.hitTime-dt)
     local playerDx = playerX and playerX - self.x or nil
-    local probeDistance = Behavior.MAX_SPEED * dt
-    local leftSafe = self:hasGroundAhead(-1, probeDistance)
-    local rightSafe = self:hasGroundAhead(1, probeDistance)
+    local leftSafe, rightSafe = true, true
+    if self.behavior.avoidsCliffs ~= false then
+        local probeDistance = self.behavior.MAX_SPEED * dt
+        leftSafe = self:hasGroundAhead(-1, probeDistance)
+        rightSafe = self:hasGroundAhead(1, probeDistance)
+        if self.canHop then
+            local floorY=self.jumpFloor or (self.y+self.height)
+            leftSafe=self.behavior.supported(self,self.x-probeDistance,floorY)
+            rightSafe=self.behavior.supported(self,self.x+probeDistance,floorY)
+        end
+    end
     local speed
-    self.behaviorState, self.direction, speed = Behavior.decide(
+    self.behaviorState, self.direction, speed = self.behavior.decide(
         self.behaviorState, self.direction, playerDx, leftSafe, rightSafe)
     self.vx = self.direction * speed
+
+    if self.canHop then
+        if self.behaviorState=="attack" then self.jumpCooldown=math.max(0,self.jumpCooldown-dt) end
+        if self.grounded and not self.jumpFloor and self.behaviorState=="attack"
+            and self.jumpCooldown==0 and self.hitTime==0 and self.behavior.canJump(self,self.direction) then
+            self.jumpFloor=self.y+self.height
+            self.jumpDirection=self.direction
+            self.vy=-self.behavior.jumpSpeed
+            self.grounded=false
+            self.jumpCooldown=self.behavior.jumpInterval
+        end
+        if self.jumpFloor then
+            self.direction=self.jumpDirection
+            local goalX=self.x+self.direction*self.behavior.MAX_SPEED*dt
+            self.vx=self.behavior.supported(self,goalX,self.jumpFloor) and self.direction*self.behavior.MAX_SPEED or 0
+        end
+    end
 
     -- Apply gravity
     self.vy = self.vy + GRAVITY * dt
@@ -118,6 +235,7 @@ function Enemy:update(dt, playerX)
 
         self.x = actualX
         self.y = actualY
+        if self.canHop and self.grounded then self.jumpFloor=nil end
     else
         self.x = self.x + self.vx * dt
         self.y = self.y + self.vy * dt
@@ -125,7 +243,9 @@ function Enemy:update(dt, playerX)
 
     -- Update sprite direction and animation state
     self.anim:setDirection(self.direction)
-    if self.vx ~= 0 then
+    if self.isBoss and self.hitTime>0 then self.anim:setState("hit")
+    elseif self.canHop and not self.grounded then self.anim:setState(self.vy<0 and "jump" or "fall")
+    elseif self.vx ~= 0 then
         self.anim:setState(self.behaviorState == "attack" and "run" or "walk")
     else
         self.anim:setState("idle")
@@ -135,7 +255,24 @@ function Enemy:update(dt, playerX)
 end
 
 function Enemy:draw()
-    self.anim:draw(self.x + self.width / 2, self.y + self.height / 2)
+    love.graphics.push("all")
+    if self.isBoss and self.dead then love.graphics.setColor(1,1,1,math.min(1,self.deathRemaining/0.3)) end
+    if self.kind == "parasite_dude" and not self.dead and self.hitTime > 0 then
+        love.graphics.setColor(1,0.45,0.55)
+    end
+    self.anim:draw(self.x + self.width / 2, self.y + self.height / 2 + self.drawOffsetY)
+    if self.isBoss and not self.dead then
+        local g=love.graphics
+        local segmentWidth, gap=6,2
+        local totalWidth=segmentWidth*self.maxHealth+(self.maxHealth-1)*gap
+        local left=math.floor(self.x+self.width/2-totalWidth/2)
+        g.setColor(0.04,0.02,0.04);g.rectangle("fill",left-2,math.floor(self.y)-11,totalWidth+4,8)
+        for segment=1,self.maxHealth do
+            if segment<=self.health then g.setColor(1,0.22,0.2) else g.setColor(0.25,0.14,0.16) end
+            g.rectangle("fill",left+(segment-1)*(segmentWidth+gap),math.floor(self.y)-9,segmentWidth,4)
+        end
+    end
+    love.graphics.pop()
 end
 
 return Enemy

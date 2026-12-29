@@ -1,0 +1,18 @@
+[DISPATCHER] Tests requested: animation
+[RUNNER] Starting test: animation
+WARNING: animation state 'nonexistent' does not exist
+[TEST] animation
+[PASS] Animation.new returns object   got true
+[PASS] initial state is nil           expected nil, got nil
+[PASS] initial direction is 1         expected 1, got 1
+[PASS] setState idle                  expected idle, got idle
+[PASS] anim direction still 1         expected 1, got 1
+[PASS] setState walk                  expected walk, got walk
+[PASS] setState same state does not restart expected 3, got 3
+[PASS] invalid state leaves current state unchanged expected walk, got walk
+[PASS] direction flips to -1          expected -1, got -1
+[PASS] direction flips back to 1      expected 1, got 1
+[PASS] update advances frame          got true
+[PASS] draw doesn't error             
+[PASS] walk has correct frame count   expected 6, got 6
+[SUMMARY] 13/13 PASS

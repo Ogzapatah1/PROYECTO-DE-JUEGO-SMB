@@ -1,0 +1,221 @@
+local Runner = require("src.selftest.runner")
+local Input = require("src/input")
+local bump = require("lib.bump")
+local Player = require("src.entities.player")
+local Enemy = require("src.entities.enemy")
+local Cherry = require("src.entities.cherry")
+local Rock = require("src.entities.rock")
+local Gameplay = require("src.gameplay")
+
+local function state(name, replacement)
+    for _, callback in ipairs({love.update,love.keypressed}) do
+        for index=1,80 do
+            local key,value=debug.getupvalue(callback,index)
+            if not key then break end
+            if key==name then
+                if replacement~=nil then debug.setupvalue(callback,index,replacement) end
+                return value
+            end
+        end
+    end
+    error("Missing main state: "..name)
+end
+
+local function run(args)
+    local c=Runner.checks("powerups")
+    Input.setTestMode(true); Input.load()
+    local world=bump.newWorld(32)
+    world:add({},0,288,2200,32)
+    local hero=Player.new(64,256,world)
+    local fruit=Cherry.new(64,256)
+    fruit:update(0,hero)
+    c:eq("first cherry grants 30s",hero.rockPowerTime,30)
+    c:truthy("pickup disappears into collected animation",fruit.collected)
+    fruit:update(0.1,hero)
+    c:eq("one pickup cannot be collected repeatedly",hero.inventory:count("cherry"),0)
+    hero.rockPowerTime=17
+    hero:collectCherry();hero:collectCherry()
+    c:eq("extra cherries are stored",hero.inventory:count("cherry"),2)
+    c:eq("extra pickups do not refresh active timer",hero.rockPowerTime,17)
+    hero:activateStoredCherry()
+    c:eq("using a cherry consumes exactly one",hero.inventory:count("cherry"),1)
+    c:eq("using a cherry refreshes to 30, not 47",hero.rockPowerTime,30)
+    hero.rockPowerTime=0
+    hero:collectCherry()
+    c:eq("pickup after expiry preserves stored cherries",hero.inventory:count("cherry"),1)
+    c:eq("pickup after expiry activates immediately",hero.rockPowerTime,30)
+    hero.rockPowerTime=0
+
+    Input.force("throw",true)
+    c:eq("no power means no projectile",hero:update(0.16),nil)
+    Input.force("throw",false);Input.update()
+    hero:activateStoredCherry()
+    Input.force("throw",true)
+    c:eq("no projectile before release frame",hero:update(0.08),nil)
+    c:eq("throw animation shown",hero.anim:getState(),"throw")
+    Input.update()
+    local shot=hero:update(0.08)
+    c:truthy("release frame produces projectile",shot)
+    c:eq("projectile faces right",shot.direction,1)
+    c:eq("one shot per throw",hero:update(0.08),nil)
+    hero:update(0.3);Input.update()
+    c:eq("holding C does not repeat throws",hero:update(0.3),nil)
+    Input.force("throw",false);Input.force("move_left",true);hero:update(0.05)
+    Input.update();Input.force("throw",true);Input.force("jump",true)
+    local beforeX=hero.x
+    shot=hero:update(0.16)
+    c:truthy("throw can happen while moving",hero.x<beforeX)
+    c:truthy("throw can happen while jumping",not hero.grounded)
+    c:eq("left facing projectile",shot.direction,-1)
+    Input.load()
+    hero.rockPowerTime=0.1;hero:update(0.2)
+    c:eq("power expires at zero",hero.rockPowerTime,0)
+
+    local empty=Player.new(1000,256,world)
+    c:falsy("A with empty inventory has no effect",empty:activateStoredCherry())
+    empty.inventory:add("future_item")
+    c:eq("inventory supports other item IDs",empty.inventory:count("future_item"),1)
+
+    -- A large step sweeps across enemies, rather than teleporting through them.
+    for _,kind in ipairs({"dude_monster","owlet_monster"}) do
+        local arena=bump.newWorld(32)
+        local enemy=Enemy.new(200,256,arena,kind)
+        local nextEnemy=Enemy.new(300,256,arena,kind)
+        local rock=Rock.new(0,266,1)
+        rock:update(1,arena)
+        c:truthy("one hit defeats "..kind,enemy.dead)
+        c:falsy("rock stops after first enemy "..kind,nextEnemy.dead)
+        c:truthy("hit removes projectile "..kind,rock.finished)
+        c:falsy("dead enemy removed from physics "..kind,arena:hasItem(enemy))
+        c:eq("dead enemy cannot hurt player "..kind,Gameplay.outcome(
+            {x=200,y=256,width=32,height=32},{enemy},2048,350,{}),nil)
+        c:eq("death animation starts "..kind,enemy.anim:getState(),"death")
+        enemy:update(0.16,0)
+        c:truthy("death animation advances "..kind,enemy.anim.currentAnim.position>1)
+        enemy:update(1,0)
+        c:truthy("death animation completes "..kind,enemy.finished)
+    end
+    local wallArena=bump.newWorld(32)
+    local wall={};wallArena:add(wall,100,240,32,64)
+    local behind=Enemy.new(200,256,wallArena)
+    local rock=Rock.new(0,266,1)
+    rock:update(1,wallArena)
+    c:truthy("wall destroys rock",rock.finished)
+    c:falsy("wall shields enemy behind it",behind.dead)
+    c:eq("rock stops at wall surface",rock.x,84)
+    local leftRock=Rock.new(200,100,-1)
+    leftRock:update(0.1,bump.newWorld(32))
+    c:eq("straight flight keeps height",leftRock.y,100)
+    c:eq("left rock travels left",leftRock.x,168)
+    leftRock:update(3,bump.newWorld(32))
+    c:truthy("missed rocks expire",leftRock.finished)
+
+    -- Exercise real Tiled export + game loop + key handling + reset flow.
+    love.load({"--powerup-demo"})
+    Input.load()
+    local player=state("player")
+    c:eq("demo loads five visual cherries",#state("cherries"),5)
+    c:eq("practice launch keeps normal stages separate",state("currentStage"),1)
+    c:eq("no initial inventory",player.inventory:count("cherry"),0)
+    player.x,player.y=160,256;player.world:update(player,160,256)
+    love.update(0)
+    c:eq("real overlap collects exported cherry",player.rockPowerTime,30)
+    c:truthy("real pickup marked collected",state("cherries")[1].collected)
+    player.x=224;player.world:update(player,224,256);love.update(0)
+    c:eq("second mapped cherry enters inventory",player.inventory:count("cherry"),1)
+    player.rockPowerTime=5
+    love.keypressed("a")
+    c:eq("A activates without pausing",player.rockPowerTime,30)
+    c:falsy("A does not pause game",state("paused"))
+    c:eq("A consumed stored item during gameplay",player.inventory:count("cherry"),0)
+    player:collectCherry();player:collectCherry()
+    love.keypressed("a","a",true)
+    c:eq("keyboard repeat does not consume more",player.inventory:count("cherry"),2)
+    love.keypressed("tab")
+    local timer=player.rockPowerTime
+    love.update(10)
+    c:eq("pause freezes power timer",player.rockPowerTime,timer)
+    c:eq("pause freezes pickup animations",state("cherries")[2].remaining,0.3)
+    love.keypressed("a")
+    c:eq("A also works while paused",player.inventory:count("cherry"),1)
+    c:truthy("inventory pause screen renders",pcall(love.draw))
+    for _,arg in ipairs(args or {}) do
+        if arg=="--preview" then
+            local png=require("src.display").getCanvas():newImageData():encode("png")
+            local file=assert(io.open(love.filesystem.getSource().."/Tests Results/cherry_inventory_preview.png","wb"))
+            file:write(png:getString());file:close()
+        end
+    end
+    love.keypressed("tab")
+    -- Real input snapshots ensure C is bound and the projectile enters the loop.
+    local original=love.keyboard.isDown
+    Input.setTestMode(false)
+    love.keyboard.isDown=function(key) return key=="c" end
+    local ok,err=pcall(function() love.update(0.08);love.update(0.08) end)
+    love.keyboard.isDown=original
+    Input.setTestMode(true);Input.load()
+    c:truthy("real C input processed",ok,tostring(err))
+    c:eq("real throw creates one rock",#state("rocks"),1)
+    local projectileX=state("rocks")[1].x
+    love.keypressed("tab");love.update(3)
+    c:eq("pause freezes projectile",state("rocks")[1].x,projectileX)
+    love.keypressed("tab")
+    love.update(0.5)
+    c:truthy("actual game projectile defeats mapped enemy",state("enemies")[1].dead)
+    c:eq("actual hit consumes projectile",#state("rocks"),0)
+    love.update(0.65)
+    c:eq("actual game removes completed death animation",#state("enemies"),2)
+    player.y=351;player.world:update(player,player.x,351)
+    love.update(0)
+    c:eq("pit damage still removes a life",state("lives"),2)
+    c:eq("death removes active power",player.rockPowerTime,0)
+    c:eq("death preserves carried cherries",player.inventory:count("cherry"),1)
+    c:eq("death removes rocks",#state("rocks"),0)
+    love.update(2.01)
+    c:eq("respawn restores all cherry pickups",#state("cherries"),5)
+    c:falsy("respawn resets pickup state",state("cherries")[1].collected)
+    c:eq("respawn has no power",state("player").rockPowerTime,0)
+    state("player"):collectCherry();state("player"):collectCherry()
+    love.keypressed("r")
+    c:eq("reload preserves inventory",state("player").inventory:count("cherry"),2)
+    c:eq("reload restores pickups",#state("cherries"),5)
+    love.load({"--level=1.1"})
+    c:eq("normal level loads current user-mapped cherries",#state("cherries"),
+        #require("src.tilemap").getCherrySpawns(state("map")))
+    state("player"):collectCherry()
+    state("player"):collectCherry()
+    state("player"):collectCherry()
+    for stage=1,3 do
+        local previousPlayer=state("player")
+        local stored=previousPlayer.inventory:count("cherry")
+        local map=state("map")
+        previousPlayer.x=map.width*map.tilewidth-64
+        previousPlayer.world:update(previousPlayer,previousPlayer.x,previousPlayer.y)
+        love.update(0)
+        love.keypressed("c")
+        local nextPlayer=state("player")
+        c:eq("continue preserves stored cherries into stage "..(stage+1),nextPlayer.inventory:count("cherry"),stored)
+        c:eq("continue resets active power into stage "..(stage+1),nextPlayer.rockPowerTime,0)
+        nextPlayer:collectCherry()
+        c:eq("inactive new-stage pickup activates "..(stage+1),nextPlayer.rockPowerTime,30)
+        c:eq("activation keeps saved stock "..(stage+1),nextPlayer.inventory:count("cherry"),stored)
+        nextPlayer:collectCherry()
+        c:eq("active new-stage pickup enters inventory "..(stage+1),nextPlayer.inventory:count("cherry"),stored+1)
+        c:eq("extra pickup does not extend timer "..(stage+1),nextPlayer.rockPowerTime,30)
+    end
+    c:eq("castle reached with accumulated stock",state("currentStage"),4)
+    c:eq("five stored cherries available in castle",state("player").inventory:count("cherry"),5)
+    love.keypressed("a")
+    c:eq("saved cherry usable in castle",state("player").rockPowerTime,30)
+    c:eq("castle activation consumes one saved cherry",state("player").inventory:count("cherry"),4)
+    state("gameState","stage_finished")
+    love.keypressed("s")
+    state("stageSelector").selected=1
+    love.keypressed("z")
+    c:eq("changing levels through selector keeps inventory",state("player").inventory:count("cherry"),4)
+    love.keypressed("r")
+    c:eq("explicit replay preserves run inventory",state("player").inventory:count("cherry"),4)
+    Input.setTestMode(false);Input.load()
+    return c:summary()
+end
+return {run=run}

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<template>
+ <tileset firstgid="1" source="../tilesets/preview_moving_platform.tsx" />
+ <object name="moving_platform" gid="1" width="64" height="16">
+  <properties>
+   <property name="speed" type="float" value="60" />
+   <property name="distance" type="float" value="128" />
+   <property name="editor_preview" type="bool" value="true" />
+  </properties>
+ </object>
+</template>

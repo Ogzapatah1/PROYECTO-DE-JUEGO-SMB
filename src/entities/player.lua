@@ -16,6 +16,7 @@
 local Input     = require("src/input")
 local Animation = require("src/animation")
 local bump      = require("lib/bump")
+local Inventory = require("src.inventory")
 
 
 -- ─── TUNING CONSTANTS ────────────────────────────────────────────────────────
@@ -26,6 +27,7 @@ local WALK_SPEED  = 120    -- px per second while walking
 local RUN_SPEED   = 200    -- px per second while holding "run"
 local JUMP_SPEED  = -340   -- px per second (negative = up)
 local JUMP_CUT    = 0.5    -- velocity multiplier on early jump release
+local PLATFORM_STEP_TOLERANCE = 2 -- tolerate tiny Tiled layer/point height offsets
 
 
 -- ─── ANIMATION STATES ────────────────────────────────────────────────────────
@@ -37,6 +39,7 @@ local animStates = {
     walk = { path = "assets/sprites/Pink_Monster_Walk_6.png",  frames = 6, duration = 0.10 },
     run  = { path = "assets/sprites/Pink_Monster_Run_6.png",   frames = 6, duration = 0.07 },
     jump = { path = "assets/sprites/Pink_Monster_Jump_8.png",  frames = 8, duration = 0.12 },
+    throw = { path = "assets/sprites/Pink_Monster_Throw_4.png", frames = 4, duration = 0.08 },
 }
 
 
@@ -46,6 +49,20 @@ local animStates = {
 
 local Player = {}
 Player.__index = Player
+
+local function platformTop(world, col, x, y, w, h, goalX, goalY, filter)
+    local top = col.otherRect.y
+    -- At a floor/platform seam bump can classify the exact corner as a side
+    -- collision. One-way decks have only a top surface, never a blocking side.
+    if y + h <= top + PLATFORM_STEP_TOLERANCE and goalY + h >= top
+        and goalX + w > col.otherRect.x and goalX < col.otherRect.x + col.otherRect.w then
+        col.normal.x, col.normal.y = 0, -1
+        col.touch.y = top - h
+        return bump.responses.slide(world, col, x, y, w, h, goalX, goalY, filter)
+    end
+    col.type = "cross"
+    return bump.responses.cross(world, col, x, y, w, h, goalX, goalY, filter)
+end
 
 
 -- ─── PLAYER.NEW ──────────────────────────────────────────────────────────────
@@ -66,12 +83,14 @@ function Player.new(x, y, world)
     self.world = world
     self.isPlayer = true
     self.direction = 1  -- 1 = right, -1 = left
+    self:resetPowerups()
 
     -- Build the animation controller with all the player's states
     self.anim = Animation.new(animStates)
     self.anim:setState("idle")
 
     -- Register self in bump world (collision box top-left = self.x, self.y)
+    world:addResponse("platform_top", platformTop)
     world:add(self, self.x, self.y, self.width, self.height)
 
     return self
@@ -87,6 +106,8 @@ end
 --   5. pick animation  → choose the state that matches what happened
 
 function Player:update(dt)
+    self.rockPowerTime = math.max(0, self.rockPowerTime - dt)
+    self.throwCooldown = math.max(0, self.throwCooldown - dt)
     -- 1. Horizontal movement
     local speed = RUN_SPEED
     if not Input.isDown("run") then speed = WALK_SPEED end
@@ -123,7 +144,7 @@ function Player:update(dt)
     self.grounded = false
     for i = 1, len do
         local col = cols[i]
-        if col.normal.y == -1 then
+        if col.type ~= "cross" and col.normal.y == -1 then
             self.grounded = true
             self.vy = 0
             break
@@ -139,8 +160,31 @@ function Player:update(dt)
         self.anim:setDirection(self.direction)
     end
 
+    -- Throwing overlays movement/jump animation without stopping physics.
+    if Input.isPressed("throw") and self.rockPowerTime > 0 and self.throwCooldown == 0 then
+        self.throwElapsed, self.rockReleased, self.throwCooldown = 0, false, 0.35
+        self.throwDirection = self.direction
+        self.anim:setState("throw")
+    end
+    local shot
+    if self.throwElapsed then
+        self.throwElapsed = self.throwElapsed + dt
+        if not self.rockReleased and self.throwElapsed >= 0.16 then
+            self.rockReleased = true
+            if self.rockPowerTime > 0 then
+                shot = {x=self.x+(self.throwDirection==1 and 24 or -8),y=self.y+10,
+                    direction=self.throwDirection}
+            end
+        end
+        if self.throwElapsed >= 0.32 then self.throwElapsed=nil end
+    end
     -- 5. Animation state from what actually happened this frame
-    if not self.grounded then
+    if not self.throwElapsed then self.anim:setDirection(self.direction) end
+    if self.throwElapsed then
+        self.anim:setState("throw")
+        self.anim:setDirection(self.throwDirection)
+    elseif not self.grounded then
+        self.anim:setDirection(self.direction)
         self.anim:setState("jump")
     elseif self.vx ~= 0 then
         self.anim:setState(math.abs(self.vx) == RUN_SPEED and "run" or "walk")
@@ -149,6 +193,27 @@ function Player:update(dt)
     end
 
     self.anim:update(dt)
+    return shot
+end
+
+function Player:resetPowerups(keepInventory)
+    if not keepInventory then
+        self.inventory = Inventory.new()
+    end
+    self.rockPowerTime, self.throwCooldown = 0, 0
+    self.throwElapsed, self.rockReleased = nil, false
+end
+
+function Player:collectCherry()
+    if self.rockPowerTime <= 0 then
+        self.rockPowerTime = 30
+    else self.inventory:add("cherry") end
+end
+
+function Player:activateStoredCherry()
+    if not self.inventory:take("cherry") then return false end
+    self.rockPowerTime = 30
+    return true
 end
 
 
@@ -158,7 +223,12 @@ end
 -- Return "cross" for enemies; Gameplay.outcome checks harmful overlap after movement.
 
 function Player.filter(item, other)
-    if other.isEnemy then return "cross" end
+    if other.isEnemy or other.isCrusher then return "cross" end
+    if other.isMovingPlatform or other.isCrumblingPlatform then
+        -- One-way top: catch falling feet, but allow upward jumps and sides.
+        if item.vy >= 0 and item.y + item.height <= other.y + PLATFORM_STEP_TOLERANCE then return "platform_top" end
+        return nil
+    end
     return "slide"
 end
 

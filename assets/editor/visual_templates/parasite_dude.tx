@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+ <tileset firstgid="1" source="../tilesets/parasite_dude.tsx"/>
+ <object name="parasite_dude_spawn" gid="1" width="48" height="48">
+  <properties><property name="editor_preview" type="bool" value="true"/></properties>
+ </object>
+</template>

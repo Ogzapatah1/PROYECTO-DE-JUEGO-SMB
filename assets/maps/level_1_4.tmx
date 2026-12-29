@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="128" height="11" tilewidth="32" tileheight="32" infinite="0" backgroundcolor="#09060b" nextlayerid="5" nextobjectid="28">
+ <editorsettings>
+  <export target="level_1_4.lua" format="lua"/>
+ </editorsettings>
+ <properties>
+  <property name="theme" value="castle"/>
+ </properties>
+ <tileset firstgid="1" name="cave" tilewidth="32" tileheight="32" tilecount="60" columns="10">
+  <image source="../sprites/Tileset.png" width="320" height="192"/>
+ </tileset>
+ <tileset firstgid="61" name="spikes" tilewidth="32" tileheight="32" tilecount="1" columns="1">
+  <transformations hflip="1" vflip="0" rotate="0" preferuntransformed="1"/>
+  <image source="../sprites/enemies/Obstacles/Spike/spikes-brown-32x32.png" width="32" height="32"/>
+  <tile id="0">
+   <properties>
+    <property name="hazard" value="spike"/>
+   </properties>
+  </tile>
+ </tileset>
+ <tileset firstgid="62" source="../editor/tilesets/mask_dude.tsx"/>
+ <tileset firstgid="73" source="../editor/tilesets/cherry.tsx"/>
+ <tileset firstgid="90" source="../editor/tilesets/cave.tsx"/>
+ <layer id="1" name="ground" width="128" height="11">
+  <properties>
+   <property name="collidable" type="bool" value="true"/>
+  </properties>
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,91,0,0,0,13,
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,101,0,0,0,13,
+2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,0,61,61,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,2,101,0,0,0,13,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,2,2,2,2,2,2,2,2,2,2,2,2,101,0,0,0,2,
+12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,0,0,0,0,0,0,0,0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,0,0,0,0,0,0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,0,0,0,0,0,0,0,0,0,0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,0,12,12,12,12,12,12,12,12,12,12,12,12,101,0,0,0,12
+</data>
+ </layer>
+ <layer id="2" name="obstacles" width="128" height="11">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,61,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,61,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="3" name="spawn">
+  <object id="1" name="player_spawn" x="64" y="256">
+   <point/>
+  </object>
+  <object id="2" template="../editor/templates/dude_monster.tx" x="320" y="256"/>
+  <object id="3" template="../editor/templates/owlet_monster.tx" x="1216" y="256"/>
+  <object id="4" template="../editor/templates/dude_monster.tx" x="2136" y="233"/>
+  <object id="19" template="../editor/templates/dude_monster.tx" x="2094" y="258"/>
+  <object id="22" template="../editor/templates/dude_monster.tx" x="349" y="249"/>
+  <object id="23" template="../editor/visual_templates/mask_dude.tx" x="3712" y="288"/>
+  <object id="24" template="../editor/visual_templates/cherry.tx" x="147" y="234"/>
+  <object id="25" template="../editor/visual_templates/cherry.tx" x="122" y="234"/>
+  <object id="26" template="../editor/visual_templates/cherry.tx" x="173" y="235"/>
+  <object id="27" template="../editor/visual_templates/cherry.tx" x="3550" y="257"/>
+ </objectgroup>
+ <objectgroup id="4" name="hazards">
+  <object id="6" template="../editor/templates/moving_platform.tx" x="672" y="256">
+   <properties>
+    <property name="distance" type="float" value="128"/>
+    <property name="speed" type="float" value="50"/>
+   </properties>
+  </object>
+  <object id="7" template="../editor/templates/fire_bar.tx" x="960" y="272">
+   <properties>
+    <property name="angle" type="float" value="270"/>
+    <property name="direction" value="clockwise"/>
+    <property name="length" type="int" value="4"/>
+    <property name="speed" type="float" value="65"/>
+   </properties>
+  </object>
+  <object id="8" template="../editor/templates/fire_bar.tx" x="2784" y="128">
+   <properties>
+    <property name="angle" type="float" value="0"/>
+    <property name="direction" value="clockwise"/>
+    <property name="length" type="int" value="6"/>
+    <property name="speed" type="float" value="75"/>
+   </properties>
+  </object>
+  <object id="9" template="../editor/templates/falling_crusher.tx" x="1440" y="112">
+   <properties>
+    <property name="distance" type="float" value="112"/>
+    <property name="fall_speed" type="float" value="435"/>
+    <property name="rise_speed" type="float" value="85"/>
+    <property name="warning_delay" type="float" value="0.45"/>
+   </properties>
+  </object>
+  <object id="10" template="../editor/templates/falling_crusher.tx" x="3296" y="112">
+   <properties>
+    <property name="distance" type="float" value="112"/>
+    <property name="fall_speed" type="float" value="510"/>
+    <property name="rise_speed" type="float" value="85"/>
+    <property name="warning_delay" type="float" value="0.5"/>
+   </properties>
+  </object>
+  <object id="11" template="../editor/templates/crumbling_platform.tx" x="1664" y="288">
+   <properties>
+    <property name="crumble_delay" type="float" value="0.8"/>
+    <property name="respawn_delay" type="float" value="3"/>
+   </properties>
+  </object>
+  <object id="12" template="../editor/templates/crumbling_platform.tx" x="1728" y="288">
+   <properties>
+    <property name="crumble_delay" type="float" value="0.8"/>
+    <property name="respawn_delay" type="float" value="3"/>
+   </properties>
+  </object>
+  <object id="13" template="../editor/templates/crumbling_platform.tx" x="1792" y="288">
+   <properties>
+    <property name="crumble_delay" type="float" value="0.8"/>
+    <property name="respawn_delay" type="float" value="3"/>
+   </properties>
+  </object>
+  <object id="14" template="../editor/templates/crumbling_platform.tx" x="2688" y="256">
+   <properties>
+    <property name="crumble_delay" type="float" value="0.3"/>
+    <property name="respawn_delay" type="float" value="3"/>
+   </properties>
+  </object>
+  <object id="15" template="../editor/templates/crumbling_platform.tx" x="2816" y="224">
+   <properties>
+    <property name="crumble_delay" type="float" value="0.3"/>
+    <property name="respawn_delay" type="float" value="3"/>
+   </properties>
+  </object>
+  <object id="16" template="../editor/templates/lava.tx" x="640" y="320" width="256" height="32"/>
+  <object id="17" template="../editor/templates/lava.tx" x="1664" y="320" width="192" height="32"/>
+  <object id="18" template="../editor/templates/lava.tx" x="2624" y="320" width="320" height="32"/>
+  <object id="21" template="../editor/templates/fire_bar.tx" x="1030" y="272">
+   <properties>
+    <property name="angle" type="float" value="270"/>
+    <property name="direction" value="clockwise"/>
+    <property name="length" type="int" value="5"/>
+    <property name="speed" type="float" value="75"/>
+   </properties>
+  </object>
+ </objectgroup>
+</map>

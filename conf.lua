@@ -3,9 +3,10 @@
 -- This is where we configure the window, not in code.
 
 function love.conf(t)
+    local Display = require("src.display")
     t.window.title  = "Platformer SMB"    -- title bar text
-    t.window.width  = 512                 -- base resolution (16:9 friendly)
-    t.window.height = 288                 -- at 4x scale this is 1536x864
+    t.window.width  = Display.WIDTH * Display.SCALE   -- 1280px window
+    t.window.height = Display.HEIGHT * Display.SCALE -- 720px window
     t.window.vsync  = 1                   -- lock to monitor refresh rate
     t.console       = true                -- attach stdout console on Windows
 

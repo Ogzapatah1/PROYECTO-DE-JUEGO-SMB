@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<template>
+ <tileset firstgid="1" source="../tilesets/preview_fire_bar.tsx" />
+ <object name="fire_bar" gid="1" width="128" height="32">
+  <properties>
+   <property name="length" type="int" value="6" />
+   <property name="speed" type="float" value="60" />
+   <property name="direction" value="clockwise" />
+   <property name="angle" type="float" value="0" />
+   <property name="editor_preview" type="bool" value="true" />
+  </properties>
+ </object>
+</template>

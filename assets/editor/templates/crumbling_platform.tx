@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+ <object name="crumbling_platform">
+  <properties>
+   <property name="crumble_delay" type="float" value="0.65"/>
+   <property name="respawn_delay" type="float" value="3"/>
+  </properties>
+  <point/>
+ </object>
+</template>

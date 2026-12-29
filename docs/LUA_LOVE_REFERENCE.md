@@ -2,6 +2,12 @@
 
 > **Objetivo**: Evitar errores de sintaxis comunes. Consultar antes de escribir código nuevo.
 
+Dirección actual al cierre de sesión 3: 2.1 terminado; próxima sesión planificar
+2.2–2.4, Owlet mutado para 2.2 y segunda mutación de Dude como boss de 2.4.
+2.3 vuelve a la normalidad. [README](../README.md) describe valores actuales;
+[TESTING](../src/selftest/TESTING.md) contiene las 32 suites. Los ejemplos de
+sintaxis de esta referencia conservan su contexto; ver [handoff](SESSION.md).
+
 ---
 
 ## Fuentes Oficiales (Bookmark estas)
@@ -74,9 +80,9 @@ end
 -- ❌ MAL: rutas relativas en io.open (depende de CWD)
 local f = io.open("selftest_result.txt", "w")
 
--- ✅ BIEN: ruta absoluta conocida
-local RESULT_DIR = "C:\\Users\\Admin\\Desktop\\AI and Programing\\Proyects\\LOVE2D\\PROYECTO DE JUEGO SMB\\Tests Results"
-local f = io.open(RESULT_DIR .. "\\selftest_result.txt", "w")
+-- ✅ BIEN en este proyecto local: ruta resuelta desde el source de LÖVE
+local RESULT_DIR = love.filesystem.getSource() .. "/Tests Results"
+local f = io.open(RESULT_DIR .. "/selftest_result.txt", "w")
 
 -- ✅ BIEN: love.filesystem (usa save dir, portable)
 love.filesystem.setIdentity("smbgame")
@@ -256,6 +262,28 @@ love.visible(v)        -- visible/oculto
 - **HUMP Camera**: https://hump.readthedocs.io/en/latest/camera.html
 
 ---
+
+## Patrones añadidos en la sesión del 22 de diciembre
+
+### Mantener una clave de require consistente
+
+La caché usa el nombre del módulo. No mezclar `require("src/display")` y `require("src.display")` para un singleton: pueden producir tablas distintas. El módulo compartido de display se importa como `require("src.display")` en configuración, juego y cámara.
+
+### Dibujar a resolución lógica
+
+`Display.WIDTH = 512`, `Display.HEIGHT = 288`, `Display.SCALE = 2`. Usar las dimensiones lógicas para cámara/HUD/activación. `Display.render(drawGame)` guarda/restaura estado, dibuja al canvas y amplía el resultado con nearest. `Tilemap.load` ajusta también el canvas de STI a 512×288.
+
+### Leer propiedades de Tiled
+
+`Tilemap.getFirebarSpawns(map)` y `Tilemap.getMovingPlatformSpawns(map)` devuelven puntos con `x`, `y`, `properties`. Las factories validan valores y usan defaults si faltan. En Fire Bar, speed está en grados/s; en plataforma, speed está en px/s. El ancla del Fire Bar es el centro; la del deck, top-left.
+
+### Colisión de una vía
+
+`Player.filter(item, other)` devuelve `slide` para una plataforma solo si el jugador cae y sus pies parten sobre el deck; devuelve `nil` al subir o tocarlo desde abajo. `main.lua` transporta un solo rider antes de ejecutar su movimiento propio. Saltar separa al rider inmediatamente.
+
+### Niveles y reinicio
+
+`STAGES` contiene nombres/rutas. `--level=1.2` selecciona el inicio; R recarga la etapa actual, no siempre 1.1. Respawn restablece enemigos, ángulos de Fire Bars y origen de decks. Ver [guía de tests](../src/selftest/TESTING.md) para las comprobaciones de integración.
 
 ## Checklist Antes de Commit
 

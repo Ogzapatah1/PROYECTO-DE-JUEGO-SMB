@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template>
+ <object name="moving_platform">
+  <properties>
+   <property name="speed" type="float" value="60"/>
+   <property name="distance" type="float" value="128"/>
+  </properties>
+  <point/>
+ </object>
+</template>

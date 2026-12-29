@@ -1,4 +1,12 @@
 # Lua Concepts — What You Need to Know
+
+> **Current direction — Session 2 close:** next develop **2.1–2.4** and more
+> power-ups (including extra life). **From 2.2 onward**, harder enemies and
+> less "cute", more "ugly" art make enemies/stages increasingly corrupted
+> and harder as part of the story, after an SMB-clone-like opening. Future
+> bigger monsters/stages require more pixel-art learning. [Agreed plan](../docs/WORLD_2_AND_STORY.md).
+
+These introductory notes explain the module/class patterns. For the current game's values and workflow, use [README](../README.md). December 22 additions such as procedural hazards, logical rendering, Tiled instances and moving-platform carrying are covered in [the maintained concepts guide](../docs/CONCEPTS.md).
 ## Based on the code we have built so far
 
 This document explains the Lua patterns actually used in our project.
@@ -285,14 +293,14 @@ We use `pairs` for tables with string keys, like our bindings table.
 local bindings = {
     move_left  = "left",
     move_right = "right",
-    jump       = "z",
+    jump       = "x",
 }
 
 -- pairs gives you key AND value for every entry
 for action, key in pairs(bindings) do
     -- action = "move_left",  key = "left"
     -- action = "move_right", key = "right"
-    -- action = "jump",       key = "z"
+    -- action = "jump",       key = "x"
     current[action] = love.keyboard.isDown(key)
 end
 ```
