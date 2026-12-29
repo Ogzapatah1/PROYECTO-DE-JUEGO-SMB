@@ -1,5 +1,11 @@
 # Platformer project — vision and current summary
 
+**Current accepted baseline: level2.2**, including the user's map edits,
+Split-Beak Owlet and denial dialogue. Both HUD/loader extractions are accepted.
+Full suite1983/1983 in37 suites. Next work is planning normal2.3 and the
+second-mutation Dude boss for2.4. Older next-session notes below are historical;
+the [handoff](../docs/SESSION.md) is the current source of truth.
+
 Post-close update: HUD and level construction were extracted into src/hud.lua
 and src/level_loader.lua. Both changes are user-accepted, including Tiled reload
 and narration. Full pre-merge verification passes 1812/1812 in 35 suites.

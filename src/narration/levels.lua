@@ -128,6 +128,35 @@ return {
             duration = 3.2,
         },
     },
+    ["2.2"] = {
+        {
+            id="owl_panic", text="NO, NO, NO... This cannot happen again!",
+            trigger={type="enemy_visible",kind="mutated_owlet"},
+            delay=0.4,duration=2.2,priority=10,
+            color={1,0.22,0.26},bold=true,shake=1,shake_duration=0.7,
+        },
+        {
+            id="owl_recovery", text="It's tired - shoot at it now!",
+            trigger={type="enemy_state",kind="mutated_owlet",state="recovery"},
+            duration=2.4,priority=11,
+            color={1,0.22,0.26},bold=true,shake=1,shake_duration=0.7,
+        },
+        {
+            id="owl_dream", text="This must be a dream, everything is OK!",
+            -- Later pair beneath the platform; original spawn prevents an
+            -- earlier pursuing mutant from triggering this line.
+            trigger={type="enemy_visible",kind="mutated_owlet",spawn_x_min=2000,spawn_x_max=2400},
+            delay=0.4,duration=4,priority=12,
+            color={1,0.22,0.26},bold=true,shake=1,shake_duration=0.7,
+        },
+        {
+            id="owl_denial", text="I didn't see that right, that just didn't happens",
+            -- Tall wall beside the two cherries, before the final spikes.
+            trigger={type="player_x",x=2560},
+            duration=4,priority=12,
+            color={1,0.22,0.26},bold=true,shake=1,shake_duration=0.7,
+        },
+    },
     ["2.1"] = {
         {
             id = "getting_used_to_world",

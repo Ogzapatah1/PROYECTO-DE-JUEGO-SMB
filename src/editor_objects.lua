@@ -9,6 +9,7 @@ local definitions = {
     owlet_monster_spawn = {32, 32},
     mask_dude_spawn = {32, 32},
     parasite_dude_spawn = {48, 48},
+    mutated_owlet_spawn = {48, 48},
     moving_platform = {64, 16},
     crumbling_platform = {64, 16},
     falling_crusher = {64, 64, 32, 0},

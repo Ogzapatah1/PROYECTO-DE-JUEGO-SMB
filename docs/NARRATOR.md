@@ -100,6 +100,7 @@ illustrates syntax rather than a replacement for the current dialogue.
 | `{type="player_x", x=900}` | Player's left edge reaches/passes world X900 |
 | `{type="region", x=900, y=128, width=160, height=160}` | Player overlaps that world-space rectangle |
 | `{type="enemy_visible", kind="parasite_dude"}` | A living enemy of this kind is visible horizontally AND vertically |
+| `{type="enemy_state", kind="mutated_owlet", state="recovery"}` | A living, visible enemy is currently in this behavior state; advice clears when the condition ends |
 
 World coordinates are pixels, as in Tiled's object positions; one terrain tile
 is 32px. `delay` starts when the condition is first observed, not at level

@@ -11,7 +11,7 @@ function Narrator.new(entries)
         assert(definition.id and not ids[definition.id], "Narrator IDs must be unique")
         assert(type(definition.text)=="string" and definition.trigger, "Narrator needs text and trigger")
         local kind = definition.trigger.type
-        assert(kind=="level_start" or kind=="enemy_visible" or kind=="player_x"
+        assert(kind=="level_start" or kind=="enemy_visible" or kind=="enemy_state" or kind=="player_x"
             or kind=="region" or kind=="time", "Unknown narrator trigger: "..tostring(kind))
         assert((definition.delay or 0)>=0 and (definition.duration or 4)>0,
             "Narrator delay/duration must be nonnegative/positive")
@@ -37,13 +37,14 @@ function Narrator:matches(trigger, context)
     if trigger.type=="time" then return self.elapsed >= trigger.seconds end
     if trigger.type=="player_x" then return context.player.x >= trigger.x end
     if trigger.type=="region" then return overlaps(context.player, trigger) end
-    if trigger.type=="enemy_visible" then
+    if trigger.type=="enemy_visible" or trigger.type=="enemy_state" then
         if not context.view then return false end
         for _, enemy in ipairs(context.enemies or {}) do
             local spawnX = enemy.spawnX or enemy.x
             local inEncounter = (not trigger.spawn_x_min or spawnX>=trigger.spawn_x_min)
                 and (not trigger.spawn_x_max or spawnX<trigger.spawn_x_max)
-            if inEncounter and enemy.kind==trigger.kind and not enemy.dead and not enemy.finished then
+            if inEncounter and enemy.kind==trigger.kind and not enemy.dead and not enemy.finished
+                and (trigger.type~="enemy_state" or enemy.behaviorState==trigger.state) then
                 -- Use the drawn frame, not activation's horizontal-only latch.
                 local w = enemy.anim and enemy.anim.frameW or enemy.width
                 local h = enemy.anim and enemy.anim.frameH or enemy.height
@@ -61,7 +62,9 @@ function Narrator:update(dt, context)
     self.elapsed = self.elapsed + dt
     if self.active then
         self.active.age = self.active.age + dt
-        if self.active.age >= (self.active.definition.duration or 4) then
+        local trigger=self.active.definition.trigger
+        if self.active.age >= (self.active.definition.duration or 4)
+            or (trigger.type=="enemy_state" and not self:matches(trigger,context)) then
             self.active.status = "done"
             self.active = nil
         end
@@ -77,6 +80,9 @@ function Narrator:update(dt, context)
     end
     local candidate
     for _, event in ipairs(self.events) do
+        -- State advice must not be queued until after its opportunity passed.
+        if event.status=="ready" and event.definition.trigger.type=="enemy_state"
+            and not self:matches(event.definition.trigger,context) then event.status=nil end
         if event.status=="ready" and (not candidate
             or (event.definition.priority or 0)>(candidate.definition.priority or 0)) then
             candidate = event

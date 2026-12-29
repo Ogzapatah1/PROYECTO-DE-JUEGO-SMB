@@ -9,6 +9,19 @@ local function parasiteState(file, frames, duration)
     return {path=parasitePath..file..".png", frames=frames, duration=duration, frameW=48, frameH=48}
 end
 local enemyTypes = {
+    mutated_owlet = {
+        behavior = require("src.ai.mutated_owlet"),
+        frontIdle = true,
+        health = 7, width = 40, height = 48, drawOffsetY = 1,
+        states = {
+            idle={path="assets/sprites/enemies/Mutated Owlet/Idle.png",frames=4,duration=0.15,frameW=48,frameH=48},
+            walk={path="assets/sprites/enemies/Mutated Owlet/Walk.png",frames=6,duration=0.12,frameW=48,frameH=48},
+            run={path="assets/sprites/enemies/Mutated Owlet/Run.png",frames=6,duration=0.09,frameW=48,frameH=48},
+            charge={path="assets/sprites/enemies/Mutated Owlet/Run.png",frames=6,duration=0.055,frameW=48,frameH=48},
+            hit={path="assets/sprites/enemies/Mutated Owlet/Idle.png",frames=4,duration=0.15,frameW=48,frameH=48},
+            death={path="assets/sprites/enemies/Mutated Owlet/Idle.png",frames=4,duration=0.15,frameW=48,frameH=48},
+        },
+    },
     parasite_dude = {
         behavior = require("src.ai.dude_monster"),
         health = 5, width = 40, height = 48, drawOffsetY = 1,
@@ -56,6 +69,7 @@ function Enemy.new(x, y, world, kind)
     self.kind = kind or "dude_monster"
     local definition = assert(enemyTypes[self.kind], "Unknown enemy type: " .. self.kind)
     self.behavior = definition.behavior
+    self.frontIdle = definition.frontIdle
 
     self.x = x
     self.y = y
@@ -123,10 +137,12 @@ function Enemy:defeat()
     self.deathElapsed = 0
     if self.world and self.world:hasItem(self) then self.world:remove(self) end
     self.anim:setState("death")
+    if self.frontIdle then self.anim:setDirection(1) end
 end
 
 function Enemy:takeHit()
     if self.dead then return false end
+    if self.behavior.canTakeHit and not self.behavior.canTakeHit(self) then return false end
     self.health = math.max(0,self.health-1)
     if self.health == 0 then self:defeat()
     elseif self.isBoss then
@@ -185,8 +201,12 @@ function Enemy:update(dt, playerX)
         end
     end
     local speed
-    self.behaviorState, self.direction, speed = self.behavior.decide(
-        self.behaviorState, self.direction, playerDx, leftSafe, rightSafe)
+    if self.behavior.update then
+        self.behaviorState,self.direction,speed=self.behavior.update(self,dt,playerDx,leftSafe,rightSafe)
+    else
+        self.behaviorState, self.direction, speed = self.behavior.decide(
+            self.behaviorState, self.direction, playerDx, leftSafe, rightSafe)
+    end
     self.vx = self.direction * speed
 
     if self.canHop then
@@ -228,6 +248,7 @@ function Enemy:update(dt, playerX)
 
         if hitWall then
             self.vx = 0
+            if self.behavior.onWall then self.behavior.onWall(self) end
             if self.behaviorState == "patrol" then
                 self.direction = -self.direction
             end
@@ -243,7 +264,13 @@ function Enemy:update(dt, playerX)
 
     -- Update sprite direction and animation state
     self.anim:setDirection(self.direction)
-    if self.isBoss and self.hitTime>0 then self.anim:setState("hit")
+    if self.isBoss and self.hitTime>0 then
+        self.anim:setState("hit")
+        if self.frontIdle then self.anim:setDirection(1) end
+    elseif self.behavior.animation then
+        local animation,direction=self.behavior.animation(self)
+        self.anim:setState(animation)
+        self.anim:setDirection(direction)
     elseif self.canHop and not self.grounded then self.anim:setState(self.vy<0 and "jump" or "fall")
     elseif self.vx ~= 0 then
         self.anim:setState(self.behaviorState == "attack" and "run" or "walk")
@@ -257,10 +284,14 @@ end
 function Enemy:draw()
     love.graphics.push("all")
     if self.isBoss and self.dead then love.graphics.setColor(1,1,1,math.min(1,self.deathRemaining/0.3)) end
-    if self.kind == "parasite_dude" and not self.dead and self.hitTime > 0 then
+    if (self.kind == "parasite_dude" or self.kind=="mutated_owlet") and not self.dead and self.hitTime > 0 then
         love.graphics.setColor(1,0.45,0.55)
     end
+    local spriteShader=self.behavior.spriteShader and self.behavior.spriteShader(self)
+    local previousShader=love.graphics.getShader()
+    if spriteShader then love.graphics.setShader(spriteShader) end
     self.anim:draw(self.x + self.width / 2, self.y + self.height / 2 + self.drawOffsetY)
+    if spriteShader then love.graphics.setShader(previousShader) end
     if self.isBoss and not self.dead then
         local g=love.graphics
         local segmentWidth, gap=6,2
@@ -272,6 +303,7 @@ function Enemy:draw()
             g.rectangle("fill",left+(segment-1)*(segmentWidth+gap),math.floor(self.y)-9,segmentWidth,4)
         end
     end
+    if self.behavior.draw then self.behavior.draw(self) end
     love.graphics.pop()
 end
 

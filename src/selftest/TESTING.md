@@ -1,5 +1,53 @@
 # Automated selftests
 
+Accepted level2.2 checkpoint: **1983/1983 across37 suites**, exit0, stderr empty.
+Report: `Tests Results/level_2_2_accepted_stdout.txt`. User playtest accepted.
+Checks retain saved200/170/75 enemy tuning and accommodate multiple authored
+mutants. Earlier run summaries below are historical.
+
+New `owlet_denial` suite (21 checks) validates the two later2.2 dialogue lines,
+spawn-filtered encounter detection, wall trigger, red/bold/shake, one-time delivery
+and reload reset. Latest focused dialogue run: **147/147 in3 suites** (this suite,
+narrator and world1_narration), stderr empty. Report: `Tests Results/owlet_denial_stdout.txt`.
+There are now37 suites; include `owlet_denial` in complete regression runs.
+
+Latest 200px run/walk boundary: focused **553/553 in7 suites**, stderr empty.
+Report: `Tests Results/mutated_owlet_200_range_stdout.txt`. Both thresholds
+are200: run at200 or closer, walk beyond200. Prior full-run evidence follows.
+
+Latest closer-running threshold: **1962/1962 in36 suites**, including147
+Owlet checks, stderr empty. Report: `Tests Results/mutated_owlet_closer_run_stdout.txt`.
+Checks cover the longer vulnerable walking window, pursuit at160px and return
+to walking beyond208px, preserving current user-authored map placement.
+
+Latest moving-warning simplification: **1956/1956 in36 suites**, including141
+Owlet checks, stderr empty. Report: `Tests Results/mutated_owlet_moving_warning_stdout.txt`.
+Tests cover moving warning, direct charge entry, only walking/recovery vulnerable,
+and full-level warning rendering while running, plus existing lifecycle guards.
+
+Latest three-second/closer-warning tuning: **1953/1953 in 36 suites**,
+including138 Owlet checks, stderr empty. Report:
+`Tests Results/mutated_owlet_long_warning_stdout.txt`. Natural encounter test
+checks actual level warning after2.5s and marker pixels in the full framebuffer;
+`--test=mutated_owlet --preview` saves mutated_owlet_level_warning_preview.png.
+
+Latest orange-warning/invulnerability tuning: **1946/1946 in 36 suites**,
+including131 mutated-Owlet checks, stderr empty. Report:
+`Tests Results/mutated_owlet_protected_warning_stdout.txt`. Tests verify warning
+colors/marker, seven-segment health bar and rock/direct-hit damage rejection
+in warning/charge, while patrol/pursuit/recovery remain vulnerable.
+
+Latest charge/white-warning/seven-HP tuning: **1919/1919 in 36 suites**,
+including 104 mutated-Owlet checks, stderr empty. Report:
+`Tests Results/mutated_owlet_warning_flash_stdout.txt`. Render tests verify
+white flashes, alternating normal colors, colored seven-segment bar and damage.
+
+Latest: **1907/1907 in36 suites**, stderr empty. Report:
+`Tests Results/mutated_owlet_full_stdout.txt`. New `mutated_owlet` suite has92
+checks; use `--test=mutated_owlet --preview` for the recovery scene PNG.
+The levels and stage-select tests now include2.2 as the sixth available stage.
+Earlier verification below is historical.
+
 The project now has **35 suites**, including HUD and level-loader extraction
 tests. Latest full run: **1812/1812**, stderr empty, in
 `Tests Results/level_loader_full_stdout.txt`. Six stage/practice renders match
@@ -29,7 +77,7 @@ Run commands from the game folder. Tests execute through LÖVE, including its gr
 All suites:
 
 ~~~powershell
-& 'C:\Program Files\LOVE\lovec.exe' . --test=level_loader,hud,world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
+& 'C:\Program Files\LOVE\lovec.exe' . --test=owlet_denial,mutated_owlet,level_loader,hud,world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
 ~~~
 
 Selected suites:

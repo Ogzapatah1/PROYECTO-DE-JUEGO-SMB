@@ -1,5 +1,35 @@
 # Test results and render previews
 
+Accepted level2.2: **1983/1983 across37 suites**, exit0, stderr empty.
+Report: level_2_2_accepted_stdout.txt. User accepted current authored layout,
+Owlet tuning/animations, warning and recovery effects and all four narrator lines.
+Checkpoint: checkpoint-level-2-2-accepted. Earlier reports are historical.
+
+Latest closer-running threshold: **1962/1962 across36 suites**, stderr empty.
+Report: mutated_owlet_closer_run_stdout.txt. More vulnerable walking before
+pursuit begins at160px; retreat beyond208px restores walking.
+
+Latest Owlet simplification: **1956/1956 across36 suites**, stderr empty.
+Report: mutated_owlet_moving_warning_stdout.txt. No warning idle; !/flashing
+while running precede direct charge. Only walking/recovery allow damage.
+
+Latest Owlet tuning: **1953/1953 across36 suites**, stderr empty. Report:
+mutated_owlet_long_warning_stdout.txt. Warning now lasts3s and starts closer;
+mutated_owlet_level_warning_preview.png verifies the marker in the actual level.
+
+Latest mutated-Owlet warning/protection tuning: **1946/1946 across36 suites**,
+stderr empty. Report: mutated_owlet_protected_warning_stdout.txt. Warning
+preview: mutated_owlet_warning_preview.png. Warning and charge reject damage;
+warning pulses red-orange/amber with an overhead exclamation mark.
+
+Latest mutated-Owlet tuning: **1919/1919 across 36 suites**, stderr empty.
+Report: mutated_owlet_warning_flash_stdout.txt. Slower/shorter charge, white
+warning flashes and seven-hit health indicator; pending user playtest.
+
+**Mutated Owlet prototype: 1907/1907 across36 suites**, stderr empty.
+Report: mutated_owlet_full_stdout.txt. Recovery preview:
+mutated_owlet_recovery_preview.png. User playtest pending. Prior reports follow.
+
 **Accepted HUD/loader refactor: 1812/1812 across 35 suites**, stderr empty.
 Reports: level_loader_full_stdout.txt and refactor_merge_preflight_stdout.txt.
 Five HUD frames and six initial stage/practice renders match their pre-extraction

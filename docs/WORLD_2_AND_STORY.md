@@ -19,7 +19,7 @@ creature recognizable and movement, attacks and collision readable.
 | Level | Direction | State |
 | --- | --- | --- |
 | **2.1** | First mutation reveal: Parasite Dude, two waves and narrator reactions | **Finished and accepted** |
-| **2.2** | Mutated Owlet: **warning → committed charge → recovery** | Behavior direction chosen; not implemented |
+| **2.2** | Mutated Owlet: **walk → run with warning effects → charge → recovery**; narrator denial | Implemented, user-tested and accepted |
 | **2.3** | **Return things to normal**, leaving player and narrator uncertain | Planned; not implemented |
 | **2.4** | Castle with a **second, more mutated Dude Monster as final boss** | Enemy direction chosen; not implemented |
 
@@ -50,14 +50,12 @@ aftermath remains open. Keep the resolution readable and earned through play.
 
 ## Chosen 2.2 enemy behavior
 
-Mutated Owlet uses **walk → visible warning → short committed charge → recovery**.
-It stops/tenses before rushing, does not turn mid-charge, then stops/catches
-its breath. Players can dodge/jump and use recovery to attack or pass. This
-distinguishes it from continuous pursuit without requiring complex new systems.
-Prototype first; reuse locomotion and held poses where useful.
-
-Exact speeds/timings, HP, art/size, wall/cliff rules and vulnerability are open.
-Recovery-only damage is not selected. Reading exhaustion may support the longer
+The implemented, accepted Owlet uses **walk → run with flashing/! → short
+committed charge → three-second front-idle recovery with stars**. No warning
+stop remains. Seven rock hits defeat it; only walking and recovery allow damage.
+Its PixelLab locomotion and front-idle animations are integrated at48x48.
+The user's current authored map and saved tuning are preserved in the accepted
+checkpoint. Reading exhaustion may support the longer
 theme, but future encounters must teach the alternative to attacking before the
 ending relies on observation. [Full Owlet plan](MUTATED_OWLET_PLAN.md).
 
@@ -162,14 +160,13 @@ The panel is dark brown at 62% opacity. Messages/triggers are editable in
 src/narration/levels.lua. Spawn-X filters distinguish the two waves; R reloads
 data. See [narrator guide](NARRATOR.md).
 
-## Next session: early narrator, then 2.2–2.4 and the two mutations
+## Next session: normal 2.3 and the 2.4 castle mutation
 
-1. Preserve the accepted **1.1–1.4** trust arc and **2.1** shock. Before adding
-   richer enemy behavior, make small tested modularity improvements as planned.
-2. Preserve finished 2.1; outline mutated Owlet → normal interlude → castle boss.
-3. Prototype **mutated Owlet for 2.2** with the chosen warning/committed-charge/
-   recovery cycle. Decide tuning, wall/cliff rules, HP, silhouette/size and art
-   needs; introduce/develop/test/close the behavior through the level.
+1. Preserve the accepted **1.1–1.4** trust arc, **2.1** shock and **2.2** denial.
+   HUD and level-loader extractions are already accepted and saved.
+2. Preserve finished 2.1 and accepted2.2, including user-edited maps and dialogue.
+3. Plan **normal 2.3**, providing contrast and sustaining uncertainty before
+   the castle mutation. Reuse the accepted Owlet workflow when useful.
 4. Develop **second-mutation Dude for the 2.4 final boss**. Exact size, HP,
    attacks, animations, arena and defeat/exit rules remain open.
 5. Reuse reference → PixelLab → PNG/JSON → frame alignment → focused game test.
@@ -178,7 +175,7 @@ data. See [narrator guide](NARRATOR.md).
 6. Review visible size, colliders, foot baseline, Tiled anchor, camera visibility
    and clearance explicitly for each new enemy.
 
-Only **1.1–1.4 and 2.1** are registered. Extra life/other power-ups remain
+Stages **1.1–1.4, 2.1 and 2.2** are registered. Extra life/other power-ups remain
 backlog, with art, activation, cap and retry interactions undecided.
 
 [Handoff](SESSION.md), [Session 3](SESSION_2026-12-29.md),

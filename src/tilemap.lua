@@ -73,6 +73,7 @@ function Tilemap.getEnemySpawns(map)
         owlet_monster_spawn = "owlet_monster",
         mask_dude_spawn = "mask_dude",
         parasite_dude_spawn = "parasite_dude",
+        mutated_owlet_spawn = "mutated_owlet",
     }
     local points = {}
     local layer = map.layers["spawn"]

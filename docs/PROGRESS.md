@@ -1,5 +1,11 @@
 # Project progress — Session 3 closed
 
+**Level2.2 is now user-tested and accepted.** Saved layout includes multiple
+mutated Owlets and Parasite Dudes, seven-hit Owlets, running warning effects,
+committed charges, recovery stars and four red trembling narrator lines.
+Full verification1983/1983 in37 suites, stderr empty. Snapshot tag:
+checkpoint-level-2-2-accepted. Next: normal2.3 and second-mutation Dude boss2.4.
+
 Post-close refactor: HUD drawing now lives in src/hud.lua and level construction
 in src/level_loader.lua. Both passed user playtests; Tiled reload with R and
 conversations are confirmed. Latest full pre-merge suite: 1812/1812 in 35 suites.

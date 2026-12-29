@@ -2,6 +2,14 @@
 
 A Lua/LÖVE2D platformer for learning game systems and building a playable game.
 
+**Level 2.2 is tested and user-accepted.** Run
+`Play Level 2.2 Test.cmd` or select2.2. Seven HP with a segmented health bar,
+walk/run with orange/red pulses and an exclamation mark during final approach,
+short committed charge and three-second recovery with stars. Red trembling
+narration reacts to its appearance, recovery and two later denial moments.
+Run switches directly to charge without a warning idle. Only walking and recovery allow damage.
+[behavior, art and tuning details](docs/MUTATED_OWLET_PLAN.md).
+
 **Session 3 closed, December 29, 2026: level 2.1 is finished.** The user
 accepted the edited level, mutant reveal and PixelLab animations. Preserve
 the current maps and assets, alongside accepted Mask Dude/cherry/run behavior.
@@ -18,7 +26,7 @@ and dialogue rather than a killing blow; exact mechanics are still open.
 **Narrator conversations are ready and user-approved:** teach controls in 1.1,
 build trust through 1.4, then share the shock of mutation in 2.1. Preserve the
 user's revised text/pacing. HUD cleanup is implemented; maps and behavior remain.
-Then **plan 2.2–2.4** and work on **mutated Owlet for 2.2** and a
+With **2.2 accepted**, next plan **normal 2.3** and a
 **second, more mutated Dude Monster as the 2.4 castle's final boss**.
 **2.3 returns to normal**, sustaining uncertainty for player and narrator.
 Future attacks, sizes, HP, layouts and source/narrator details remain open.
@@ -240,6 +248,13 @@ Libraries: **bump.lua** for collision, **anim8** for sprite animation, and **STI
 
 ## Verification
 
+Accepted2.2 checkpoint: **1983/1983 across37 suites**, exit0, stderr empty.
+Report: `Tests Results/level_2_2_accepted_stdout.txt`. User playtest accepted;
+restore tag `checkpoint-level-2-2-accepted`. Earlier run summaries follow.
+
+Latest mutated-Owlet run: **1907/1907 across36 suites**, stderr empty.
+Report: `Tests Results/mutated_owlet_full_stdout.txt`. Prior results follow.
+
 Latest loader-extraction run: **1812/1812 across 35 suites**, including 230
 loader checks. Six accepted stage/practice frames match pixel-for-pixel. Report:
 `Tests Results/level_loader_full_stdout.txt`. User accepted both extractions.
@@ -282,17 +297,15 @@ or replace manual playtesting. See [testing](src/selftest/TESTING.md) and
 
 ## Continue next session
 
-1. Preserve accepted narrator wording/pacing across **1.1–2.1** and finished 2.1.
-2. Make small tested modularity improvements before adding richer enemy behavior.
-3. Plan **2.2–2.4**: mutated Owlet → normal interlude → second-mutation Dude boss.
-4. Prototype **mutated Owlet for 2.2**: warning → committed charge → recovery.
-   Tune before full art investment; HP/size, wall/cliff rules and art are open.
-   [Behavior plan](docs/MUTATED_OWLET_PLAN.md).
+1. Preserve accepted levels **1.1–2.2**, narrator wording and current user edits.
+2. Keep the accepted HUD/loader modules; refactor further only for a concrete need.
+3. Plan **2.3–2.4**: normal interlude → second-mutation Dude boss.
+4. Reuse the accepted [mutated Owlet](docs/MUTATED_OWLET_PLAN.md) when useful.
 5. Develop **second-mutation Dude for castle 2.4**: boss mechanics, art and arena.
 6. Reuse the PixelLab reference/export/integration workflow, preferring free-tier
    options and explicitly reviewing feet, colliders, anchors and clearance.
 
-2.1 is finished; preserve it. No 2.2–2.4 stage or future mutation is implemented.
+2.1 and 2.2 are accepted; preserve them. Levels 2.3–2.4 are not implemented.
 Extra life/other power-ups remain backlog with rules/art undecided, alongside
 sound effects, score, optional UI/1.3 tuning and SceneManager when useful.
 [Next-session plan](docs/WORLD_2_AND_STORY.md).

@@ -38,6 +38,7 @@ local STAGES = {
     { name = "1.3", path = "assets/maps/level_1_3.lua" },
     { name = "1.4", path = "assets/maps/level_1_4.lua", isCastle = true },
     { name = "2.1", path = "assets/maps/level_2_1.lua" },
+    { name = "2.2", path = "assets/maps/level_2_2.lua" },
 }
 local CAMERA_SCALE        = 1        -- pixel-art zoom
 local BUMP_CELL          = 32       -- bump world cell size (matches tile size)

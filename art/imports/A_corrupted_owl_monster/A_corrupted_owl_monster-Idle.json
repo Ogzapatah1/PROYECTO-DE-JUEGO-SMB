@@ -1,0 +1,69 @@
+{
+  "character": {
+    "id": "bbb3d5e9-6b47-4669-88d8-a8a1f4ffe260",
+    "name": "Idle",
+    "prompt": "A corrupted owl monster for a pixel-art 2D platformer. Large head, squat body, ragged pale cream and lavender feathers, dark purple outlines, asymmetrical dark eyes. the left eye is larger and more open than the right. a grotesque split ivory beak with a few uneven teeth. A swollen dusty-pink throat pouch hangs beneath its mouth. Short damaged wings and small dark clawed feet. Ugly and unsettling",
+    "size": {
+      "width": 48,
+      "height": 48
+    },
+    "directions": 8,
+    "view": "side"
+  },
+  "spritesheet": {
+    "path": "A_corrupted_owl_monster-Idle.png",
+    "cell_size": {
+      "width": 80,
+      "height": 80
+    },
+    "sheet_size": {
+      "width": 640,
+      "height": 320
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "Walking",
+        "animation_group_id": "73310ffd-e0bb-41ef-91c6-ee8c02e7d5e3",
+        "direction": "west"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "Running",
+        "animation_group_id": "99f0f3e0-6a97-491b-b87e-6b6e5a2d136d",
+        "direction": "west"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 4,
+        "animation": "Breathing Idle",
+        "animation_group_id": "d4dd8238-8c57-4bac-bf77-e81d7733bbe6",
+        "direction": "south"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-29T18:33:07.400943+00:00"
+}

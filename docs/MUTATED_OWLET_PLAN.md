@@ -1,61 +1,72 @@
-# Mutated Owlet — level 2.2 behavior plan
+# Mutated Owlet — accepted level 2.2
 
-**User-approved direction; not implemented.** Use a simple, readable
-**walk → warning → committed charge → recovery** cycle to distinguish this
-mutation from Parasite Dude's steady pursuit. Exact tuning and art are open.
+The user tested and accepted the current level, enemy behavior, animations and
+narration, and requested a GitHub checkpoint. Preserve the authored TMX/Lua map
+and latest saved tuning. This supersedes the earlier prototype design notes.
 
-| State | Intended behavior | Player opportunity |
-| --- | --- | --- |
-| Walk | Familiar Owlet-like movement before engaging | Recognize the creature and approach |
-| Warning | Stop and visibly tense before rushing | Notice the tell and prepare a dodge |
-| Charge | Short, fast horizontal rush in a committed direction; no mid-charge turning/homing | Jump over it or move clear |
-| Recovery | Stop, droop/catch breath, then resume the cycle | Attack or safely pass |
+## Behavior and damage
 
-Lock and communicate the charge direction before the rush. Precisely when
-target direction is sampled remains tuning work. About half a second of warning
-is a **prototype starting point**, not a fixed requirement. Charge speed/range,
-recovery time, engagement distance and cooldowns still need playtesting.
+Walk → run → committed charge → three-second recovery. There is no warning idle.
+During the final running approach, the sprite pulses red-orange/amber and shows
+an exclamation mark above its seven-segment health bar. Recovery uses front idle
+and separately drawn orbiting stars. Front idle/hit/death poses stay unmirrored.
 
-## Keep the first prototype small
+Seven damaging rock hits defeat it; only patrol/walking and recovery accept
+hits. Pursuit and charge are invulnerable, consuming rocks without damage or hit
+feedback. The charge locks direction, does not jump, and ends early at walls or
+cliffs. Existing shared contact and death/fade behavior is reused.
 
-Reuse current enemy movement, collision and state timers where practical.
-Start without additional projectile, jump or pathfinding systems. Walk/run art
-may cover locomotion; warning/recovery can initially use distinct held poses.
-Prototype the behavior before investing in a complete PixelLab animation set.
-Choose custom warning/recovery art after confirming readability in motion.
+Latest user-saved source values in src/ai/mutated_owlet.lua:
 
-Art design/frame size, colliders, HP, hit/death behavior, wall response, cliff
-rules and whether recovery changes vulnerability remain open. **Recovery is
-an attack/pass opportunity, not an approved recovery-only damage rule.** Do not
-automatically inherit Parasite Dude's five HP or ordinary Owlet's cliff behavior.
-Confirm these choices before arena integration and preserve existing enemies.
+| Setting | Value |
+| --- | --- |
+| Walking / running / charging | 30 / 80 / 160 pixels per second |
+| Enter pursuit / leave pursuit | 200 / 170 pixels |
+| Warning effects / charge trigger | Within128 / within75 pixels |
+| Charge / recovery duration | 0.45 / 3 seconds |
 
-## 2.2 level progression
+The saved enter/exit ranges overlap: the 170–200px band can alternate walking
+and running. This is preserved as part of the accepted working version, not
+silently changed to the earlier equal200px thresholds. Future tuning is separate.
 
-Apply the user's standard level-design structure to this behavior:
+## Artwork and authoring
 
-1. **Introduce:** one Owlet on broad, forgiving ground with room to read the tell.
-2. **Develop:** require more deliberate positioning/dodge timing.
-3. **Harder test or twist:** combine the learned charge with one familiar obstacle;
-   exact obstacle/layout is not selected. Avoid stacking unrelated new mechanics.
-4. **Closure:** let the player demonstrate mastery and provide a quieter release.
+Source: art/imports/A_corrupted_owl_monster PNG+JSON and original ZIP.
+Runtime: assets/sprites/enemies/Mutated Owlet, Walk/Run six frames each and Idle
+four frames. All are48x48, transparently cropped without scaling. Original
+80px cells use fixed crop X15..62/Y16..63; a centered X16 crop clips the beak.
+Walk/Run are flipped to the renderer's right-facing convention. Charge reuses
+Run faster. tools/import_mutated_owlet.ps1 reproduces the extraction.
 
-Mutation supplies the unfamiliar behavior while the progression teaches it.
-This is a planning outline, not an authored map. No 2.2 level/art/behavior code
-has been created by this documentation update.
+The editor template is assets/editor/visual_templates/mutated_owlet.tx. Edit
+assets/maps/level_2_2.tmx and export Lua with embedded tilesets/detached templates
+as for other maps. Restart for code changes; R reloads maps/dialogue.
+**Do not rerun tools/build_level_2_2.ps1 over the accepted map**: it recreates
+only the original prototype, discarding later manual layout work.
 
-## Connection to the larger arc
+The accepted map contains multiple mutants and mixed encounters. Preserve it;
+the earlier single-mutant X1536 map was only the initial prototype.
 
-Reading a warning and noticing exhaustion can become recurring player skills.
-Here recovery may invite attack; the ultimate source encounter may instead
-invite observation and contact. Later encounters must clearly teach that a
-different response is possible. Do not expect the final non-attacking resolution
-to follow automatically from repeatedly rewarding attacks during recovery.
+## Narration
 
-The ultimate source is not automatically the 2.4 castle boss. Early tutorial
-narration in 1.1 and trust through 1.4 are now implemented and user-approved,
-alongside the shared shock in 2.1. Preserve them during modularity cleanup.
-Then plan 2.2–2.4, retaining normal 2.3 and the second-mutation Dude boss in 2.4.
+Four red/bold/trembling one-time lines live in src/narration/levels.lua:
+- First visible Owlet: "NO, NO, NO... This cannot happen again!"
+- First visible recovery: "It's tired - shoot at it now!"
+- Later pair (Owlet spawn X2000..2399): "This must be a dream, everything is OK!"
+- Player X2560: "I didn't see that right, that just didn't happens"
 
-[Story/progression](WORLD_2_AND_STORY.md), [handoff](SESSION.md),
-[art workflow](ANIMATION_LEARNING_PLAN.md).
+The last two are the user's exact wording. Recovery advice clears when recovery
+ends, the enemy dies or leaves view. Delivered lines survive ordinary respawn;
+R reloads narration history. Existing World1 and2.1 dialogue is unchanged.
+
+## Verification and continuation
+
+Fresh full run: **1983/1983 across37 suites**, exit0 and stderr empty; report
+Tests Results/level_2_2_accepted_stdout.txt. Includes147 mutated-Owlet checks and
+21 denial-line checks. These cover original-pixel extraction/facing, phase-based
+rock/direct damage, seven HP, charge commitment/duration, walls/cliffs, visual
+warning and moving stars, pause, death/R resets and actual level rendering.
+
+Restore tag: checkpoint-level-2-2-accepted. Next plan normal2.3 and the more
+mutated Dude boss for2.4; their maps/art/mechanics are not implemented yet.
+[Story direction](WORLD_2_AND_STORY.md), [handoff](SESSION.md).

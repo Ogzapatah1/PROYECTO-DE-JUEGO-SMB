@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="96" height="11" tilewidth="32" tileheight="32" infinite="0" backgroundcolor="#3a3a6e" nextlayerid="5" nextobjectid="47">
+ <editorsettings>
+  <export target="level_2_2.lua" format="lua"/>
+ </editorsettings>
+ <tileset firstgid="1" source="../editor/tilesets/cave.tsx"/>
+ <tileset firstgid="61" name="spikes" tilewidth="32" tileheight="32" tilecount="1" columns="1">
+  <transformations hflip="1" vflip="0" rotate="0" preferuntransformed="1"/>
+  <image source="../sprites/enemies/Obstacles/Spike/spikes-brown-32x32.png" width="32" height="32"/>
+  <tile id="0">
+   <properties>
+    <property name="hazard" value="spike"/>
+   </properties>
+  </tile>
+ </tileset>
+ <tileset firstgid="62" source="../editor/tilesets/preview_player_spawn.tsx"/>
+ <tileset firstgid="63" source="../editor/tilesets/preview_owlet_monster.tsx"/>
+ <tileset firstgid="64" source="../editor/tilesets/mutated_owlet.tsx"/>
+ <tileset firstgid="65" source="../editor/tilesets/cherry.tsx"/>
+ <tileset firstgid="82" source="../editor/tilesets/preview_crumbling_platform.tsx"/>
+ <tileset firstgid="83" source="../editor/tilesets/parasite_dude.tsx"/>
+ <layer id="1" name="ground" width="96" height="11">
+  <properties>
+   <property name="collidable" type="bool" value="true"/>
+  </properties>
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,2,2,2,2,2,2,2,2,2,2,2,2,2,2,12,2,2,2,2,2,2,2,2,2,2,2,2,12,12,0,0,0,0,2,2,2,0,0,0,0,0,0,2,2,2,2,2,2,2,12,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+2,2,2,2,2,2,2,2,2,2,2,2,2,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+12,12,12,12,12,12,12,12,12,12,12,12,12,0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+</data>
+ </layer>
+ <layer id="2" name="obstacles" width="96" height="11">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,61,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,61,61,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup draworder="index" id="3" name="spawn">
+  <object id="1" template="../editor/visual_templates/player_spawn.tx" x="64" y="288"/>
+  <object id="2" template="../editor/visual_templates/owlet_monster.tx" x="996.5" y="287.5"/>
+  <object id="3" template="../editor/visual_templates/owlet_monster.tx" x="1050.5" y="276"/>
+  <object id="4" template="../editor/visual_templates/owlet_monster.tx" x="1113" y="251"/>
+  <object id="5" template="../editor/visual_templates/mutated_owlet.tx" x="1174.5" y="241"/>
+  <object id="6" template="../editor/visual_templates/cherry.tx" x="160" y="288"/>
+  <object id="7" template="../editor/visual_templates/cherry.tx" x="606" y="270"/>
+  <object id="8" template="../editor/visual_templates/cherry.tx" x="1376" y="288"/>
+  <object id="9" template="../editor/visual_templates/cherry.tx" x="1456" y="288"/>
+  <object id="10" template="../editor/visual_templates/cherry.tx" x="1732" y="285.5"/>
+  <object id="11" template="../editor/visual_templates/cherry.tx" x="2303.5" y="286"/>
+  <object id="20" template="../editor/visual_templates/cherry.tx" x="542" y="248.5"/>
+  <object id="21" template="../editor/visual_templates/cherry.tx" x="476.5" y="273"/>
+  <object id="22" template="../editor/visual_templates/cherry.tx" x="194.5" y="287"/>
+  <object id="24" template="../editor/visual_templates/mutated_owlet.tx" x="1327.5" y="150"/>
+  <object id="25" template="../editor/visual_templates/crumbling_platform.tx" x="1582" y="255.5"/>
+  <object id="26" template="../editor/visual_templates/crumbling_platform.tx" x="1619" y="193"/>
+  <object id="27" template="../editor/visual_templates/cherry.tx" x="1754" y="264"/>
+  <object id="28" template="../editor/visual_templates/cherry.tx" x="1776.5" y="242"/>
+  <object id="29" template="../editor/visual_templates/dude_monster.tx" x="1925" y="285"/>
+  <object id="30" template="../editor/visual_templates/owlet_monster.tx" x="1974" y="285"/>
+  <object id="31" template="../editor/visual_templates/parasite_dude.tx" x="2050" y="260"/>
+  <object id="32" template="../editor/visual_templates/mutated_owlet.tx" x="2098.5" y="258.5"/>
+  <object id="34" template="../editor/visual_templates/parasite_dude.tx" x="1463" y="150.5"/>
+  <object id="35" template="../editor/visual_templates/cherry.tx" x="2194" y="152.5"/>
+  <object id="36" template="../editor/visual_templates/cherry.tx" x="2194" y="152.5"/>
+  <object id="37" template="../editor/visual_templates/cherry.tx" x="2194" y="152.5"/>
+  <object id="38" template="../editor/visual_templates/cherry.tx" x="2165" y="152"/>
+  <object id="39" template="../editor/visual_templates/cherry.tx" x="2165" y="152"/>
+  <object id="40" template="../editor/visual_templates/cherry.tx" x="2165" y="152"/>
+  <object id="41" template="../editor/visual_templates/cherry.tx" x="2140" y="150.5"/>
+  <object id="42" template="../editor/visual_templates/cherry.tx" x="2140" y="150.5"/>
+  <object id="43" template="../editor/visual_templates/cherry.tx" x="2140" y="150.5"/>
+  <object id="44" template="../editor/visual_templates/crumbling_platform.tx" x="2363" y="252"/>
+  <object id="45" template="../editor/visual_templates/cherry.tx" x="2486" y="220.5"/>
+  <object id="46" template="../editor/visual_templates/cherry.tx" x="2522" y="221"/>
+ </objectgroup>
+ <objectgroup id="4" name="hazards"/>
+</map>
