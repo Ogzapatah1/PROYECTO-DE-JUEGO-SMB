@@ -80,6 +80,11 @@ The top-right HUD shows **stage**, **lives**, **continues remaining**, then
 retry budget (initially two). Stage was removed from the top-left diagnostics;
 only controls and camera coordinates remain at the upper left. Position,
 velocity, grounded and animation diagnostics were removed.
+Corner HUD drawing lives in `src/hud.lua`; main supplies values. The user
+accepted this extraction (local commit 21512ca). Map/world construction now
+lives in `src/level_loader.lua`; the user accepted this extraction too,
+including Tiled edits reloaded with R and working conversations.
+Main still owns run state, inventory transfer, respawn, narration and music.
 Restart after this HUD code change; R reloads maps/dialogue, not engine modules.
 
 While playing, **Tab** freezes the player, enemies, camera, animations and hazard
@@ -224,7 +229,7 @@ src/
   stage_select.lua                 Startup grid, navigation and pixel-art UI
   castle.lua                       Castle brickwork and rectangle lava hazards
   audio/config.lua, music.lua       Theme path/volume and streamed looping playback
-  selftest/                        33 test suites and Tiled export fixtures
+  selftest/                        35 test suites and Tiled export fixtures
 docs/                             Guides, concepts, decisions, progress and handoff
 Tests Results/                    Generated reports and render previews
 ~~~
@@ -235,7 +240,17 @@ Libraries: **bump.lua** for collision, **anim8** for sprite animation, and **STI
 
 ## Verification
 
-Latest full run with user-approved conversations and HUD: **1559/1559 across
+Latest loader-extraction run: **1812/1812 across 35 suites**, including 230
+loader checks. Six accepted stage/practice frames match pixel-for-pixel. Report:
+`Tests Results/level_loader_full_stdout.txt`. User accepted both extractions.
+Fresh pre-merge run also passed 1812/1812 in 35 suites:
+`Tests Results/refactor_merge_preflight_stdout.txt`.
+
+Prior HUD-extraction run: **1582/1582 across 34 suites**, including 23 HUD
+regression checks. Five accepted frames match pixel-for-pixel. Report:
+`Tests Results/hud_refactor_full_stdout.txt`. User subsequently accepted the HUD.
+
+Earlier full run with user-approved conversations and HUD: **1559/1559 across
 33 suites**, including 78 World 1 narrator checks, stderr empty. Report:
 `Tests Results/narrator_accepted_full_stdout.txt`. Checkpoint tag:
 `checkpoint-narrator-accepted`; the earlier pre-refactor tag remains available.
@@ -254,10 +269,10 @@ pause 31), recorded in `Tests Results/narrator_waves_stdout.txt`. No fresh game
 tests for this documentation-only close; the totals are distinct runs.
 User acceptance is recorded separately from automated checks.
 
-Run all 33 suites from the game folder:
+Run all 35 suites from the game folder:
 
 ~~~powershell
-& 'C:\Program Files\LOVE\lovec.exe' . --test=world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
+& 'C:\Program Files\LOVE\lovec.exe' . --test=level_loader,hud,world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
 ~~~
 
 Reports are in `Tests Results/`. `--test=full` runs only the core integration

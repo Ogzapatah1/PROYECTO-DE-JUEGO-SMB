@@ -1,5 +1,10 @@
 # Project progress — Session 3 closed
 
+Post-close refactor: HUD drawing now lives in src/hud.lua and level construction
+in src/level_loader.lua. Both passed user playtests; Tiled reload with R and
+conversations are confirmed. Latest full pre-merge suite: 1812/1812 in 35 suites.
+The user authorized committing the loader, merging into main and pushing GitHub.
+
 Closed **December 29, 2026**. **2.1 is finished and accepted.** Mutation starts
 there after World 1 establishes cute-game expectations. **Narrator/tutorial
 dialogue across 1.1–1.4 and 2.1's shared shock are now user-approved**. Next

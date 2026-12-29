@@ -1,0 +1,27 @@
+[DISPATCHER] Tests requested: hud
+[RUNNER] Starting test: hud
+[TEST] hud
+[PASS] accepted frame exists normal   ImageData: 0x01b074f6c3b0
+[PASS] identical rendered HUD/game normal pixel-for-pixel accepted frame
+[PASS] accepted frame exists no_continues ImageData: 0x01b074f6bc80
+[PASS] identical rendered HUD/game no_continues pixel-for-pixel accepted frame
+[PASS] accepted frame exists fractional_power ImageData: 0x01b074f6c310
+[PASS] identical rendered HUD/game fractional_power pixel-for-pixel accepted frame
+[PASS] accepted frame exists full_power ImageData: 0x01b074f6cf90
+[PASS] identical rendered HUD/game full_power pixel-for-pixel accepted frame
+[PASS] accepted frame exists long_stage ImageData: 0x01b074f6c220
+[PASS] identical rendered HUD/game long_stage pixel-for-pixel accepted frame
+[PASS] HUD is available as an independent module table: 0x01b0b950e920
+[PASS] standalone HUD draws without game objects nil
+[PASS] HUD leaves caller font intact  expected Font: 0x01b074c213c0, got Font: 0x01b074c213c0
+[PASS] HUD leaves caller canvas intact expected Canvas: 0x01b0347ef860, got Canvas: 0x01b0347ef860
+[PASS] HUD restores transform X       expected 10, got 10
+[PASS] HUD restores transform Y       expected 16, got 16
+[PASS] HUD restores red               expected 0.2000 ± 0.0010, got 0.2000
+[PASS] HUD restores green             expected 0.4000 ± 0.0010, got 0.4000
+[PASS] HUD restores blue              expected 0.6000 ± 0.0010, got 0.6000
+[PASS] HUD restores alpha             expected 0.8000 ± 0.0010, got 0.8000
+[PASS] HUD does not consume power time expected 0.1, got 0.1
+[PASS] HUD does not change lives      expected 2, got 2
+[PASS] HUD does not change continues  expected 0, got 0
+[SUMMARY] 23/23 PASS

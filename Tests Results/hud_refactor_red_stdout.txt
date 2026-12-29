@@ -1,0 +1,22 @@
+[DISPATCHER] Tests requested: hud
+[RUNNER] Starting test: hud
+[TEST] hud
+[PASS] captured accepted frame normal got table: 0x01d07c5504a0
+[PASS] captured accepted frame no_continues got table: 0x01d0c1c4d5e8
+[PASS] captured accepted frame fractional_power got table: 0x01d0c6ec3838
+[PASS] captured accepted frame full_power got table: 0x01d0c6f42558
+[PASS] captured accepted frame long_stage got table: 0x01d07c595678
+[FAIL] HUD is available as an independent module module 'src.hud' not found:
+	no field package.preload['src.hud']
+	no 'src/hud' in LOVE game directories.
+	no file 'src/hud' in LOVE paths.
+	no file '.\src\hud.lua'
+	no file 'C:\Program Files\LOVE\lua\src\hud.lua'
+	no file 'C:\Program Files\LOVE\lua\src\hud\init.lua'
+	no file '.\src\hud.dll'
+	no file 'C:\Program Files\LOVE\src\hud.dll'
+	no file 'C:\Program Files\LOVE\loadall.dll'
+	no file '.\src.dll'
+	no file 'C:\Program Files\LOVE\src.dll'
+	no file 'C:\Program Files\LOVE\loadall.dll'
+[SUMMARY] 5/6 PASS

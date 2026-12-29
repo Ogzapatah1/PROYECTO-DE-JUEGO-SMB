@@ -11,17 +11,12 @@
 
 local Input     = require("src/input")
 local Animation = require("src/animation")
-local Player    = require("src/entities/player")
 local Enemy     = require("src/entities/enemy")
 local Tilemap   = require("src/tilemap")
-local Camera    = require("src/camera")
 local Gameplay  = require("src/gameplay")
 local Display   = require("src.display")
-local Firebar   = require("src.obstacles.firebar")
-local MovingPlatform = require("src.obstacles.moving_platform")
-local Crusher = require("src.obstacles.falling_crusher")
-local CrumblingPlatform = require("src.obstacles.crumbling_platform")
-local Castle = require("src.castle")
+local Hud       = require("src.hud")
+local LevelLoader = require("src.level_loader")
 local StageSelect = require("src.stage_select")
 local Cherry = require("src.entities.cherry")
 local Rock = require("src.entities.rock")
@@ -29,8 +24,6 @@ local Music = require("src.audio.music")
 local Narrator = require("src.narrator")
 local music = Music.new(require("src.audio.config"))
 local runningTests = false
-
-local bump = require("lib/bump")
 
 -- Future modules will be uncommented as we build them:
 -- local SceneManager = require("src/scene_manager")
@@ -175,55 +168,15 @@ local function loadGame(stageIndex, startingLives, keepInventory)
     -- Boot the input system (seeds its internal state tables)
     Input.load()
 
-    -- Load the map via STI
-    map = Tilemap.load(stage.path)
-    hazards = Tilemap.getHazards(map)
-    castle = map.properties.theme == "castle" and Castle.new(map) or nil
-    if castle then
-        for _,pool in ipairs(castle.lava) do hazards[#hazards+1]=pool end
-    end
-
-    -- Create bump world and register all collidable tiles via STI bump plugin
-    world = bump.newWorld(BUMP_CELL)
-    map:bump_init(world)
-    firebars = {}
-    for _, point in ipairs(Tilemap.getFirebarSpawns(map)) do
-        local bar = Firebar.new(point.x, point.y, point.properties, world)
-        firebars[#firebars + 1] = bar
-        hazards[#hazards + 1] = bar
-    end
-    movingPlatforms = {}
-    for _, point in ipairs(Tilemap.getMovingPlatformSpawns(map)) do
-        movingPlatforms[#movingPlatforms + 1] = MovingPlatform.new(point.x, point.y, point.properties, world)
-    end
-    crushers = {}
-    for _, point in ipairs(Tilemap.getCrusherSpawns(map)) do
-        local crusher = Crusher.new(point.x, point.y, point.properties, world)
-        crushers[#crushers + 1] = crusher
-        hazards[#hazards + 1] = crusher
-    end
-    crumblingPlatforms = {}
-    for _, point in ipairs(Tilemap.getCrumblingPlatformSpawns(map)) do
-        crumblingPlatforms[#crumblingPlatforms + 1] = CrumblingPlatform.new(point.x, point.y, point.properties, world)
-    end
-
-    -- Find player spawn from object layer
-    local spawnX, spawnY = Tilemap.getSpawn(map, "player_spawn")
-    if not spawnX then
-        -- Fallback: center of map, near top
-        spawnX, spawnY = map.width * map.tilewidth / 2, map.tileheight * 4
-    end
-
-    -- Create the player using top-left world coordinates for its collision box.
-    player = Player.new(spawnX, spawnY, world)
+    local level = LevelLoader.load(stage, {cellSize=BUMP_CELL, cameraScale=CAMERA_SCALE})
+    map, world = level.map, level.world
+    hazards, castle = level.hazards, level.castle
+    firebars, movingPlatforms = level.firebars, level.movingPlatforms
+    crushers, crumblingPlatforms = level.crushers, level.crumblingPlatforms
+    player, camera = level.player, level.camera
     if carried then
         player.inventory = carried.inventory
     end
-
-    -- Camera with world bounds (Tilemap.getBounds returns minX, minY, maxX, maxY)
-    local _, _, mapW, mapH = Tilemap.getBounds(map)
-    camera = Camera.new(mapW, mapH, CAMERA_SCALE)
-    camera:update(0, player.x + player.width / 2, player.y + player.height / 2)
 
     -- Reset lives, stage, and state
     lives = startingLives or INITIAL_LIVES
@@ -538,8 +491,6 @@ end
 -- ─── LOVE.DRAW ───────────────────────────────────────────────────────────────
 -- Runs every frame after update. Drawing only — no logic here.
 
-local debugFont, livesFont
-
 local function drawGame()
     if gameState == "stage_select" then
         stageSelector:draw()
@@ -580,26 +531,14 @@ local function drawGame()
     end
     love.graphics.pop()
 
-    -- HUD stays fixed on screen; small diagnostics leave the level visible.
-    if not debugFont then
-        debugFont = love.graphics.newFont(12)
-        livesFont = love.graphics.newFont(12)
-        debugFont:setFilter("nearest", "nearest")
-        livesFont:setFilter("nearest", "nearest")
-    end
-    love.graphics.push("all")
-    love.graphics.setColor(1, 1, 1, 1)
-    love.graphics.setFont(debugFont)
-    love.graphics.print("arrows=move Z=run X=jump C=throw Tab=pause R=reload", 10, 10)
-    love.graphics.print(("cam (%.0f, %.0f)"):format(camera.x, camera.y), 10, 26)
-    love.graphics.setFont(livesFont)
-    love.graphics.printf(("stage: %s"):format(stageDefinition().name), 10, 10, Display.WIDTH - 20, "right")
-    love.graphics.printf(("lives: %d"):format(lives), 10, 26, Display.WIDTH - 20, "right")
-    love.graphics.printf(("continues: %d"):format(retriesRemaining), 10, 42, Display.WIDTH - 20, "right")
-    if player.rockPowerTime > 0 then
-        love.graphics.printf(("rocks: %ds"):format(math.ceil(player.rockPowerTime)),10,58,Display.WIDTH-20,"right")
-    end
-    love.graphics.pop()
+    Hud.draw({
+        stageName = stageDefinition().name,
+        lives = lives,
+        continues = retriesRemaining,
+        rockPowerTime = player.rockPowerTime,
+        cameraX = camera.x,
+        cameraY = camera.y,
+    })
 
     if gameState=="playing" and not paused and narrator then narrator:draw() end
 

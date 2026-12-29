@@ -1,0 +1,23 @@
+[DISPATCHER] Tests requested: level_loader
+[RUNNER] Starting test: level_loader
+[TEST] level_loader
+[PASS] captured pre-loader frame 1.1  got table: 0x0236c131bc88
+[PASS] captured pre-loader frame 1.2  got table: 0x02374bc33710
+[PASS] captured pre-loader frame 1.3  got table: 0x02374bd0e8f0
+[PASS] captured pre-loader frame 1.4  got table: 0x02374bb92be8
+[PASS] captured pre-loader frame 2.1  got table: 0x02374bc070e0
+[PASS] captured pre-loader frame practice got table: 0x02374f1aa278
+[FAIL] level construction is an independent module module 'src.level_loader' not found:
+	no field package.preload['src.level_loader']
+	no 'src/level_loader' in LOVE game directories.
+	no file 'src/level_loader' in LOVE paths.
+	no file '.\src\level_loader.lua'
+	no file 'C:\Program Files\LOVE\lua\src\level_loader.lua'
+	no file 'C:\Program Files\LOVE\lua\src\level_loader\init.lua'
+	no file '.\src\level_loader.dll'
+	no file 'C:\Program Files\LOVE\src\level_loader.dll'
+	no file 'C:\Program Files\LOVE\loadall.dll'
+	no file '.\src.dll'
+	no file 'C:\Program Files\LOVE\src.dll'
+	no file 'C:\Program Files\LOVE\loadall.dll'
+[SUMMARY] 6/7 PASS
