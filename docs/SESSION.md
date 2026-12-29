@@ -1,6 +1,18 @@
-# Session handoff — accepted level 2.2
+# Session handoff — accepted level 2.3
 
-## Saved working baseline
+## Current baseline: level 2.3 accepted
+
+The requested calm interlude is implemented: cherries →3 ordinary Owlets →3
+ordinary Dudes →quiet stretch →repeat →exit, one pale opening apology and no
+mutations/hazards/twist. Run **Play Level 2.3 Test.cmd** or select2.3; restart
+for the new code. [Layout and verification](LEVEL_2_3.md). The user tested it,
+likes the result and authorized updating docs and pushing all pending work.
+Fresh **2046/2046 in 38 suites**, stderr empty; report
+Tests Results/level_2_3_accepted_stdout.txt. Existing2.2 map/AI remain unchanged.
+Restore tag: **checkpoint-level-2-3-accepted**. Previous2.2 snapshot8640c25 and
+checkpoint-level-2-2-accepted remain available. Next work: plan castle2.4.
+
+## Previous accepted 2.2 baseline
 
 The user tested level 2.2, likes its current behavior and dialogue, and authorized
 updating the project files and pushing everything to GitHub. Preserve the
@@ -59,7 +71,7 @@ Git history and remote when resuming; no new gameplay changes are part of closeo
 
 ## Next direction
 
-Preserve accepted levels 2.1 and 2.2. Next plan the **normal 2.3 interlude** and
+Preserve accepted levels 2.1, 2.2 and 2.3. Next plan the
 **second-mutation Dude boss for castle 2.4**, with mechanics/art/arena still open.
 No additional refactor is required merely to continue making levels.
 

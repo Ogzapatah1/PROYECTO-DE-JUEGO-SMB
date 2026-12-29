@@ -66,7 +66,7 @@ local function run(args)
                 if r>0.01 or g>0.01 or b>0.01 then nonblack=nonblack+1 end
             end
         end
-        if index <= 3 or index == 5 or index == 6 then c:truthy("available box " .. index .. " has white label", white > 0)
+        if index <= 3 or (index >= 5 and index <= 7) then c:truthy("available box " .. index .. " has white label", white > 0)
         elseif index == 4 then
             c:truthy("castle 1.4 label is red",red>0)
             c:eq("castle label is not white",white,0)
@@ -100,8 +100,10 @@ local function run(args)
     love.keypressed("right")
     love.keypressed("right")
     love.keypressed("down")
+    love.keypressed("right")
     love.keypressed("c")
     c:eq("main loop rejects empty slot", gameValue("gameState"), "stage_select")
+    love.keypressed("left")
     love.keypressed("left")
     love.keypressed("up")
     love.keypressed("c")

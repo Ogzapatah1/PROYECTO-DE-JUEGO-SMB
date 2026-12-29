@@ -1,5 +1,10 @@
 # Project progress — Session 3 closed
 
+**Level 2.3 is user-tested and accepted.** Calm 2560px interlude, two normal
+Owlet/Dude sequences, safe cherries, quiet stretch, one opening apology then
+silence; no mutations or hazards. Fresh2046/2046 in38 suites, stderr empty.
+Restore tag: checkpoint-level-2-3-accepted. Next: plan the2.4 castle boss.
+
 **Level2.2 is now user-tested and accepted.** Saved layout includes multiple
 mutated Owlets and Parasite Dudes, seven-hit Owlets, running warning effects,
 committed charges, recovery stars and four red trembling narrator lines.
@@ -50,8 +55,8 @@ now include Parasite Dude.
 | 1.3 | User layout; no new whole-level acceptance claimed |
 | 1.4 | Accepted castle and Mask Dude baseline |
 | **2.1** | **Finished and accepted**, first mutations, two waves and narrator |
-| 2.2 | Mutated Owlet warning/committed charge/recovery chosen; not implemented |
-| 2.3 | Planned return to normal; not implemented |
+| 2.2 | User-tested and accepted: mutated Owlet, warning effects, charge/recovery and denial dialogue |
+| 2.3 | User-tested and accepted calm return to normal |
 | 2.4 | Planned second-mutation Dude castle boss; not implemented |
 
 ## Next session
@@ -67,7 +72,7 @@ now include Parasite Dude.
   cycle; tune it before full art/animation investment. [Plan](MUTATED_OWLET_PLAN.md).
 - [ ] Structure 2.2 as introduce → develop → harder test/twist → closure.
 - [ ] Develop second-mutation Dude concept and 2.4 boss requirements.
-- [ ] Keep 2.3 normal to sustain uncertainty.
+- [x] Keep 2.3 normal to sustain uncertainty; user accepted the implemented interlude.
 - [ ] Reuse the PixelLab workflow; prefer free-tier tools and verify credits.
 - [ ] Review sizes, colliders, feet, anchors and clearance before integration.
 

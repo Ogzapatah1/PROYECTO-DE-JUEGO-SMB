@@ -2,6 +2,12 @@
 
 A Lua/LÖVE2D platformer for learning game systems and building a playable game.
 
+**Level 2.3 is user-tested and accepted:** a short normal interlude with two Owlet/Dude
+sequences and one quiet opening narrator line. Run `Play Level 2.3 Test.cmd`
+or select2.3 after restarting. [Details](docs/LEVEL_2_3.md). Full2046/2046 checks
+in38 suites passed again at acceptance; accepted2.2 remains unchanged.
+Restore tag: `checkpoint-level-2-3-accepted`.
+
 **Level 2.2 is tested and user-accepted.** Run
 `Play Level 2.2 Test.cmd` or select2.2. Seven HP with a segmented health bar,
 walk/run with orange/red pulses and an exclamation mark during final approach,
@@ -26,7 +32,7 @@ and dialogue rather than a killing blow; exact mechanics are still open.
 **Narrator conversations are ready and user-approved:** teach controls in 1.1,
 build trust through 1.4, then share the shock of mutation in 2.1. Preserve the
 user's revised text/pacing. HUD cleanup is implemented; maps and behavior remain.
-With **2.2 accepted**, next plan **normal 2.3** and a
+With **2.2 and the normal 2.3 interlude accepted**, next plan a
 **second, more mutated Dude Monster as the 2.4 castle's final boss**.
 **2.3 returns to normal**, sustaining uncertainty for player and narrator.
 Future attacks, sizes, HP, layouts and source/narrator details remain open.
@@ -297,15 +303,15 @@ or replace manual playtesting. See [testing](src/selftest/TESTING.md) and
 
 ## Continue next session
 
-1. Preserve accepted levels **1.1–2.2**, narrator wording and current user edits.
+1. Preserve existing levels through **2.3**, accepted narrator wording and user edits.
 2. Keep the accepted HUD/loader modules; refactor further only for a concrete need.
-3. Plan **2.3–2.4**: normal interlude → second-mutation Dude boss.
+3. Plan **2.4**: the second-mutation Dude castle boss, mechanics and arena.
 4. Reuse the accepted [mutated Owlet](docs/MUTATED_OWLET_PLAN.md) when useful.
 5. Develop **second-mutation Dude for castle 2.4**: boss mechanics, art and arena.
 6. Reuse the PixelLab reference/export/integration workflow, preferring free-tier
    options and explicitly reviewing feet, colliders, anchors and clearance.
 
-2.1 and 2.2 are accepted; preserve them. Levels 2.3–2.4 are not implemented.
+2.1–2.3 are accepted; preserve them. Level 2.4 is not implemented.
 Extra life/other power-ups remain backlog with rules/art undecided, alongside
 sound effects, score, optional UI/1.3 tuning and SceneManager when useful.
 [Next-session plan](docs/WORLD_2_AND_STORY.md).

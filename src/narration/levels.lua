@@ -128,6 +128,13 @@ return {
             duration = 3.2,
         },
     },
+    ["2.3"] = {
+        {
+            id="quiet_apology",
+            text="Sorry, I honestly don't know what to say now...",
+            trigger={type="level_start"},delay=0.6,duration=4.5,
+        },
+    },
     ["2.2"] = {
         {
             id="owl_panic", text="NO, NO, NO... This cannot happen again!",

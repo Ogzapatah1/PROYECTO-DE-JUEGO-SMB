@@ -20,7 +20,7 @@ creature recognizable and movement, attacks and collision readable.
 | --- | --- | --- |
 | **2.1** | First mutation reveal: Parasite Dude, two waves and narrator reactions | **Finished and accepted** |
 | **2.2** | Mutated Owlet: **walk → run with warning effects → charge → recovery**; narrator denial | Implemented, user-tested and accepted |
-| **2.3** | **Return things to normal**, leaving player and narrator uncertain | Planned; not implemented |
+| **2.3** | **Return to normal**: cherries, two normal Owlet/Dude sequences, quiet stretch and one opening apology | Implemented, user-tested and accepted |
 | **2.4** | Castle with a **second, more mutated Dude Monster as final boss** | Enemy direction chosen; not implemented |
 
 Do not replace this with uninterrupted escalation. Normal 2.3 is a deliberate
@@ -160,13 +160,13 @@ The panel is dark brown at 62% opacity. Messages/triggers are editable in
 src/narration/levels.lua. Spawn-X filters distinguish the two waves; R reloads
 data. See [narrator guide](NARRATOR.md).
 
-## Next session: normal 2.3 and the 2.4 castle mutation
+## Next session: the 2.4 castle mutation
 
 1. Preserve the accepted **1.1–1.4** trust arc, **2.1** shock and **2.2** denial.
    HUD and level-loader extractions are already accepted and saved.
-2. Preserve finished 2.1 and accepted2.2, including user-edited maps and dialogue.
-3. Plan **normal 2.3**, providing contrast and sustaining uncertainty before
-   the castle mutation. Reuse the accepted Owlet workflow when useful.
+2. Preserve finished2.1 and accepted2.2–2.3, including maps and dialogue.
+3. Keep **normal 2.3** as the accepted calm interlude. No mutation, extra narrator
+   scare or difficult hazard should be added without a new design decision.
 4. Develop **second-mutation Dude for the 2.4 final boss**. Exact size, HP,
    attacks, animations, arena and defeat/exit rules remain open.
 5. Reuse reference → PixelLab → PNG/JSON → frame alignment → focused game test.
@@ -175,7 +175,7 @@ data. See [narrator guide](NARRATOR.md).
 6. Review visible size, colliders, foot baseline, Tiled anchor, camera visibility
    and clearance explicitly for each new enemy.
 
-Stages **1.1–1.4, 2.1 and 2.2** are registered. Extra life/other power-ups remain
+Stages **1.1–1.4 and 2.1–2.3** are registered. Extra life/other power-ups remain
 backlog, with art, activation, cap and retry interactions undecided.
 
 [Handoff](SESSION.md), [Session 3](SESSION_2026-12-29.md),

@@ -1,5 +1,11 @@
 # Test results and render previews
 
+Accepted level2.3 interlude: **2046/2046 across 38 suites**, stderr empty.
+Report: level_2_3_accepted_stdout.txt; preview: level_2_3_opening_preview.png.
+Normal enemies only, two familiar sequences, one opening apology then silence.
+User playtest accepted; restore tag checkpoint-level-2-3-accepted.
+Previous accepted2.2 reports follow.
+
 Accepted level2.2: **1983/1983 across37 suites**, exit0, stderr empty.
 Report: level_2_2_accepted_stdout.txt. User accepted current authored layout,
 Owlet tuning/animations, warning and recovery effects and all four narrator lines.

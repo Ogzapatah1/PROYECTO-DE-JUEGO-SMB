@@ -1,5 +1,11 @@
 # Automated selftests
 
+Latest accepted level2.3 run: **2046/2046 across 38 suites**, exit0, stderr empty.
+Report: `Tests Results/level_2_3_accepted_stdout.txt`. Include `level_2_3` in full
+regression commands; focused `--test=level_2_3 --preview` has60 checks and saves
+the opening preview. Human playtest accepted; checkpoint-level-2-3-accepted.
+Prior accepted baseline follows.
+
 Accepted level2.2 checkpoint: **1983/1983 across37 suites**, exit0, stderr empty.
 Report: `Tests Results/level_2_2_accepted_stdout.txt`. User playtest accepted.
 Checks retain saved200/170/75 enemy tuning and accommodate multiple authored
@@ -77,7 +83,7 @@ Run commands from the game folder. Tests execute through LÖVE, including its gr
 All suites:
 
 ~~~powershell
-& 'C:\Program Files\LOVE\lovec.exe' . --test=owlet_denial,mutated_owlet,level_loader,hud,world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
+& 'C:\Program Files\LOVE\lovec.exe' . --test=level_2_3,owlet_denial,mutated_owlet,level_loader,hud,world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
 ~~~
 
 Selected suites:

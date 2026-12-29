@@ -39,6 +39,7 @@ local STAGES = {
     { name = "1.4", path = "assets/maps/level_1_4.lua", isCastle = true },
     { name = "2.1", path = "assets/maps/level_2_1.lua" },
     { name = "2.2", path = "assets/maps/level_2_2.lua" },
+    { name = "2.3", path = "assets/maps/level_2_3.lua" },
 }
 local CAMERA_SCALE        = 1        -- pixel-art zoom
 local BUMP_CELL          = 32       -- bump world cell size (matches tile size)
@@ -116,7 +117,8 @@ local function spawnEnemies()
     for _, point in ipairs(Tilemap.getEnemySpawns(map)) do
         local enemy = Enemy.new(point.x, point.y, world, point.kind)
         -- Owlets must not walk off their platforms before the encounter is seen.
-        enemy.activated = point.kind ~= "owlet_monster" and not enemy.isBoss
+        enemy.activated = not map.properties.activate_enemies_on_view
+            and point.kind ~= "owlet_monster" and not enemy.isBoss
         enemies[#enemies + 1] = enemy
     end
 end
