@@ -2,21 +2,21 @@
 
 These files preserve the accumulated notes that existed before the December 22, 2026 closeout. **They contain superseded behavior, map layouts, paths and test totals.**
 
-Use [the current README](../../README.md), [current handoff](../SESSION.md), [progress](../PROGRESS.md), and [test guide](../../src/selftest/TESTING.md) for the live project.
+Use [the current README](../../README.md), [current handoff](../01%20Main%20Docs/SESSION%20HANDOFF.md), [progress](../01%20Main%20Docs/PROGRESS.md), and [test guide](../../src/selftest/TESTING.md) for the live project.
 
 - [Previous session notes](SESSION_before_close_2026-12-22.md)
 - [Previous progress/history](PROGRESS_before_close_2026-12-22.md)
 - [Previous testing notes](TESTING_before_close_2026-12-22.md)
 - [Original project vision](project_summary_before_close_2026-12-22.md)
 
-The append-only [decision log](../DECISIONS.md) also preserves the technical rationale for each milestone.
+The append-only [decision log](../01%20Main%20Docs/DECISIONS.md) also preserves the technical rationale for each milestone.
 
 ## Session 3 pre-close snapshots — December 29, 2026
 
 These preserve earlier active documents, including superseded 2.2-onset plans
 and the temporary test-stage status of now-finished 2.1. Use the current
-[handoff](../SESSION.md), [story](../WORLD_2_AND_STORY.md) and
-[Session 3 summary](../SESSION_2026-12-29.md) instead for next-session direction.
+[handoff](../01%20Main%20Docs/SESSION%20HANDOFF.md), [story](../Levels/WORLD_2_AND_STORY.md) and
+[Session 3 summary](../Sessions/SESSION_2026-12-29.md) instead for next-session direction.
 
 - [Session](SESSION_before_close_2026-12-29.md)
 - [Progress](PROGRESS_before_close_2026-12-29.md)

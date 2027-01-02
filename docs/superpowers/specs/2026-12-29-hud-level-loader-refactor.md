@@ -32,6 +32,6 @@ checkpoint-narrator-accepted. Working tree clean at planning. Last full run:
   reveals a regression, fix that same extraction and repeat its verification.
 - Save accepted steps as separate local commits. No automatic further push.
 
-References: [handoff](../../SESSION.md),
-[accepted checkpoint](../../CHECKPOINT_NARRATOR_ACCEPTED.md),
+References: [handoff](../../01%20Main%20Docs/SESSION%20HANDOFF.md),
+[accepted checkpoint](../../Checkpoints/CHECKPOINT_NARRATOR_ACCEPTED.md),
 [test commands](../../../src/selftest/TESTING.md).

@@ -4,11 +4,11 @@
 > power-ups (including extra life). **From 2.2 onward**, harder enemies and
 > less "cute", more "ugly" art make enemies/stages increasingly corrupted
 > and harder as part of the story, after an SMB-clone-like opening. Future
-> bigger monsters/stages require more pixel-art learning. [Agreed plan](../docs/WORLD_2_AND_STORY.md).
+> bigger monsters/stages require more pixel-art learning. [Agreed plan](../Levels/WORLD_2_AND_STORY.md).
 
 Updated at **Session 2 close, December 27, 2026**.
-[README](../README.md), [current handoff](../docs/SESSION.md),
-[story/World 2 plan](../docs/WORLD_2_AND_STORY.md).
+[README](../../README.md), [current handoff](../01%20Main%20Docs/SESSION%20HANDOFF.md),
+[story/World 2 plan](../Levels/WORLD_2_AND_STORY.md).
 
 ## Purpose and story
 
@@ -55,4 +55,4 @@ Last full implementation validation: 1355/1355 in 30 suites before the final
 cherry rule adjustment; latest affected run: 225/225 (powerups 98, retries 127).
 No new tests, gameplay edits or commit/push were made for this documentation
 close. Work remains local/uncommitted. Earlier vision and notes are preserved
-in [the archive](../docs/archive/README.md).
+in [the archive](README.md).

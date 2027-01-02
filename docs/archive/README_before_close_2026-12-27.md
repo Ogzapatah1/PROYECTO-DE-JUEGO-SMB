@@ -7,13 +7,13 @@ A Super Mario Bros-inspired 2D platformer in Lua, built to learn game systems th
 **R to retry** or **Q to quit the run**. Final loss/Q shows large white Game Over
 for 3s, clears inventory and returns to stage select. R during play reloads the
 map without restoring lives/retries or clearing inventory. Latest full checks:
-**1355/1355 in 30 suites**. [Rules and controls](docs/LIVES_AND_RETRIES.md).
+**1355/1355 in 30 suites**. [Rules and controls](../Systems/LIVES_AND_RETRIES.md).
 
 **Castle boss:** Mask Dude now waits near the final staircase in **1.4**. It
 patrols/chases like Dude, attempts safe platform hops every **2s** during chase,
 and needs **five rock hits**. Its health bar shows five segments. Reaching the
 exit still wins without defeating it. Relaunch and choose 1.4; reopen its TMX in
-Tiled before further edits. [Boss guide](docs/MASK_DUDE.md). Latest full validation:
+Tiled before further edits. [Boss guide](../Enemies%20and%20hazards/MASK_DUDE.md). Latest full validation:
 **1209/1209 in 29 suites**. Previous castle objects/terrain and 1.1–1.3 preserved.
 
 **Cherry power-up:** a pickup grants 30s of rock throwing when power is inactive;
@@ -23,16 +23,16 @@ and Tab shows inventory. Stored cherries carry between levels so they can be
 saved for the castle. Straight rocks defeat Dude/Owlet in one hit. Try
 **Play Rock Practice.cmd** or `lovec . --powerup-demo`. Drag the new visual
 `cherry.tx` onto `spawn` in Tiled. Existing stages are untouched. Full validation:
-**1126/1126 in 28 suites**. See [the cherry guide](docs/CHERRY_POWERUP.md).
+**1126/1126 in 28 suites**. See [the cherry guide](../Systems/CHERRY_POWERUP.md).
 
 **Session 2, December 27:** new enemy/hazard placements now default to **image
 templates** in `assets/editor/visual_templates/`, exposed first in the Tiled
 project. Open `assets/maps/visual_objects_preview.tmx` to review the workflow.
 Levels 1.1–1.4 and their old templates are unchanged; migration awaits user review.
-See [visual placement instructions](docs/VISUAL_OBJECTS.md). Latest focused
+See [visual placement instructions](../Enemies%20and%20hazards/VISUAL_OBJECTS.md). Latest focused
 verification: **503/503 across 11 suites** (73 new visual-object checks).
 
-**Session closed December 23, 2026:** The user is happy with **castle level 1.4**, alongside 1.1 and 1.2. The next priority is **more complex enemies**, starting with learning animation in **Pixelorama and PixelLab**. See [the learning plan](docs/ANIMATION_LEARNING_PLAN.md) and [closing summary](docs/SESSION_2026-12-23.md). The four-column selector, red castle labels, three music tracks and Tab pause/resume are implemented. Last recorded full validation: **978/978 across 26 suites**, before later user map edits.
+**Session closed December 23, 2026:** The user is happy with **castle level 1.4**, alongside 1.1 and 1.2. The next priority is **more complex enemies**, starting with learning animation in **Pixelorama and PixelLab**. See [the learning plan](../Art/ANIMATION_LEARNING_PLAN.md) and [closing summary](../Sessions/SESSION_2026-12-23.md). The four-column selector, red castle labels, three music tracks and Tab pause/resume are implemented. Last recorded full validation: **978/978 across 26 suites**, before later user map edits.
 
 ## Run the game
 
@@ -116,10 +116,10 @@ All maps have a player start and the `ground`, `obstacles`, `spawn` and `hazards
 
 ## Edit any stage in Tiled
 
-Start with [the complete Tiled guide](docs/TILED_GUIDE.md) for step-by-step editing,
+Start with [the complete Tiled guide](../Levels/TILED_GUIDE.md) for step-by-step editing,
 level length, every asset, saving/exporting and troubleshooting.
 
-Open [Platformer SMB.tiled-project](<Platformer SMB.tiled-project>). The Project panel exposes maps, sprite files, reusable tilesets and templates.
+Open [Platformer SMB.tiled-project](../../Platformer%20SMB.tiled-project). The Project panel exposes maps, sprite files, reusable tilesets and templates.
 
 | Asset | Select / place | Layer | Anchor |
 | --- | --- | --- | --- |
@@ -136,7 +136,7 @@ Templates supply names expected by the game and image previews for new placement
 The game creates animated entities/procedural hazards at those positions and removes
 the editor pictures before rendering. Old Point templates remain supported in existing
 levels. Keep terrain solid with `collidable = true`; other layers use their runtime
-rules. See [visual placement](docs/VISUAL_OBJECTS.md) for image/legacy anchor differences.
+rules. See [visual placement](../Enemies%20and%20hazards/VISUAL_OBJECTS.md) for image/legacy anchor differences.
 
 Select a placed instance to adjust its settings:
 
@@ -165,7 +165,7 @@ This STI version rejects external tilesets in the **runtime Lua export**. Editab
 
 Use **Map → Resize Map**, increase Width, and anchor existing content to the left. Extend the ground and encounters into the added area. Camera bounds and the finish condition use the loaded map width.
 
-For a new stage, open [stage_template.tmx](assets/maps/stage_template.tmx), then **Save As** a new file in `assets/maps`. It includes the shared tilesets and four editing layers. Export the matching Lua file and add the new name/path to `STAGES` in [main.lua](main.lua). Behaviors already work across registered stages.
+For a new stage, open [stage_template.tmx](../../assets/maps/stage_template.tmx), then **Save As** a new file in `assets/maps`. It includes the shared tilesets and four editing layers. Export the matching Lua file and add the new name/path to `STAGES` in [main.lua](../../main.lua). Behaviors already work across registered stages.
 
 ## Theme music
 
@@ -174,8 +174,8 @@ castle 1.4 and future `.4`/explicitly marked castle stages use **Castle Theme Lo
 All three files are in `assets/sounds/music/`. Returning with **S** restores selector
 music. Reload/respawn keeps the current track; Continue switches if the stage type
 changes. Change paths, volume (default 0.5) or enabled state
-in [src/audio/config.lua](src/audio/config.lua). Missing/unreadable audio leaves
-the game playable. Relaunch after code/config changes. See [the audio guide](docs/AUDIO.md).
+in [src/audio/config.lua](../../src/audio/config.lua). Missing/unreadable audio leaves
+the game playable. Relaunch after code/config changes. See [the audio guide](../Systems/AUDIO.md).
 
 ## Code and assets
 
@@ -228,42 +228,42 @@ Run all **26 suites** from the game folder:
 This is the last recorded full implementation run, before subsequent user edits
 to 1.4. No fresh game tests were run for the documentation closeout. The user's
 acceptance of 1.4 and automated verification are recorded separately in
-[the closing summary](docs/SESSION_2026-12-23.md).
+[the closing summary](../Sessions/SESSION_2026-12-23.md).
 
 Reports are written to `Tests Results/selftest_<suite>.txt` under the running project. Automated checks include all four stages, templates/exports, life transitions, forgiving spike bounds, Owlet activation, logical display scaling, fire-bar sweeps and platform carrying. They do not establish full code coverage or replace manual level playtesting.
 
-See [test documentation](src/selftest/TESTING.md) and [results folder](<Tests Results/README.md>).
+See [test documentation](../../src/selftest/TESTING.md) and [results folder](../../Tests%20Results/README.md).
 
 ## Continue next session
 
-1. Follow [the animation learning plan](docs/ANIMATION_LEARNING_PLAN.md): start with a small Pixelorama exercise, then explore PixelLab assistance and frame consistency.
+1. Follow [the animation learning plan](../Art/ANIMATION_LEARNING_PLAN.md): start with a small Pixelorama exercise, then explore PixelLab assistance and frame consistency.
 2. Export a transparent horizontal animation strip compatible with the game.
 3. Choose one more complex enemy, define its behavior/readable cues and required animation states, then plan implementation and a Tiled test encounter.
 
 Keep 1.1, 1.2 and the accepted **1.4** as satisfactory baselines. Level 1.3 tuning, sound effects, score/collectibles, a finished HUD and SceneManager remain background backlog items.
 
-Pendulum spike ball and lava jet remain unselected concepts. See [the new hazard guide](docs/CRUSHERS_AND_CRUMBLING.md) for exact placement, behavior and settings.
+Pendulum spike ball and lava jet remain unselected concepts. See [the new hazard guide](../Enemies%20and%20hazards/CRUSHERS_AND_CRUMBLING.md) for exact placement, behavior and settings.
 
 ## Documentation
 
 | Document | Purpose |
 | --- | --- |
-| [Session handoff](docs/SESSION.md) | Current state and next session's entry point |
-| [December 23 summary](docs/SESSION_2026-12-23.md) | Completed work, accepted 1.4, validation limits and session close |
-| [Animation learning plan](docs/ANIMATION_LEARNING_PLAN.md) | Pixelorama/PixelLab learning before more complex enemies |
-| [Stage selector](docs/STAGE_SELECT.md) | Startup navigation, available levels and direct launch |
-| [Castle stages](docs/CASTLE_LEVELS.md) | Four-column selector, red fourth stages, level 1.4, brickwork and lava |
-| [December 22 summary](docs/SESSION_2026-12-22.md) | Completed work, fixes and validation |
-| [Progress](docs/PROGRESS.md) | Completed milestones and remaining roadmap |
-| [Decisions](docs/DECISIONS.md) | Architectural history, decisions #001–#024 |
-| [Tiled asset library](docs/TILED_ASSET_LIBRARY.md) | Shared assets, layers, templates and new stages |
-| [Complete Tiled guide](docs/TILED_GUIDE.md) | All editing instructions, level length, object settings, saving/exporting and troubleshooting |
-| [Enemies](docs/ENEMIES.md) | Dude/Owlet placement and activation |
-| [Spikes](docs/SPIKES.md) | Artwork versus damage bounds |
-| [Fire bars](docs/FIREBARS.md) | Procedural obstacle and per-instance settings |
-| [Moving platforms](docs/MOVING_PLATFORMS.md) | Travel, one-way landing and carrying |
-| [Concepts](docs/CONCEPTS.md) | Learning notes using this game's examples |
-| [Lua/LÖVE reference](docs/LUA_LOVE_REFERENCE.md) | Syntax, APIs and project patterns |
-| [Workflow](docs/WORKFLOW.md) | Session and documentation routine |
+| [Session handoff](../01%20Main%20Docs/SESSION%20HANDOFF.md) | Current state and next session's entry point |
+| [December 23 summary](../Sessions/SESSION_2026-12-23.md) | Completed work, accepted 1.4, validation limits and session close |
+| [Animation learning plan](../Art/ANIMATION_LEARNING_PLAN.md) | Pixelorama/PixelLab learning before more complex enemies |
+| [Stage selector](../Systems/STAGE_SELECT.md) | Startup navigation, available levels and direct launch |
+| [Castle stages](../Levels/CASTLE_LEVELS.md) | Four-column selector, red fourth stages, level 1.4, brickwork and lava |
+| [December 22 summary](../Sessions/SESSION_2026-12-22.md) | Completed work, fixes and validation |
+| [Progress](../01%20Main%20Docs/PROGRESS.md) | Completed milestones and remaining roadmap |
+| [Decisions](../01%20Main%20Docs/DECISIONS.md) | Architectural history, decisions #001–#024 |
+| [Tiled asset library](../Levels/TILED_ASSET_LIBRARY.md) | Shared assets, layers, templates and new stages |
+| [Complete Tiled guide](../Levels/TILED_GUIDE.md) | All editing instructions, level length, object settings, saving/exporting and troubleshooting |
+| [Enemies](../Enemies%20and%20hazards/ENEMIES.md) | Dude/Owlet placement and activation |
+| [Spikes](../Levels/SPIKES.md) | Artwork versus damage bounds |
+| [Fire bars](../Levels/FIREBARS.md) | Procedural obstacle and per-instance settings |
+| [Moving platforms](../Levels/MOVING_PLATFORMS.md) | Travel, one-way landing and carrying |
+| [Concepts](../01%20Main%20Docs/CONCEPTS.md) | Learning notes using this game's examples |
+| [Lua/LÖVE reference](../01%20Main%20Docs/LUA_LOVE_REFERENCE.md) | Syntax, APIs and project patterns |
+| [Workflow](../01%20Main%20Docs/WORKFLOW.md) | Session and documentation routine |
 
 Work from this session is local and uncommitted; no GitHub synchronization is claimed by this closeout.

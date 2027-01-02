@@ -3,6 +3,7 @@ local StageSelect = {}
 StageSelect.__index = StageSelect
 StageSelect.COLUMNS = 4
 StageSelect.ROWS = 3
+StageSelect.STORY_SLOT = 12
 
 function StageSelect.boxPosition(index)
     return 36+((index-1)%StageSelect.COLUMNS)*120,
@@ -15,6 +16,7 @@ end
 
 -- Small bitmap lettering keeps title, labels and controls pixel-aligned.
 local FONT = {
+    Y={17,17,10,4,4,4,4},
     A={14,17,17,31,17,17,17}, C={14,17,16,16,16,17,14},
     E={31,16,16,30,16,16,31}, G={14,17,16,23,17,17,14},
     L={16,16,16,16,16,16,31}, M={17,27,21,21,17,17,17},
@@ -57,6 +59,8 @@ function StageSelect.new(stages)
 end
 
 function StageSelect:keypressed(key)
+    if self.selected==StageSelect.STORY_SLOT and not self.stages[self.selected]
+        and (key=="z" or key=="x" or key=="c") then return "story" end
     local col, row = (self.selected-1)%StageSelect.COLUMNS, math.floor((self.selected-1)/StageSelect.COLUMNS)
     if key == "left" then col = math.max(0, col-1)
     elseif key == "right" then col = math.min(StageSelect.COLUMNS-1, col+1)
@@ -133,6 +137,10 @@ function StageSelect:draw()
             if StageSelect.isCastle(self.stages[index]) then g.setColor(1,0.25,0.20)
             else g.setColor(1,1,1) end
             text(label,x+(80-(#label*6-1)*3)/2,y+19,3)
+        end
+        if index==StageSelect.STORY_SLOT and not self.stages[index] then
+            g.setColor(1,0.82,0.43)
+            text("STORY",x+11,y+23,2)
         end
         if index == self.selected then
             g.setColor(1,0.88,0.30)

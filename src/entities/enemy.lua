@@ -141,9 +141,15 @@ function Enemy:defeat()
 end
 
 function Enemy:takeHit()
-    if self.dead then return false end
+    if self.dead or self.escaping then return false end
     if self.behavior.canTakeHit and not self.behavior.canTakeHit(self) then return false end
     self.health = math.max(0,self.health-1)
+    if self.escapeHealth and self.health<=self.escapeHealth then
+        self.escaping=true
+        self.vx,self.vy=0,0
+        if self.world and self.world:hasItem(self) then self.world:remove(self) end
+        return true
+    end
     if self.health == 0 then self:defeat()
     elseif self.isBoss then
         self.hitTime=0.28
@@ -169,6 +175,7 @@ function Enemy:hasGroundAhead(direction, distance)
 end
 
 function Enemy:update(dt, playerX)
+    if self.escaping then return end
     -- Small physics steps make edge checks reliable even on a slow frame.
     if self.isBoss and dt > 1/120+0.000001 then
         local remaining=dt
@@ -283,6 +290,7 @@ end
 
 function Enemy:draw()
     love.graphics.push("all")
+    if self.escaping then love.graphics.setColor(1,1,1,self.escapeAlpha or 1) end
     if self.isBoss and self.dead then love.graphics.setColor(1,1,1,math.min(1,self.deathRemaining/0.3)) end
     if (self.kind == "parasite_dude" or self.kind=="mutated_owlet") and not self.dead and self.hitTime > 0 then
         love.graphics.setColor(1,0.45,0.55)
@@ -292,7 +300,7 @@ function Enemy:draw()
     if spriteShader then love.graphics.setShader(spriteShader) end
     self.anim:draw(self.x + self.width / 2, self.y + self.height / 2 + self.drawOffsetY)
     if spriteShader then love.graphics.setShader(previousShader) end
-    if self.isBoss and not self.dead then
+    if self.isBoss and not self.dead and not self.escaping then
         local g=love.graphics
         local segmentWidth, gap=6,2
         local totalWidth=segmentWidth*self.maxHealth+(self.maxHealth-1)*gap

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="64" height="11" tilewidth="32" tileheight="32" infinite="0" nextlayerid="3" nextobjectid="23" backgroundcolor="#3a3a6e">
+<editorsettings><export target="level_3_1.lua" format="lua"/></editorsettings>
+<properties><property name="activate_enemies_on_view" type="bool" value="true"/></properties>
+<tileset firstgid="1" source="../editor/tilesets/cave.tsx"/>
+<tileset firstgid="61" source="../editor/tilesets/preview_player_spawn.tsx"/>
+<tileset firstgid="62" source="../editor/tilesets/cherry.tsx"/>
+<tileset firstgid="79" source="../editor/tilesets/preview_dude_monster.tsx"/>
+<tileset firstgid="80" source="../editor/tilesets/preview_owlet_monster.tsx"/>
+<layer id="1" name="ground" width="64" height="11">
+<properties><property name="collidable" type="bool" value="true"/></properties>
+<data encoding="csv">0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12</data></layer>
+<objectgroup id="2" name="spawn" draworder="index">
+<object id="1" template="../editor/visual_templates/player_spawn.tx" x="64" y="288"/>
+<object id="2" template="../editor/visual_templates/cherry.tx" x="128" y="288"/>
+<object id="3" template="../editor/visual_templates/cherry.tx" x="224" y="288"/>
+<object id="4" template="../editor/visual_templates/cherry.tx" x="1184" y="288"/>
+<object id="5" template="../editor/visual_templates/cherry.tx" x="384" y="192"/>
+<object id="6" template="../editor/visual_templates/cherry.tx" x="480" y="192"/>
+<object id="7" template="../editor/visual_templates/cherry.tx" x="576" y="192"/>
+<object id="8" template="../editor/visual_templates/cherry.tx" x="672" y="192"/>
+<object id="9" template="../editor/visual_templates/cherry.tx" x="768" y="192"/>
+<object id="10" template="../editor/visual_templates/cherry.tx" x="864" y="192"/>
+<object id="11" template="../editor/visual_templates/cherry.tx" x="960" y="192"/>
+<object id="12" template="../editor/visual_templates/cherry.tx" x="1152" y="192"/>
+<object id="13" template="../editor/visual_templates/cherry.tx" x="1248" y="192"/>
+<object id="14" template="../editor/visual_templates/cherry.tx" x="1344" y="192"/>
+<object id="15" template="../editor/visual_templates/cherry.tx" x="1536" y="192"/>
+<object id="16" template="../editor/visual_templates/dude_monster.tx" x="1056" y="192"/>
+<object id="17" template="../editor/visual_templates/dude_monster.tx" x="608" y="288"/>
+<object id="18" template="../editor/visual_templates/owlet_monster.tx" x="800" y="288"/>
+<object id="19" template="../editor/visual_templates/dude_monster.tx" x="992" y="288"/>
+<object id="20" template="../editor/visual_templates/dude_monster.tx" x="1248" y="288"/>
+<object id="21" template="../editor/visual_templates/owlet_monster.tx" x="1440" y="288"/>
+<object id="22" template="../editor/visual_templates/dude_monster.tx" x="1632" y="288"/>
+</objectgroup></map>

@@ -105,6 +105,15 @@ end
 --   4. move via bump   → position changes with collision resolution
 --   5. pick animation  → choose the state that matches what happened
 
+function Player:setCompanion(companion)
+    local feet=self.y+self.height
+    local center=self.x+self.width/2
+    self.companion=companion
+    self.width,self.height=companion and 40 or 32,companion and 64 or 32
+    self.x,self.y=center-self.width/2,feet-self.height
+    if self.world then self.world:update(self,self.x,self.y,self.width,self.height) end
+end
+
 function Player:update(dt)
     self.rockPowerTime = math.max(0, self.rockPowerTime - dt)
     self.throwCooldown = math.max(0, self.throwCooldown - dt)
@@ -119,7 +128,7 @@ function Player:update(dt)
 
     -- 2. Jump — only from the ground. isPressed = the single tap frame.
     if Input.isPressed("jump") and self.grounded then
-        self.vy = JUMP_SPEED
+        self.vy = JUMP_SPEED * (self.companion and self.companion.jumpVelocityScale or 1)
         self.grounded = false
     end
 
@@ -172,7 +181,8 @@ function Player:update(dt)
         if not self.rockReleased and self.throwElapsed >= 0.16 then
             self.rockReleased = true
             if self.rockPowerTime > 0 then
-                shot = {x=self.x+(self.throwDirection==1 and 24 or -8),y=self.y+10,
+                shot = {x=self.x+(self.throwDirection==1 and 24 or -8),
+                    y=self.y+(self.companion and 26 or 10),
                     direction=self.throwDirection}
             end
         end
@@ -192,6 +202,10 @@ function Player:update(dt)
         self.anim:setState("idle")
     end
 
+    if self.companion then
+        self.companion:update(dt,self)
+        if not self.throwElapsed then self.anim:setState("idle") end
+    end
     self.anim:update(dt)
     return shot
 end
@@ -238,7 +252,8 @@ end
 -- Top-left is self.x, self.y; draw at center of collision box.
 
 function Player:draw()
-    self.anim:draw(self.x + self.width / 2, self.y + self.height / 2)
+    if self.companion then self.companion:draw(self) end
+    self.anim:draw(self.x + self.width / 2, self.y + (self.companion and 16 or self.height / 2))
 end
 
 

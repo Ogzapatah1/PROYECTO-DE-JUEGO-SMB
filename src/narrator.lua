@@ -12,7 +12,7 @@ function Narrator.new(entries)
         assert(type(definition.text)=="string" and definition.trigger, "Narrator needs text and trigger")
         local kind = definition.trigger.type
         assert(kind=="level_start" or kind=="enemy_visible" or kind=="enemy_state" or kind=="player_x"
-            or kind=="region" or kind=="time", "Unknown narrator trigger: "..tostring(kind))
+            or kind=="region" or kind=="time" or kind=="encounter_state", "Unknown narrator trigger: "..tostring(kind))
         assert((definition.delay or 0)>=0 and (definition.duration or 4)>0,
             "Narrator delay/duration must be nonnegative/positive")
         ids[definition.id] = true
@@ -33,6 +33,9 @@ local function overlaps(a, b)
 end
 
 function Narrator:matches(trigger, context)
+    if trigger.type=="encounter_state" then
+        return context.encounter and context.encounter.state==trigger.state
+    end
     if trigger.type=="level_start" then return true end
     if trigger.type=="time" then return self.elapsed >= trigger.seconds end
     if trigger.type=="player_x" then return context.player.x >= trigger.x end

@@ -1,5 +1,30 @@
 # Automated selftests
 
+Latest companion and route run passed **2,365/2,365 in 43 suites**.
+companion passed 24 checks and narrative_slice passed 90.
+Report in Tests Results/companion_full_stdout.txt.
+Earlier story and castle results follow.
+
+Latest story-to-platformer run passed **2,329/2,329 in 42 suites**.
+The narrative_slice suite has 78 checks for actual story outcomes and 3.1 carry.
+Run --test=narrative_slice --preview to capture level_3_1_opening.png.
+Full report in Tests Results/narrative_slice_full_stdout.txt.
+Earlier castle and VN results follow.
+
+Latest castle escape test · **2,250/2,250 checks in 41 suites**.
+Run --test=castle_escape --preview for the 58 focused checks and arena/escape
+captures. The complete report is Tests Results/castle_escape_full_stdout.txt.
+The new fight is ready for user playtest. Earlier VN results follow.
+
+The Milestone 1 prototype adds `narrative_session` and `narrative_mode`.
+Use `--test=narrative_session,narrative_mode,stage_select --preview` for the
+branching story, keyboard transitions, frozen gameplay and rendered captures.
+December 31, 2026 · **2,170/2,170 checks passed across 40 suites**, exit 0,
+empty stderr. The user approved the passage and chamber illustrations.
+The user accepted the story branches and return to gameplay. The new typing effect awaits user review.
+
+## Earlier platformer results
+
 Latest accepted level2.3 run: **2046/2046 across 38 suites**, exit0, stderr empty.
 Report: `Tests Results/level_2_3_accepted_stdout.txt`. Include `level_2_3` in full
 regression commands; focused `--test=level_2_3 --preview` has60 checks and saves
@@ -54,7 +79,7 @@ checks; use `--test=mutated_owlet --preview` for the recovery scene PNG.
 The levels and stage-select tests now include2.2 as the sixth available stage.
 Earlier verification below is historical.
 
-The project now has **35 suites**, including HUD and level-loader extraction
+The earlier refactor run had **35 suites**, including HUD and level-loader extraction
 tests. Latest full run: **1812/1812**, stderr empty, in
 `Tests Results/level_loader_full_stdout.txt`. Six stage/practice renders match
 the pre-loader baseline. User accepted both extractions, including Tiled edits
@@ -67,14 +92,14 @@ Prior to extraction there were 33 suites, including `parasite_dude`, `narrator` 
 including 78 World 1 checks; stderr empty. Report:
 `Tests Results/narrator_accepted_full_stdout.txt`. Optional dialogue removals
 explain the change from the first 1565 run; earlier results are historical.
-See [Parasite Dude](../../docs/PARASITE_DUDE.md) and
-[narrator](../../docs/NARRATOR.md) for focused commands and preview options.
+See [Parasite Dude](../../docs/Enemies%20and%20hazards/PARASITE_DUDE.md) and
+[narrator](../../docs/Systems/NARRATOR.md) for focused commands and preview options.
 
 At Session 2 close: last full run **1355/1355 in 30 suites**, before the final
 cherry pickup refinement. Latest affected checks after it: **225/225** in
 powerups (98) and retries (127). No new full/game run was performed for this
 documentation closeout. The user accepts the 1.4 boss and cherry/lives/continues
-behavior separately from this test evidence. [Closing summary](../../docs/SESSION_2026-12-27.md).
+behavior separately from this test evidence. [Closing summary](../../docs/Sessions/SESSION_2026-12-27.md).
 
 Run commands from the game folder. Tests execute through LÖVE, including its graphics context.
 
@@ -83,7 +108,7 @@ Run commands from the game folder. Tests execute through LÖVE, including its gr
 All suites:
 
 ~~~powershell
-& 'C:\Program Files\LOVE\lovec.exe' . --test=level_2_3,owlet_denial,mutated_owlet,level_loader,hud,world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
+& 'C:\Program Files\LOVE\lovec.exe' . --test=companion,narrative_slice,castle_escape,narrative_session,narrative_mode,level_2_3,owlet_denial,mutated_owlet,level_loader,hud,world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
 ~~~
 
 Selected suites:
@@ -103,7 +128,7 @@ Direct gameplay launch (bypasses the selector):
 
 ## Suite inventory
 
-All 35 suites are listed in the complete command above. Report counts vary with
+All 43 suites are listed in the complete command above. Report counts vary with
 map edits and feature changes; do not add separately dated reports into a claimed
 fresh full run. At close the latest affected counts are powerups **98** and retries
 **127**. Mask Dude has **81** checks including five-hit damage and rendered bars.
@@ -187,5 +212,5 @@ Run `lovec . --test=visual_objects` for 73 checks against the actual Tiled-expor
 review map. Focused compatibility validation: 503/503 across visual_objects,
 tilemap, asset_library, enemy, owlet, firebar, moving_platform, crusher,
 crumbling_platform, platform_entry and levels. This is not a new full-suite run.
-See [visual placement guide](../../docs/VISUAL_OBJECTS.md). Existing point placements were not migrated; original template files are preserved.
+See [visual placement guide](../../docs/Enemies%20and%20hazards/VISUAL_OBJECTS.md). Existing point placements were not migrated; original template files are preserved.
 The later approved castle addition placed one new visual Mask Dude without replacing existing objects.

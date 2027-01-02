@@ -31,7 +31,7 @@ Comparte este archivo al inicio de cada sesión junto con DECISIONS.md.
 - Un ejemplo en el nivel 1.1: imagen en `(384, 256)` y zona dañina en `(384, 272)`. `.tmx` y `.lua` incluyen el mismo ejemplo.
 - Contacto resta una sola vida y usa los mismos temporizadores, respawn y game over de los enemigos. La meta mantiene prioridad. No son bloques sólidos.
 - Pruebas: **315/315 PASS en 11 suites**, incluidas 38 comprobaciones de pinchos. Reportes corregidos para guardarse en `Tests Results/` del proyecto actual, sin depender de la antigua ruta del usuario Admin.
-- Próximo paso: probar el encuentro manualmente y colocar más pinchos en Tiled. Instrucciones completas en `docs/SPIKES.md`. Los estados y cifras de septiembre que siguen son históricos.
+- Próximo paso: probar el encuentro manualmente y colocar más pinchos en Tiled. Instrucciones completas en `docs/Levels/SPIKES.md`. Los estados y cifras de septiembre que siguen son históricos.
 
 ---
 

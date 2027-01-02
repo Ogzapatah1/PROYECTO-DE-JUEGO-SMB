@@ -1,6 +1,14 @@
 -- Edit dialogue here. R reloads this file together with the current stage.
 -- Coordinates in triggers are WORLD pixels; see docs/NARRATOR.md for examples.
 return {
+    ["2.4"] = {
+        {
+            id="follow_escaped_mask",
+            text="He escaped, follow him to finish him!",
+            trigger={type="encounter_state",state="escaped"},
+            duration=5,
+        },
+    },
     ["1.1"] = {
         {
             id = "welcome_and_move",

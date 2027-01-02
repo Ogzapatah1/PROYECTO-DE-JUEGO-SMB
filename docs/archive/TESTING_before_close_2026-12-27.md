@@ -5,12 +5,12 @@ has 127 checks, including the full nine-death run, shared retry allowance,
 preserved inventory, R map reload, R/Q choice, held keys, white Game Over render
 and delayed return to selector. `lovec . --test=retries --preview` captures both
 screens. Old auto-refill assumptions in hazard/level tests now use explicit R.
-See [run rules](../../docs/LIVES_AND_RETRIES.md).
+See [run rules](../Systems/LIVES_AND_RETRIES.md).
 
 **Latest full run:** **1209/1209 across 29 suites**, exit 0, including 64 Mask Dude
 checks. `lovec . --test=mask_dude --preview` checks three-hit damage, jumps around
 3s, cliffs/low ceilings/tiny platforms, actual castle placement, reset/pause and
-exit completion with boss alive. See [boss guide](../../docs/MASK_DUDE.md).
+exit completion with boss alive. See [boss guide](../Enemies%20and%20hazards/MASK_DUDE.md).
 
 **Latest full run, Session 2, December 27:** **1126/1126 across 28 suites**, exit 0.
 Includes the new 74-check `powerups` suite, visual objects and 2.5× display.
@@ -18,7 +18,7 @@ Includes the new 74-check `powerups` suite, visual objects and 2.5× display.
 normal-gameplay/paused A activation, C throws, terrain/enemy hits, expiration,
 death/reset, real practice-map export and inventory rendering. Three stale
 castle assertions now check feature presence instead of editable encounter counts.
-See [CHERRY_POWERUP.md](../../docs/CHERRY_POWERUP.md). Older totals below describe
+See [CHERRY_POWERUP.md](../Systems/CHERRY_POWERUP.md). Older totals below describe
 their original milestones.
 
 Latest run, **December 23, 2026**: **978/978 checks passed across 26 suites**, exit code 0. Includes the 3-second exit delay, startup selector and returning to it after either level is completed (110 level-flow checks).
@@ -26,7 +26,7 @@ Latest run, **December 23, 2026**: **978/978 checks passed across 26 suites**, e
 Closeout note: this is the last recorded complete implementation run. The user
 saved further 1.4 map edits afterward; no fresh game tests were run for the
 documentation-only closeout. Review live-map assumptions when designs change.
-See [the dated closing summary](../../docs/SESSION_2026-12-23.md).
+See [the dated closing summary](../Sessions/SESSION_2026-12-23.md).
 
 Run commands from the game folder. Tests execute through LÖVE, including its graphics context.
 
@@ -97,7 +97,7 @@ The gameplay unit test supplies sample timer values to reusable rules. Actual ga
 
 ## Tiled export fixture
 
-The editable fixture is [asset_library.tmx](fixtures/asset_library.tmx), with external tilesets and reusable Point templates. Regenerate the committed Lua-format fixture with Tiled using **Embed tilesets** and **Detach templates**. From the game folder, CLI arguments are:
+The editable fixture is [asset_library.tmx](../../src/selftest/fixtures/asset_library.tmx), with external tilesets and reusable Point templates. Regenerate the committed Lua-format fixture with Tiled using **Embed tilesets** and **Detach templates**. From the game folder, CLI arguments are:
 
 ~~~text
 --embed-tilesets --detach-templates --export-map lua src/selftest/fixtures/asset_library.tmx src/selftest/fixtures/asset_library.lua
@@ -121,13 +121,13 @@ Add `test_<name>.lua` exposing `run(args)`, use `Runner.checks(name)`, and retur
 
 Use real bump worlds for collision changes, the real game loop for life/level behavior, and actual Tiled exports for template compatibility. Reproduce bugs before changing implementation, then verify the regression and affected suites. Restore temporary input/game state so suites can run together.
 
-Automated checks do not measure full code coverage or replace complete manual playthroughs. Historical testing notes are preserved in [the documentation archive](../../docs/archive/README.md).
+Automated checks do not measure full code coverage or replace complete manual playthroughs. Historical testing notes are preserved in [the documentation archive](README.md).
 # Visual object placement (Session 2, December 27)
 
 Run `lovec . --test=visual_objects` for 73 checks against the actual Tiled-exported
 review map. Focused compatibility validation: 503/503 across visual_objects,
 tilemap, asset_library, enemy, owlet, firebar, moving_platform, crusher,
 crumbling_platform, platform_entry and levels. This is not a new full-suite run.
-See [visual placement guide](../../docs/VISUAL_OBJECTS.md). Existing levels were
+See [visual placement guide](../Enemies%20and%20hazards/VISUAL_OBJECTS.md). Existing levels were
 not migrated; original template files are preserved.
 

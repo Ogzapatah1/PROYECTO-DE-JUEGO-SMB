@@ -6,7 +6,7 @@ The user modified and **accepted level 2.1 and the mutant animations**. Preserve
 that saved layout. A narrator now greets the player at level start and reacts
 in bold red 0.8s after the first mutant enters view, with a brief text-only
 shake. Dialogue and triggers are editable in `src/narration/levels.lua` and
-reload with R. See [the narrator guide](NARRATOR.md). Narrator playtest feedback
+reload with R. See [the narrator guide](../Systems/NARRATOR.md). Narrator playtest feedback
 is pending; the earlier 2.1/animation acceptance remains established.
 
 PixelLab parasite artwork has been imported. The user explicitly requested a
@@ -14,7 +14,7 @@ PixelLab parasite artwork has been imported. The user explicitly requested a
 That test is now implemented: select 2.1 or launch `--level=2.1`.
 Parasite Dude walks/chases without jumps, takes five rocks, shows five HP
 segments and fades away after defeat. Existing World 1 maps were preserved.
-See [the test-stage guide](PARASITE_DUDE.md) for asset sizes, behavior, editing
+See [the test-stage guide](../Enemies%20and%20hazards/PARASITE_DUDE.md) for asset sizes, behavior, editing
 and verification. The initial 2.1/animation playtest was accepted; narrator
 feedback is pending.
 The test does not change the story plan's corruption onset at 2.2.
@@ -29,7 +29,7 @@ the earlier statement that no 2.x stage exists is superseded by this test.
 > power-ups (including extra life). **From 2.2 onward**, harder enemies and
 > less "cute", more "ugly" art make enemies/stages increasingly corrupted
 > and harder as part of the story, after an SMB-clone-like opening. Future
-> bigger monsters/stages require more pixel-art learning. [Agreed plan](WORLD_2_AND_STORY.md).
+> bigger monsters/stages require more pixel-art learning. [Agreed plan](../Levels/WORLD_2_AND_STORY.md).
 
 ## User acceptance and next objective
 
@@ -42,7 +42,7 @@ including extra life.** Starting **2.2 onward**, introduce harder enemies and
 less "cute", more "ugly" art: enemies and stages become increasingly corrupted
 and harder. This is part of the story: the game opens like an SMB-inspired clone,
 then changes. The user will eventually need to learn more pixel art for the
-bigger monsters and stages. Read [WORLD_2_AND_STORY.md](WORLD_2_AND_STORY.md).
+bigger monsters and stages. Read [WORLD_2_AND_STORY.md](../Levels/WORLD_2_AND_STORY.md).
 
 ## Current playable baseline
 
@@ -80,7 +80,7 @@ bigger monsters and stages. Read [WORLD_2_AND_STORY.md](WORLD_2_AND_STORY.md).
 
 ## Next-session starting steps
 
-1. Read this handoff and [the World 2/story plan](WORLD_2_AND_STORY.md).
+1. Read this handoff and [the World 2/story plan](../Levels/WORLD_2_AND_STORY.md).
 2. Outline 2.1–2.4, then start creating the stages and their progression.
 3. Choose harder enemies/art for the **2.2** corruption onset; preserve readable
    cues and discuss larger-monster art/collision needs when relevant.
@@ -101,8 +101,8 @@ corrupted environments, not an instruction to postpone all level work.
   implementation were performed for closing the session.
 - Work remains local/uncommitted; no commit/push/synchronization is claimed.
 
-See [Session 2 summary](SESSION_2026-12-27.md), [progress](PROGRESS.md),
-[decisions](DECISIONS.md), [Mask Dude](MASK_DUDE.md), [cherry](CHERRY_POWERUP.md),
-[lives/retries](LIVES_AND_RETRIES.md), [Tiled](TILED_GUIDE.md) and
-[test guide](../src/selftest/TESTING.md). Accumulated pre-close notes are retained
-in [the archive](archive/README.md).
+See [Session 2 summary](../Sessions/SESSION_2026-12-27.md), [progress](../01%20Main%20Docs/PROGRESS.md),
+[decisions](../01%20Main%20Docs/DECISIONS.md), [Mask Dude](../Enemies%20and%20hazards/MASK_DUDE.md), [cherry](../Systems/CHERRY_POWERUP.md),
+[lives/retries](../Systems/LIVES_AND_RETRIES.md), [Tiled](../Levels/TILED_GUIDE.md) and
+[test guide](../../src/selftest/TESTING.md). Accumulated pre-close notes are retained
+in [the archive](README.md).

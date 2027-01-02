@@ -14,7 +14,7 @@ tools have not been verified as part of this closeout.
 ## Suggested learning sequence
 
 1. **Inspect an existing animation.** Start with
-   [Dude_Monster_Walk_6.png](<../assets/sprites/enemies/3 Dude_Monster/Dude_Monster_Walk_6.png>).
+   [Dude_Monster_Walk_6.png](../../assets/sprites/enemies/3%20Dude_Monster/Dude_Monster_Walk_6.png).
    Identify its six frames, transparent background, foot alignment and silhouette.
    Keep the original intact and work on a copy.
 2. **Practice in Pixelorama.** Learn the frame/layer workflow, playback timing,
@@ -40,15 +40,15 @@ tools have not been verified as part of this closeout.
 - For four 32×32 frames, the strip is **128×32**; six frames are **192×32**.
 - Keep frame sizes consistent, with a transparent background and stable foot
   position. Empty pixels are part of the frame; do not crop each pose differently.
-- [src/animation.lua](../src/animation.lua) reads the path, frame count and duration
+- [src/animation.lua](../../src/animation.lua) reads the path, frame count and duration
   per frame. It supports explicit frame-size overrides, but existing enemy physics
-  in [src/entities/enemy.lua](../src/entities/enemy.lua) still uses a 32×32 box.
+  in [src/entities/enemy.lua](../../src/entities/enemy.lua) still uses a 32×32 box.
   A larger enemy needs a deliberate collision/placement review as well as artwork.
 - Current enemy definitions wire idle/walk/run/death. Exporting an attack strip alone
   does not add an attack: behavior and state transitions must use it in code.
 - Living enemy contact remains harmful overlap. Session 2 added one-hit defeat
   through cherry-powered rocks using the existing death strips; see
-  [CHERRY_POWERUP.md](CHERRY_POWERUP.md).
+  [CHERRY_POWERUP.md](../Systems/CHERRY_POWERUP.md).
 
 ## First useful milestone
 
@@ -58,5 +58,5 @@ poses and a clean loop, plus a clear concept for one new enemy. Preserve 1.1,
 
 This is a learning plan, not evidence that either tool has been installed, that
 an animation has been created, or that a new enemy is already implemented.
-Resume from [SESSION.md](SESSION.md); existing placement rules are in
-[TILED_GUIDE.md](TILED_GUIDE.md) and [ENEMIES.md](ENEMIES.md).
+Resume from [SESSION.md](../01%20Main%20Docs/SESSION%20HANDOFF.md); existing placement rules are in
+[TILED_GUIDE.md](../Levels/TILED_GUIDE.md) and [ENEMIES.md](../Enemies%20and%20hazards/ENEMIES.md).

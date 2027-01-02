@@ -1,0 +1,7 @@
+#Important Parts of the Image and description:
+
+*Background image: in this example it looks like a grey room with some jail bars. We switch this image when we change the setting or place. This image could be more expressive and show the player or an enemy, etc.
+*Character talking: this is te demon girl with bath wings. this image could me smaller and maybe appear in the botton left of the UI. next to it could be the conversation box. 
+*Conversation Box: it include the name of the character and text of what is saying: in this example, name is strange-girl. text of what she is saying starts with: You seem...
+
+#I think this are the minimum visual elements needed. you can improve on them, But all this element should be included

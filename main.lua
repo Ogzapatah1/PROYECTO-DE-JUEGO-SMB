@@ -17,6 +17,10 @@ local Gameplay  = require("src/gameplay")
 local Display   = require("src.display")
 local Hud       = require("src.hud")
 local LevelLoader = require("src.level_loader")
+local CastleEncounter = require("src.castle_encounter")
+local NarrativeMode = require("src.narrative.mode")
+local NarrativeProgress = require("src.narrative.progress")
+local Companion = require("src.entities.companion")
 local StageSelect = require("src.stage_select")
 local Cherry = require("src.entities.cherry")
 local Rock = require("src.entities.rock")
@@ -40,6 +44,8 @@ local STAGES = {
     { name = "2.1", path = "assets/maps/level_2_1.lua" },
     { name = "2.2", path = "assets/maps/level_2_2.lua" },
     { name = "2.3", path = "assets/maps/level_2_3.lua" },
+    { name = "2.4", path = "assets/maps/level_2_4.lua", isCastle = true },
+    { name = "3.1", path = "assets/maps/level_3_1.lua" },
 }
 local CAMERA_SCALE        = 1        -- pixel-art zoom
 local BUMP_CELL          = 32       -- bump world cell size (matches tile size)
@@ -63,7 +69,12 @@ local movingPlatforms = {}
 local crushers = {}
 local crumblingPlatforms = {}
 local castle
+local castleEncounter
 local stageSelector
+local storyMode
+-- The host consumes the preview outcome separately from the live run.
+local previewResult
+local narrativeProgress
 local narrator
 
 local lives        = INITIAL_LIVES
@@ -95,8 +106,10 @@ local function showStageSelector(endRun)
         enemies,hazards,firebars,movingPlatforms={},{},{},{}
         crushers,crumblingPlatforms,cherries,rocks={},{},{},{}
         castle=nil
+        castleEncounter=nil
         narrator=nil
         runActive=false
+        narrativeProgress=nil
         lives,retriesRemaining=INITIAL_LIVES,INITIAL_RETRIES
     end
     demoMode=false
@@ -121,6 +134,7 @@ local function spawnEnemies()
             and point.kind ~= "owlet_monster" and not enemy.isBoss
         enemies[#enemies + 1] = enemy
     end
+    castleEncounter=CastleEncounter.new(map,enemies)
 end
 
 -- ─── RESPAWN PLAYER ───────────────────────────────────────────────────────────
@@ -134,7 +148,7 @@ local function respawnPlayer()
         spawnX, spawnY = map.width * map.tilewidth / 2, map.tileheight * 4
     end
     player.x = spawnX
-    player.y = spawnY
+    player.y = spawnY - (player.height-32)
     player.vx = 0
     player.vy = 0
     player.grounded = true
@@ -153,9 +167,11 @@ end
 -- All one-time initialization. Extracted so the test runner can pcall() it
 -- and capture the exact error if it fails.
 
-local function loadGame(stageIndex, startingLives, keepInventory)
+local function loadGame(stageIndex, startingLives, keepInventory, storyProgress)
+    previewResult=nil
     if not runActive then
         retriesRemaining=INITIAL_RETRIES
+        narrativeProgress=NarrativeProgress.new(nil)
         runActive=true
     end
     local carried = keepInventory and player and {
@@ -177,6 +193,8 @@ local function loadGame(stageIndex, startingLives, keepInventory)
     firebars, movingPlatforms = level.firebars, level.movingPlatforms
     crushers, crumblingPlatforms = level.crushers, level.crumblingPlatforms
     player, camera = level.player, level.camera
+    player:setCompanion(Companion.forLevel(stage.name,storyProgress or narrativeProgress))
+    camera:update(0,player.x+player.width/2,player.y+player.height/2)
     if carried then
         player.inventory = carried.inventory
     end
@@ -191,6 +209,7 @@ local function loadGame(stageIndex, startingLives, keepInventory)
     spawnEnemies()
     resetPickups()
     narrator = Narrator.forLevel(stage.name)
+    narrativeProgress.currentLevel=stage.name
     if not runningTests then music:start(StageSelect.isCastle(stage) and "castle" or "level") end
 end
 
@@ -246,6 +265,9 @@ end
 -- Ordinary launches open the selector; --level bypasses it for direct testing.
 
 function love.load(args)
+    storyMode=nil
+    previewResult=nil
+    narrativeProgress=nil
     runActive=false
     lives,retriesRemaining=INITIAL_LIVES,INITIAL_RETRIES
     demoMode = false
@@ -319,10 +341,29 @@ end
 -- ALWAYS multiply movement/velocity by dt to stay frame-rate independent.
 
 function love.update(dt)
+    if storyMode then storyMode:update(dt); return end
+    if gameState=="castle_fade" then
+        stateTimer=stateTimer+dt
+        if stateTimer>=0.95 then
+            storyMode=NarrativeMode.open(castleEncounter:context(),"stage_finished")
+            gameState="narrative"
+            if not runningTests then music:stop() end
+            Input.update()
+        end
+        return
+    end
     if paused or gameState == "stage_select" then return end
     Input.update()    -- must be FIRST — all other systems read from input
 
     if gameState == "playing" then
+        if castleEncounter and castleEncounter.boss.escaping and not castleEncounter.completed then
+            if castleEncounter:update(dt) then
+                narrator:update(0,{encounter=castleEncounter})
+                Input.update()
+            end
+            camera:update(dt,castleEncounter.boss.x+16,castleEncounter.boss.y+16)
+            return
+        end
         local jumping = Input.isPressed("jump")
         local riding
         for _, platform in ipairs(movingPlatforms) do
@@ -377,10 +418,22 @@ function love.update(dt)
             if cherries[index].finished then table.remove(cherries,index) end
         end
 
+        -- The second rock starts retreat before contact or ordinary level completion.
+        if castleEncounter and castleEncounter.boss.escaping and not castleEncounter.completed then
+            rocks={}
+            return
+        end
+
         -- Stage finish wins if the player reaches the exit and an enemy together.
         -- Enemy contact and falling into a pit share the same death transition.
         local _, _, mapW, _ = Tilemap.getBounds(map)
+        if castleEncounter and castleEncounter:followed(player,mapW) then
+            gameState,stateTimer="castle_fade",0
+            rocks={}
+            return
+        end
         local outcome = Gameplay.outcome(player, enemies, mapW, PIT_Y, hazards)
+        if outcome=="finish" and castleEncounter then outcome=nil end
         if outcome == "finish" then
             gameState = "stage_finished"
             stateTimer = 0
@@ -392,7 +445,7 @@ function love.update(dt)
         end
         if gameState=="playing" and narrator then
             narrator:update(dt, {
-                player=player, enemies=enemies,
+                player=player, enemies=enemies,encounter=castleEncounter,
                 view={x=camera.x-halfView, y=camera.y-Display.HEIGHT/(2*camera.scale),
                     width=Display.WIDTH/camera.scale, height=Display.HEIGHT/camera.scale},
             })
@@ -425,8 +478,57 @@ end
 -- one retry for three lives. Q at that prompt ends the run via Game Over.
 -- C/F continue/quit and S returns to stage selection on stage clear.
 
+local function previewStory()
+    previewResult=nil
+    storyMode=NarrativeMode.preview(gameState)
+    gameState="narrative"
+    if not runningTests then music:stop() end
+end
+
 function love.keypressed(key, scancode, isrepeat)
     local k = key:lower()
+    if gameState=="castle_fade" then
+        if k=="r" and not isrepeat then loadGame(currentStage,lives,true) end
+        return
+    end
+    if storyMode then
+        local close,reloaded=storyMode:keypressed(k,isrepeat)
+        if reloaded then storyMode=reloaded end
+        if close then
+            local result=storyMode:takeResult()
+            if not storyMode.isPreview and result then
+                local destination
+                for index,stage in ipairs(STAGES) do
+                    if stage.name==result.nextLevelId then destination=index; break end
+                end
+                assert(destination,"Unknown story destination: "..tostring(result.nextLevelId))
+                local decisions=storyMode.session.progress
+                loadGame(destination,lives,true,decisions)
+                narrativeProgress=decisions
+                narrativeProgress.currentLevel=stageDefinition().name
+            elseif not storyMode.isPreview then
+                -- Cancelling the encounter returns outside the opening to allow another attempt.
+                gameState="playing"
+                player.x,player.y=castleEncounter.exit.x-96,castleEncounter.exit.y
+                player.vx,player.vy=0,0
+                world:update(player,player.x,player.y)
+                camera:update(0,player.x+player.width/2,player.y+player.height/2)
+            else
+                previewResult=result
+                gameState=storyMode.returnState
+            end
+            storyMode=nil
+            Input.update()
+            if not runningTests then
+                local track="stage_select"
+                if gameState=="playing" then
+                    track=StageSelect.isCastle(stageDefinition()) and "castle" or "level"
+                end
+                music:start(track)
+            end
+        end
+        return
+    end
     if gameState=="game_over" then return end
     if gameState=="retry_wait" then
         if not isrepeat and k=="r" and retriesRemaining>0 then
@@ -438,6 +540,9 @@ function love.keypressed(key, scancode, isrepeat)
         return
     end
     if gameState=="died" then return end
+    if gameState=="playing" and castleEncounter and castleEncounter.boss.escaping
+        and not castleEncounter.completed
+        and k~="r" then return end
     if k == "tab" then
         if gameState == "playing" and not isrepeat then
             paused = not paused
@@ -451,12 +556,20 @@ function love.keypressed(key, scancode, isrepeat)
         if k == "a" and not isrepeat then player:activateStoredCherry() end
         return
     end
+    if gameState=="playing" and k=="v" and not isrepeat then
+        previewStory()
+        return
+    end
     if k == "a" and gameState == "playing" then
         if not isrepeat then player:activateStoredCherry() end
         return
     end
     if gameState == "stage_select" then
         local selected = stageSelector:keypressed(k)
+        if selected=="story" then
+            if not isrepeat then previewStory() end
+            return
+        end
         if selected then
             loadGame(selected, runActive and lives or INITIAL_LIVES, runActive)
             -- Seed held keys so confirming with X does not trigger a jump
@@ -495,6 +608,7 @@ end
 -- Runs every frame after update. Drawing only — no logic here.
 
 local function drawGame()
+    if storyMode then return storyMode:draw() end
     if gameState == "stage_select" then
         stageSelector:draw()
         return
@@ -522,6 +636,7 @@ local function drawGame()
     love.graphics.scale(camera.scale)
     love.graphics.translate(-camera.x, -camera.y)
     if castle then castle:drawGround();castle:drawLava() end
+    if castleEncounter then castleEncounter:draw() end
     for _, bar in ipairs(firebars) do bar:draw() end
     for _, platform in ipairs(movingPlatforms) do platform:draw() end
     for _, platform in ipairs(crumblingPlatforms) do platform:draw() end
@@ -631,6 +746,13 @@ end
 function love.draw()
     Display.render(function()
         drawGame()
+        if gameState=="castle_fade" then
+            local g=love.graphics
+            g.push("all")
+            g.setColor(0,0,0,math.min(1,stateTimer/0.8))
+            g.rectangle("fill",0,0,Display.WIDTH,Display.HEIGHT)
+            g.pop()
+        end
         if paused then
             local g = love.graphics
             local label, scale = "PAUSED", 2

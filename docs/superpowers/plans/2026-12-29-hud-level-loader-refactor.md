@@ -28,7 +28,7 @@
 | main.lua | Existing callbacks, run state, selection, reset/respawn, update order, overlays, narration/music orchestration |
 | src/selftest/test_hud.lua (new) | HUD rendering regression and drawing-state isolation |
 | src/selftest/test_level_loader.lua (new, Task 2 only) | Real map construction and correct instance/world wiring |
-| src/selftest/TESTING.md, README.md, docs/SESSION.md | Record each completed extraction and actual checks/acceptance |
+| src/selftest/TESTING.md, README.md, docs/01 Main Docs/SESSION HANDOFF.md | Record each completed extraction and actual checks/acceptance |
 
 ## Review focus
 

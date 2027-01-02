@@ -1,23 +1,20 @@
 # Platformer project — vision and current summary
 
-**Current accepted baseline: level 2.3**, the calm normal interlude after2.2.
-Fresh full suite2046/2046 in38 suites; checkpoint-level-2-3-accepted. Preserve
-existing maps, narrator text and enemy behavior. Next: plan the2.4 castle boss.
-Older baseline and next-session descriptions below are historical.
+**January 2, 2027** · The user accepted both routes in 3.1.
+The castle boss escapes at three health. Following him opens the illustrated
+story. Every completed outcome loads 3.1 and preserves the run's choices.
+Only rescue starts Pink riding the creature, with a 25% higher jump.
+The upper route has more cherries and fewer enemies than the solo lower route.
 
-**Current accepted baseline: level2.2**, including the user's map edits,
-Split-Beak Owlet and denial dialogue. Both HUD/loader extractions are accepted.
-Full suite1983/1983 in37 suites. Next work is planning normal2.3 and the
-second-mutation Dude boss for2.4. Older next-session notes below are historical;
-the [handoff](../docs/SESSION.md) is the current source of truth.
+Fresh regression passed 2,365 checks in 43 suites.
+Restore tag is checkpoint-level-3-1-accepted.
+[Current handoff](../docs/01%20Main%20Docs/SESSION%20HANDOFF.md).
 
-Post-close update: HUD and level construction were extracted into src/hud.lua
-and src/level_loader.lua. Both changes are user-accepted, including Tiled reload
-and narration. Full pre-merge verification passes 1812/1812 in 35 suites.
+## Historical notes
 
 Updated at **Session 3 close, December 29, 2026**.
-[README](../README.md), [handoff](../docs/SESSION.md),
-[story plan](../docs/WORLD_2_AND_STORY.md).
+[README](../README.md), [handoff](../docs/01%20Main%20Docs/SESSION%20HANDOFF.md),
+[story plan](../docs/Levels/WORLD_2_AND_STORY.md).
 
 ## Purpose and story
 
@@ -58,7 +55,7 @@ Player movement/jump, shared hazards, stage selection, pause, generic inventory,
 Inventory survives deaths/retries/reloads/stages; final Game Over clears it.
 The game uses bump, anim8, STI, custom camera and 512×288 → 1280×720 rendering.
 
-## Next session
+## Earlier Session 3 plan
 
 **Narration across 1.1–1.4 and the shared shock in 2.1 are user-approved.** The
 user edited text/selection/triggers and confirmed trust develops as intended.
@@ -69,7 +66,7 @@ modularity improvements are next before richer enemy behavior.
 Then plan **2.2–2.4**, start **mutated Owlet for 2.2** and **second-mutation Dude
 boss for 2.4**. Owlet's core behavior is chosen: warning → committed charge →
 recovery. Prototype/tune before full art; HP, size, wall/cliff rules and layouts
-remain open. [Owlet plan](../docs/MUTATED_OWLET_PLAN.md).
+remain open. [Owlet plan](../docs/Enemies%20and%20hazards/MUTATED_OWLET_PLAN.md).
 Prefer PixelLab free-tier options and the workflow proven in 2.1. Larger art
 requires deliberate collision/feet/anchor/clearance review. Extra life and
 other power-ups remain backlog.

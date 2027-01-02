@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="36" height="11" tilewidth="32" tileheight="32" infinite="0" backgroundcolor="#09060b" nextlayerid="3" nextobjectid="7">
+ <editorsettings>
+  <export target="level_2_4.lua" format="lua"/>
+ </editorsettings>
+ <properties>
+  <property name="activate_enemies_on_view" type="bool" value="true"/>
+  <property name="escape_health" type="int" value="3"/>
+  <property name="theme" value="castle"/>
+ </properties>
+ <tileset firstgid="1" source="../editor/tilesets/cave.tsx"/>
+ <tileset firstgid="61" source="../editor/tilesets/preview_player_spawn.tsx"/>
+ <tileset firstgid="62" source="../editor/tilesets/cherry.tsx"/>
+ <tileset firstgid="79" source="../editor/tilesets/mask_dude.tsx"/>
+ <layer id="1" name="ground" width="36" height="11">
+  <properties>
+   <property name="collidable" type="bool" value="true"/>
+  </properties>
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,
+12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,
+12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,
+12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,
+12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,
+12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,
+12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,
+12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,12,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,12,2,2,2,2,2,2,2,2,2,2,2,2,2,12,
+12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+</data>
+ </layer>
+ <objectgroup draworder="index" id="2" name="spawn">
+  <object id="1" template="../editor/visual_templates/player_spawn.tx" x="64" y="288"/>
+  <object id="2" template="../editor/visual_templates/cherry.tx" x="128" y="288"/>
+  <object id="3" template="../editor/visual_templates/cherry.tx" x="192" y="288"/>
+  <object id="4" template="../editor/visual_templates/cherry.tx" x="256" y="288"/>
+  <object id="5" template="../editor/visual_templates/mask_dude.tx" x="800" y="286.667"/>
+  <object id="6" name="boss_escape" x="1061.33" y="263.333">
+   <point/>
+  </object>
+ </objectgroup>
+</map>

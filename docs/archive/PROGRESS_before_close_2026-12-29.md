@@ -4,7 +4,7 @@
 > power-ups (including extra life). **From 2.2 onward**, harder enemies and
 > less "cute", more "ugly" art make enemies/stages increasingly corrupted
 > and harder as part of the story, after an SMB-clone-like opening. Future
-> bigger monsters/stages require more pixel-art learning. [Agreed plan](WORLD_2_AND_STORY.md).
+> bigger monsters/stages require more pixel-art learning. [Agreed plan](../Levels/WORLD_2_AND_STORY.md).
 
 Closed December 27, 2026. **The user accepts Mask Dude at the end of 1.4 and the
 whole cherry, inventory, lives and continues/retries behavior.** Next: develop
@@ -14,7 +14,7 @@ Starting **2.2 onward**, harder enemies and less "cute", more "ugly" art begin
 the game's increasing corruption. Enemies and stages become more corrupted and
 harder as part of the story, after an opening that resembles an SMB clone.
 The user will need more pixel-art skills for future bigger monsters/stages.
-See [WORLD_2_AND_STORY.md](WORLD_2_AND_STORY.md).
+See [WORLD_2_AND_STORY.md](../Levels/WORLD_2_AND_STORY.md).
 
 ## Implemented and accepted foundations
 
@@ -69,5 +69,5 @@ refinement. Latest affected run after it: **225/225**, powerups 98 + retries 127
 User acceptance is separate from automated coverage. No fresh game tests were
 run for this documentation-only close; no commit/push is claimed.
 
-[Session handoff](SESSION.md), [Session 2 summary](SESSION_2026-12-27.md),
-[decision history](DECISIONS.md), [prior accumulated progress](archive/PROGRESS_before_close_2026-12-27.md).
+[Session handoff](../01%20Main%20Docs/SESSION%20HANDOFF.md), [Session 2 summary](../Sessions/SESSION_2026-12-27.md),
+[decision history](../01%20Main%20Docs/DECISIONS.md), [prior accumulated progress](PROGRESS_before_close_2026-12-27.md).

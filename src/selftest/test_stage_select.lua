@@ -66,10 +66,11 @@ local function run(args)
                 if r>0.01 or g>0.01 or b>0.01 then nonblack=nonblack+1 end
             end
         end
-        if index <= 3 or (index >= 5 and index <= 7) then c:truthy("available box " .. index .. " has white label", white > 0)
-        elseif index == 4 then
-            c:truthy("castle 1.4 label is red",red>0)
+        if index <= 3 or (index >= 5 and index <= 7) or index==9 then c:truthy("available box " .. index .. " has white label", white > 0)
+        elseif index == 4 or index == 8 then
+            c:truthy("castle label is red "..index,red>0)
             c:eq("castle label is not white",white,0)
+        elseif index==12 then c:truthy("story card is visible",nonblack>0)
         else c:eq("unused box " .. index .. " stays black", nonblack, 0) end
     end
     for _, arg in ipairs(args or {}) do
@@ -102,10 +103,15 @@ local function run(args)
     love.keypressed("down")
     love.keypressed("right")
     love.keypressed("c")
+    c:eq("second castle starts from selector",gameValue("currentStage"),8)
+    love.load({})
+    love.keypressed("down")
+    love.keypressed("down")
+    love.keypressed("right")
+    love.keypressed("c")
     c:eq("main loop rejects empty slot", gameValue("gameState"), "stage_select")
-    love.keypressed("left")
-    love.keypressed("left")
-    love.keypressed("up")
+    love.load({})
+    love.keypressed("right")
     love.keypressed("c")
     c:eq("C also starts chosen stage", gameValue("currentStage"), 2)
 

@@ -5,13 +5,13 @@ three-life retries shared across stages (nine lives total). R/Q prompt at zero
 lives; final loss/Q shows large white Game Over for 3s, clears inventory and
 returns to stage selection. All in-run level changes/reloads keep the budget.
 **1355/1355 in 30 suites**, including 127 retry checks. User playtesting next.
-See [LIVES_AND_RETRIES.md](LIVES_AND_RETRIES.md).
+See [LIVES_AND_RETRIES.md](../Systems/LIVES_AND_RETRIES.md).
 
 **Optional castle boss implemented:** Mask Dude near final staircase of 1.4,
 5HP, safe chase hops every 2s, hit feedback/health bar/final fade and visual Tiled
 template. Exit still works with boss alive. Existing castle layout preserved.
 Latest full validation: **1209/1209 in 29 suites**. User playtesting next; see
-[MASK_DUDE.md](MASK_DUDE.md).
+[MASK_DUDE.md](../Enemies%20and%20hazards/MASK_DUDE.md).
 
 **Inventory carry-over:** stored cherries persist through Continue and level
 selection after completion, allowing accumulation for castle 1.4. Active power
@@ -22,12 +22,12 @@ verification: 250/250 in three suites, including 92 power-up checks.
 inventory shown on pause, A activation without needing pause, C straight throws,
 and one-hit enemy defeat/death animation are implemented. Visual cherry template
 and separate practice map/launcher ready; no edits to 1.1–1.4. **1126/1126 in 28
-suites**. User playtesting is next. See [CHERRY_POWERUP.md](CHERRY_POWERUP.md).
+suites**. User playtesting is next. See [CHERRY_POWERUP.md](../Systems/CHERRY_POWERUP.md).
 
 **Session 2, December 27:** visual enemy/hazard/player templates implemented for
 new placements. Separate review map and guide ready; 503/503 focused checks pass
 across 11 suites. Existing levels 1.1–1.4 and legacy templates unchanged.
-**Awaiting user review before migration.** See [VISUAL_OBJECTS.md](VISUAL_OBJECTS.md).
+**Awaiting user review before migration.** See [VISUAL_OBJECTS.md](../Enemies%20and%20hazards/VISUAL_OBJECTS.md).
 
 Closed **December 23, 2026**. The user is happy with **castle 1.4**, alongside 1.1 and 1.2. Next: learn animation with **Pixelorama and PixelLab**, then create more complex enemies. Last recorded full validation: **978/978 across 26 suites**, before later user map edits; no fresh run for this documentation closeout.
 
@@ -67,7 +67,7 @@ Closed **December 23, 2026**. The user is happy with **castle 1.4**, alongside 1
 
 ## Next work
 
-- [ ] First learn/practice animation in **Pixelorama** and explore **PixelLab** assistance; follow [the learning plan](ANIMATION_LEARNING_PLAN.md).
+- [ ] First learn/practice animation in **Pixelorama** and explore **PixelLab** assistance; follow [the learning plan](../Art/ANIMATION_LEARNING_PLAN.md).
 - [ ] Export a small, consistent transparent animation strip and verify its timing/alignment.
 - [ ] Choose and implement one **more complex enemy**, with matching animation states, behavior and a reusable Tiled template.
 
@@ -106,4 +106,4 @@ The user confirmed proximity-triggered crushers and returning crumbling decks; b
 | December 23, 2026 close | Castle 1.4 accepted; four-column selector, castle music, Tiled guide and Tab pause complete; last full run 978/978 across 26 suites |
 | Next session, user-selected | Pixelorama/PixelLab animation learning, followed by more complex enemies |
 
-The [previous progress log](archive/PROGRESS_before_close_2026-12-22.md) retains the detailed earlier history. [SESSION.md](SESSION.md) is the next-session entry point; [DECISIONS.md](DECISIONS.md) records rationale.
+The [previous progress log](PROGRESS_before_close_2026-12-22.md) retains the detailed earlier history. [SESSION.md](../01%20Main%20Docs/SESSION%20HANDOFF.md) is the next-session entry point; [DECISIONS.md](../01%20Main%20Docs/DECISIONS.md) records rationale.

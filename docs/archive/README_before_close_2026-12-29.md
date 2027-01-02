@@ -3,19 +3,19 @@
 > **Session 3 narrator:** 2.1 now opens with a white narrator line. The first
 > visible mutant triggers a delayed bold red warning with a brief text shake.
 > Edit dialogue/triggers in `src/narration/levels.lua`, then Save and R to replay.
-> Restart once for the new engine code. [Narrator guide](docs/NARRATOR.md).
+> Restart once for the new engine code. [Narrator guide](../Systems/NARRATOR.md).
 
 > **Session 3, December 29:** **2.1 is now playable as a PixelLab test stage**.
 > Parasite Dude appears halfway, takes five rocks and fades away when defeated.
 > It walks/chases without jumping. Choose 2.1 in the selector or launch
-> `--level=2.1`. [Test stage and imported artwork](docs/PARASITE_DUDE.md).
+> `--level=2.1`. [Test stage and imported artwork](../Enemies%20and%20hazards/PARASITE_DUDE.md).
 > World 1 maps are preserved; the story's planned corruption onset remains 2.2.
 
 > **Current direction — Session 2 close:** next develop **2.1–2.4** and more
 > power-ups (including extra life). **From 2.2 onward**, harder enemies and
 > less "cute", more "ugly" art make enemies/stages increasingly corrupted
 > and harder as part of the story, after an SMB-clone-like opening. Future
-> bigger monsters/stages require more pixel-art learning. [Agreed plan](docs/WORLD_2_AND_STORY.md).
+> bigger monsters/stages require more pixel-art learning. [Agreed plan](../Levels/WORLD_2_AND_STORY.md).
 
 A Lua/LÖVE2D platformer for learning and building game systems.
 
@@ -28,7 +28,7 @@ Starting **2.2 onward**, harder enemies and less "cute", more "ugly" art reveal
 increasingly corrupted, harder enemies and stages. This is part of the story:
 the opening resembles an SMB clone, then the game changes. The user will need
 more pixel-art skills for bigger monsters/stages. See
-[the World 2/story plan](docs/WORLD_2_AND_STORY.md).
+[the World 2/story plan](../Levels/WORLD_2_AND_STORY.md).
 
 Current mechanics: Mask Dude takes 5 rocks and attempts safe chase hops every
 2s; the exit still wins without defeating it. Cherry pickup grants 30s when
@@ -38,9 +38,9 @@ Three lives + two shared retries; zero lives offers R/Q. Final loss/Q shows larg
 white Game Over for 3s, clears stock and returns to selection. R otherwise reloads
 without refilling lives/retries. New Tiled placements use visual templates.
 
-Read [the handoff](docs/SESSION.md), [Session 2 summary](docs/SESSION_2026-12-27.md),
-[boss](docs/MASK_DUDE.md), [cherry](docs/CHERRY_POWERUP.md),
-[run rules](docs/LIVES_AND_RETRIES.md) and [visual placement](docs/VISUAL_OBJECTS.md).
+Read [the handoff](../01%20Main%20Docs/SESSION%20HANDOFF.md), [Session 2 summary](../Sessions/SESSION_2026-12-27.md),
+[boss](../Enemies%20and%20hazards/MASK_DUDE.md), [cherry](../Systems/CHERRY_POWERUP.md),
+[run rules](../Systems/LIVES_AND_RETRIES.md) and [visual placement](../Enemies%20and%20hazards/VISUAL_OBJECTS.md).
 
 ## Run the game
 
@@ -126,10 +126,10 @@ All maps have a player start and the `ground`, `obstacles`, `spawn` and `hazards
 
 ## Edit any stage in Tiled
 
-Start with [the complete Tiled guide](docs/TILED_GUIDE.md) for step-by-step editing,
+Start with [the complete Tiled guide](../Levels/TILED_GUIDE.md) for step-by-step editing,
 level length, every asset, saving/exporting and troubleshooting.
 
-Open [Platformer SMB.tiled-project](<Platformer SMB.tiled-project>). The Project panel exposes maps, sprite files, reusable tilesets and templates.
+Open [Platformer SMB.tiled-project](../../Platformer%20SMB.tiled-project). The Project panel exposes maps, sprite files, reusable tilesets and templates.
 
 | Asset | Select / place | Layer | Anchor |
 | --- | --- | --- | --- |
@@ -146,7 +146,7 @@ Templates supply names expected by the game and image previews for new placement
 The game creates animated entities/procedural hazards at those positions and removes
 the editor pictures before rendering. Old Point templates remain supported in existing
 levels. Keep terrain solid with `collidable = true`; other layers use their runtime
-rules. See [visual placement](docs/VISUAL_OBJECTS.md) for image/legacy anchor differences.
+rules. See [visual placement](../Enemies%20and%20hazards/VISUAL_OBJECTS.md) for image/legacy anchor differences.
 
 Select a placed instance to adjust its settings:
 
@@ -175,7 +175,7 @@ This STI version rejects external tilesets in the **runtime Lua export**. Editab
 
 Use **Map → Resize Map**, increase Width, and anchor existing content to the left. Extend the ground and encounters into the added area. Camera bounds and the finish condition use the loaded map width.
 
-For a new stage, open [stage_template.tmx](assets/maps/stage_template.tmx), then **Save As** a new file in `assets/maps`. It includes the shared tilesets and four editing layers. Export the matching Lua file and add the new name/path to `STAGES` in [main.lua](main.lua). Behaviors already work across registered stages.
+For a new stage, open [stage_template.tmx](../../assets/maps/stage_template.tmx), then **Save As** a new file in `assets/maps`. It includes the shared tilesets and four editing layers. Export the matching Lua file and add the new name/path to `STAGES` in [main.lua](../../main.lua). Behaviors already work across registered stages.
 
 ## Theme music
 
@@ -184,8 +184,8 @@ castle 1.4 and future `.4`/explicitly marked castle stages use **Castle Theme Lo
 All three files are in `assets/sounds/music/`. Returning with **S** restores selector
 music. Reload/respawn keeps the current track; Continue switches if the stage type
 changes. Change paths, volume (default 0.5) or enabled state
-in [src/audio/config.lua](src/audio/config.lua). Missing/unreadable audio leaves
-the game playable. Relaunch after code/config changes. See [the audio guide](docs/AUDIO.md).
+in [src/audio/config.lua](../../src/audio/config.lua). Missing/unreadable audio leaves
+the game playable. Relaunch after code/config changes. See [the audio guide](../Systems/AUDIO.md).
 
 ## Code and assets
 
@@ -244,8 +244,8 @@ Run all 32 suites from the game folder:
 
 Reports are in `Tests Results/`. `--test=full` runs only the core integration
 suite, not every suite. Automated checks/renders do not establish full coverage
-or replace manual playtesting. See [testing](src/selftest/TESTING.md) and
-[results](<Tests Results/README.md>).
+or replace manual playtesting. See [testing](../../src/selftest/TESTING.md) and
+[results](../../Tests%20Results/README.md).
 
 ## Continue next session
 
@@ -258,31 +258,31 @@ or replace manual playtesting. See [testing](src/selftest/TESTING.md) and
 The final World 2 layouts/2.4 boss and extra-life activation/cap are not yet
 chosen. The 2.1 test and Parasite Dude are implemented; extra life is not. Preserve accepted
 1.4 boss/cherry/run behavior and existing user maps/assets. See
-[the plan](docs/WORLD_2_AND_STORY.md). Other backlog includes optional 1.3 tuning,
+[the plan](../Levels/WORLD_2_AND_STORY.md). Other backlog includes optional 1.3 tuning,
 sound effects, score, further UI and SceneManager when needed.
 
 ## Documentation
 
 | Document | Purpose |
 | --- | --- |
-| [Session handoff](docs/SESSION.md) | Current state and next session's entry point |
-| [Session 2 summary](docs/SESSION_2026-12-27.md) | Accepted boss/cherry/run flow and session close |
-| [World 2 and story](docs/WORLD_2_AND_STORY.md) | 2.1–2.4, extra life, corruption from 2.2, future pixel art |
-| [December 23 summary](docs/SESSION_2026-12-23.md) | Completed work, accepted 1.4, validation limits and session close |
-| [Animation learning plan](docs/ANIMATION_LEARNING_PLAN.md) | Supporting pixel-art/animation learning for larger corrupted monsters/stages |
-| [Stage selector](docs/STAGE_SELECT.md) | Startup navigation, available levels and direct launch |
-| [Castle stages](docs/CASTLE_LEVELS.md) | Four-column selector, red fourth stages, level 1.4, brickwork and lava |
-| [December 22 summary](docs/SESSION_2026-12-22.md) | Completed work, fixes and validation |
-| [Progress](docs/PROGRESS.md) | Completed milestones and remaining roadmap |
-| [Decisions](docs/DECISIONS.md) | Architectural/gameplay/story decision history |
-| [Tiled asset library](docs/TILED_ASSET_LIBRARY.md) | Shared assets, layers, templates and new stages |
-| [Complete Tiled guide](docs/TILED_GUIDE.md) | All editing instructions, level length, object settings, saving/exporting and troubleshooting |
-| [Enemies](docs/ENEMIES.md) | Dude/Owlet placement and activation |
-| [Spikes](docs/SPIKES.md) | Artwork versus damage bounds |
-| [Fire bars](docs/FIREBARS.md) | Procedural obstacle and per-instance settings |
-| [Moving platforms](docs/MOVING_PLATFORMS.md) | Travel, one-way landing and carrying |
-| [Concepts](docs/CONCEPTS.md) | Learning notes using this game's examples |
-| [Lua/LÖVE reference](docs/LUA_LOVE_REFERENCE.md) | Syntax, APIs and project patterns |
-| [Workflow](docs/WORKFLOW.md) | Session and documentation routine |
+| [Session handoff](../01%20Main%20Docs/SESSION%20HANDOFF.md) | Current state and next session's entry point |
+| [Session 2 summary](../Sessions/SESSION_2026-12-27.md) | Accepted boss/cherry/run flow and session close |
+| [World 2 and story](../Levels/WORLD_2_AND_STORY.md) | 2.1–2.4, extra life, corruption from 2.2, future pixel art |
+| [December 23 summary](../Sessions/SESSION_2026-12-23.md) | Completed work, accepted 1.4, validation limits and session close |
+| [Animation learning plan](../Art/ANIMATION_LEARNING_PLAN.md) | Supporting pixel-art/animation learning for larger corrupted monsters/stages |
+| [Stage selector](../Systems/STAGE_SELECT.md) | Startup navigation, available levels and direct launch |
+| [Castle stages](../Levels/CASTLE_LEVELS.md) | Four-column selector, red fourth stages, level 1.4, brickwork and lava |
+| [December 22 summary](../Sessions/SESSION_2026-12-22.md) | Completed work, fixes and validation |
+| [Progress](../01%20Main%20Docs/PROGRESS.md) | Completed milestones and remaining roadmap |
+| [Decisions](../01%20Main%20Docs/DECISIONS.md) | Architectural/gameplay/story decision history |
+| [Tiled asset library](../Levels/TILED_ASSET_LIBRARY.md) | Shared assets, layers, templates and new stages |
+| [Complete Tiled guide](../Levels/TILED_GUIDE.md) | All editing instructions, level length, object settings, saving/exporting and troubleshooting |
+| [Enemies](../Enemies%20and%20hazards/ENEMIES.md) | Dude/Owlet placement and activation |
+| [Spikes](../Levels/SPIKES.md) | Artwork versus damage bounds |
+| [Fire bars](../Levels/FIREBARS.md) | Procedural obstacle and per-instance settings |
+| [Moving platforms](../Levels/MOVING_PLATFORMS.md) | Travel, one-way landing and carrying |
+| [Concepts](../01%20Main%20Docs/CONCEPTS.md) | Learning notes using this game's examples |
+| [Lua/LÖVE reference](../01%20Main%20Docs/LUA_LOVE_REFERENCE.md) | Syntax, APIs and project patterns |
+| [Workflow](../01%20Main%20Docs/WORKFLOW.md) | Session and documentation routine |
 
 Work from this session is local and uncommitted; no GitHub synchronization is claimed by this closeout.

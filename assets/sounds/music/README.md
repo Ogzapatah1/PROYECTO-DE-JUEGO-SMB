@@ -4,7 +4,7 @@
 > power-ups (including extra life). **From 2.2 onward**, harder enemies and
 > less "cute", more "ugly" art make enemies/stages increasingly corrupted
 > and harder as part of the story, after an SMB-clone-like opening. Future
-> bigger monsters/stages require more pixel-art learning. [Agreed plan](../../../docs/WORLD_2_AND_STORY.md).
+> bigger monsters/stages require more pixel-art learning. [Agreed plan](../../../docs/Levels/WORLD_2_AND_STORY.md).
 
 - **Stage Selection Theme.mp3** loops on the stage selector.
 - **Main Theme.mp3** loops during regular levels.
@@ -21,4 +21,4 @@ not overlap. Missing/unreadable files leave the game playable.
 
 Other generated candidates and production originals are retained for comparison;
 only the three configured tracks play. The original long Castle Theme.mp3 is
-preserved; the shortened loop is used in game. See [the audio guide](../../../docs/AUDIO.md).
+preserved; the shortened loop is used in game. See [the audio guide](../../../docs/Systems/AUDIO.md).

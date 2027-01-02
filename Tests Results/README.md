@@ -1,5 +1,39 @@
 # Test results and render previews
 
+## Mounted 3.1 and route split
+
+All 2,365 checks passed in 43 suites.
+Report in companion_full_stdout.txt. companion passed 24/24.
+narrative_slice passed 90/90, including mount eligibility and respawn.
+level_3_1_opening.png shows the mounted start.
+User accepted both 3.1 routes on January 2, 2027. See the current handoff for the accepted baseline.
+
+## Castle story into 3.1
+
+2,329/2,329 checks passed in 42 suites.
+Report in narrative_slice_full_stdout.txt. narrative_slice passed 78/78.
+Opening render in level_3_1_opening.png.
+All three actual story outcomes load the solo route with their decisions intact.
+User accepted both 3.1 routes on January 2, 2027. See the current handoff for the accepted baseline.
+
+## Castle 2.4 escape test
+
+Full run passed 2,250/2,250 in 41 suites.
+Report in castle_escape_full_stdout.txt. Focused escape checks passed 58/58.
+Previews in level_2_4_arena.png and level_2_4_escape.png.
+User accepted both 3.1 routes on January 2, 2027. See the current handoff for the accepted baseline.
+
+## Castle Encounter · December 31, 2026
+
+All 2,170 checks passed across 40 suites at close. Exit 0, empty stderr.
+The user approved the [blood trail](vn_passage.png) and [chamber](vn_listen.png).
+Review [the selector](vn_selector.png), [help](vn_help.png), [decline](vn_decline.png),
+[departure](vn_departure.png) and [outcome](vn_outcome.png) alongside the
+[playtest guide](../docs/Systems/VISUAL_NOVEL.md). The images are generated
+previews. The runtime sheets live in [assets/story/castle](../assets/story/castle/).
+
+## Earlier platformer results
+
 Accepted level2.3 interlude: **2046/2046 across 38 suites**, stderr empty.
 Report: level_2_3_accepted_stdout.txt; preview: level_2_3_opening_preview.png.
 Normal enemies only, two familiar sequences, one opening apology then silence.
@@ -34,7 +68,7 @@ warning flashes and seven-hit health indicator; pending user playtest.
 
 **Mutated Owlet prototype: 1907/1907 across36 suites**, stderr empty.
 Report: mutated_owlet_full_stdout.txt. Recovery preview:
-mutated_owlet_recovery_preview.png. User playtest pending. Prior reports follow.
+mutated_owlet_recovery_preview.png. User accepted both 3.1 routes on January 2, 2027. See the current handoff for the accepted baseline. Prior reports follow.
 
 **Accepted HUD/loader refactor: 1812/1812 across 35 suites**, stderr empty.
 Reports: level_loader_full_stdout.txt and refactor_merge_preflight_stdout.txt.
@@ -77,5 +111,5 @@ Previews capture their generation-time layout; current TMX/Lua maps are
 authoritative. They are not runtime sprite assets.
 
 Historical Session 2 results remain in their dated summaries and old reports.
-[Test commands](../src/selftest/TESTING.md), [handoff](../docs/SESSION.md),
-[Session 3](../docs/SESSION_2026-12-29.md), [story plan](../docs/WORLD_2_AND_STORY.md).
+[Test commands](../src/selftest/TESTING.md), [handoff](../docs/01%20Main%20Docs/SESSION%20HANDOFF.md),
+[Session 3](../docs/Sessions/SESSION_2026-12-29.md), [story plan](../docs/Levels/WORLD_2_AND_STORY.md).

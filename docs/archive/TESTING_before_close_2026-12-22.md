@@ -1,6 +1,6 @@
 # Documentación del Sistema de Tests Progresivos
 
-Añadir `moving_platform` para validar movimiento/reversión, transporte en ambos sentidos, salto, colisión superior de una vía, paredes, plataformas superpuestas, dibujo procedural, template exportado por Tiled y reinicio tras muerte/recarga. Ver `docs/MOVING_PLATFORMS.md`.
+Añadir `moving_platform` para validar movimiento/reversión, transporte en ambos sentidos, salto, colisión superior de una vía, paredes, plataformas superpuestas, dibujo procedural, template exportado por Tiled y reinicio tras muerte/recarga. Ver `docs/Levels/MOVING_PLATFORMS.md`.
 
 Añadir `asset_library` para validar que 1.2 ofrece pinchos y para cargar la fixture exportada desde tilesets/templates compartidos. Regenerar la fixture con Tiled usando `--embed-tilesets --detach-templates --export-map lua src/selftest/fixtures/asset_library.tmx src/selftest/fixtures/asset_library.lua`.
 
@@ -10,9 +10,9 @@ Añadir `display` para comprobar ventana 1024×576, canvas lógico/STI de 512×2
 
 Añadir `enemy_activation` para comprobar que Owlet no se cae antes de entrar en cámara: espera fuera de pantalla durante diez segundos, se activa al acercarse el jugador y sigue moviéndose tras salir de la vista. Esta suite reproduce el fallo observado en el nivel editado por el usuario.
 
-Owlet Monster: añadir `owlet` a `--test` para validar patrulla/persecución sin evitar huecos, física, puntos de ambos tipos de enemigo en Tiled, contacto, respawn, eliminación tras caer y render. Instrucciones en `docs/ENEMIES.md`.
+Owlet Monster: añadir `owlet` a `--test` para validar patrulla/persecución sin evitar huecos, física, puntos de ambos tipos de enemigo en Tiled, contacto, respawn, eliminación tras caer y render. Instrucciones en `docs/Enemies and hazards/ENEMIES.md`.
 
-Actualización 22 diciembre 2026: añadir `spikes` a la lista de `--test` ejecuta la suite de obstáculos. Las 11 suites pasan con 315/315 comprobaciones. Los reportes se resuelven desde `love.filesystem.getSource()` y se escriben en `Tests Results/` del proyecto actual; las rutas absolutas antiguas que siguen son históricas. Ver `docs/SPIKES.md`.
+Actualización 22 diciembre 2026: añadir `spikes` a la lista de `--test` ejecuta la suite de obstáculos. Las 11 suites pasan con 315/315 comprobaciones. Los reportes se resuelven desde `love.filesystem.getSource()` y se escriben en `Tests Results/` del proyecto actual; las rutas absolutas antiguas que siguen son históricas. Ver `docs/Levels/SPIKES.md`.
 
 ## Contexto: El test original (`selftest.lua`)
 

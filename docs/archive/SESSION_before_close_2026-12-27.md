@@ -15,7 +15,7 @@ return to stage select. New run has 3 lives, 2 retries, empty inventory.
 Normal/completion R reloads/repeats preserving lives, inventory and retries;
 Continue and S/selection also preserve that shared budget. Active power ends on
 death/reload. Latest full validation: **1355/1355 in 30 suites**, including 127
-retry checks and inspected UI renders. [Guide](LIVES_AND_RETRIES.md). Relaunch
+retry checks and inspected UI renders. [Guide](../Systems/LIVES_AND_RETRIES.md). Relaunch
 the game to use the new code. Next: user playtests the run flow and difficulty.
 
 **Boss follow-up:** verified five-hit defeat using actual projectiles. Enlarged
@@ -34,7 +34,7 @@ double/wall jump. Original 32×32 size, five-segment health bar, Hit reaction wi
 no knockback; fifth rock triggers final reaction/fade. Existing exit condition
 unchanged: boss need not die. Camera activation keeps it at the encounter until
 seen. Respawn/reload restore 5HP; pause freezes timers. New visual `mask_dude.tx`
-on spawn. Reopen castle TMX in Tiled before editing. See [MASK_DUDE.md](MASK_DUDE.md).
+on spawn. Reopen castle TMX in Tiled before editing. See [MASK_DUDE.md](../Enemies%20and%20hazards/MASK_DUDE.md).
 Latest full run: **1209/1209 in 29 suites**, including **64 Mask Dude checks**.
 Only one new boss object/tileset was added to 1.4; prior terrain/objects preserved;
 1.1–1.3 unchanged. Next: user playtests boss difficulty and placement.
@@ -51,7 +51,7 @@ inventory survives until final Game Over/Q completes. Map pickups reset.
 Fresh launches start empty.
 New visual `cherry.tx` goes on spawn. Existing stages remain unchanged.
 Try **Play Rock Practice.cmd** or `lovec . --powerup-demo`; the separate
-`powerup_demo.tmx` is editable in Tiled. See [CHERRY_POWERUP.md](CHERRY_POWERUP.md).
+`powerup_demo.tmx` is editable in Tiled. See [CHERRY_POWERUP.md](../Systems/CHERRY_POWERUP.md).
 Previous full validation: **1126/1126 in 28 suites**, including 74 power-up checks.
 After inventory carry-over: **250/250 in powerups, levels and stage_select**,
 including 92 power-up checks covering accumulation through 1.1–1.4 and A use in
@@ -82,7 +82,7 @@ hazards and player starts. **Next: the user reviews the visual templates and
 review map. Migration of levels 1.1–1.4 is NOT authorized yet.** All eight existing
 level files and legacy templates were preserved unchanged. New resources live
 in `assets/editor/visual_templates/`; the project exposes that folder first.
-See [VISUAL_OBJECTS.md](VISUAL_OBJECTS.md) for review instructions, limitations,
+See [VISUAL_OBJECTS.md](../Enemies%20and%20hazards/VISUAL_OBJECTS.md) for review instructions, limitations,
 and the separate `visual_objects_preview.tmx` map. The new-stage starter uses a
 visual player start. Old point objects remain supported.
 
@@ -94,10 +94,10 @@ animation/enemy learning direction below remains the broader plan.
 
 **Session closed December 23, 2026. The user is happy with castle level 1.4.**
 Next priority: **more complex enemies**, starting with animation learning in
-**Pixelorama and PixelLab**. Start with [ANIMATION_LEARNING_PLAN.md](ANIMATION_LEARNING_PLAN.md).
+**Pixelorama and PixelLab**. Start with [ANIMATION_LEARNING_PLAN.md](../Art/ANIMATION_LEARNING_PLAN.md).
 Last recorded full validation: **978/978 in 26 suites**, before later user map edits.
 
-Start here next time, then read [README](../README.md) and [the December 23 summary](SESSION_2026-12-23.md). Earlier details remain in [the December 22 summary](SESSION_2026-12-22.md). Feature guides document current mechanics; the user's new priority is the animation/enemy workflow.
+Start here next time, then read [README](../../README.md) and [the December 23 summary](../Sessions/SESSION_2026-12-23.md). Earlier details remain in [the December 22 summary](../Sessions/SESSION_2026-12-22.md). Feature guides document current mechanics; the user's new priority is the animation/enemy workflow.
 
 ## Current position
 
@@ -113,7 +113,7 @@ future castle stages (`.4` or `isCastle = true`). Direct launches use the correc
 track too. S restores selector music. Reload/respawn keeps the current track;
 Continue switches tracks when the next stage category differs.
 Paths and volume (0.5) live in `src/audio/config.lua`; missing audio is optional.
-Listen-test volume and loop seams. See [AUDIO.md](AUDIO.md).
+Listen-test volume and loop seams. See [AUDIO.md](../Systems/AUDIO.md).
 
 We have a working four-stage LÖVE2D platformer. **The user is happy with 1.1, 1.2 and castle 1.4.** Keep these as satisfactory baselines. The user edited 1.3 and 1.4 during the session; do not replace those layouts with the original starter examples. A more complex enemy has not yet been selected or implemented.
 
@@ -149,12 +149,12 @@ starter counts are not fixed requirements.
 
 ## Tiled entry point
 
-Open [Platformer SMB.tiled-project](<../Platformer SMB.tiled-project>) in the game root, then the appropriate TMX. All four stages have `ground`, `obstacles`, `spawn`, `hazards`. Start with [TILED_GUIDE.md](TILED_GUIDE.md) for step-by-step help.
+Open [Platformer SMB.tiled-project](../../Platformer%20SMB.tiled-project) in the game root, then the appropriate TMX. All four stages have `ground`, `obstacles`, `spawn`, `hazards`. Start with [TILED_GUIDE.md](../Levels/TILED_GUIDE.md) for step-by-step help.
 
 - Paint `cave` on `ground` and `spikes` on `obstacles`.
 - Drag Dude/Owlet Point templates onto `spawn`.
 - Drag `fire_bar.tx` or `moving_platform.tx` onto `hazards`.
-- Drag `falling_crusher.tx` or `crumbling_platform.tx` onto `hazards`; crusher Points mark top-middle, while deck Points mark top-left. The user will reposition existing crusher Points manually. Edit the placed instance's timings/speeds in Tiled. See [the guide](CRUSHERS_AND_CRUMBLING.md).
+- Drag `falling_crusher.tx` or `crumbling_platform.tx` onto `hazards`; crusher Points mark top-middle, while deck Points mark top-left. The user will reposition existing crusher Points manually. Edit the placed instance's timings/speeds in Tiled. See [the guide](../Enemies%20and%20hazards/CRUSHERS_AND_CRUMBLING.md).
 - Enemy/player points are top-left anchors; fire-bar points are pivot centers; moving-platform points are top-left deck anchors.
 - Change fire-bar length/speed/direction/angle or platform speed/distance **on the placed Tiled instance**. Lua supplies shared defaults.
 - In **Edit → Preferences → General**: Repeat last export on save, Embed tilesets, Detach templates.
@@ -162,7 +162,7 @@ Open [Platformer SMB.tiled-project](<../Platformer SMB.tiled-project>) in the ga
 - New stages start from `assets/maps/stage_template.tmx`, then Save As/export and register in `STAGES`.
 - Map resizing extends camera/finish bounds automatically, but the added ground must be painted manually.
 
-See [asset library](TILED_ASSET_LIBRARY.md), [fire bars](FIREBARS.md) and [platforms](MOVING_PLATFORMS.md).
+See [asset library](../Levels/TILED_ASSET_LIBRARY.md), [fire bars](../Levels/FIREBARS.md) and [platforms](../Levels/MOVING_PLATFORMS.md).
 
 ## Validation at close
 
@@ -180,7 +180,7 @@ Run from the game folder. Direct stage launch: `lovec . --level=1.2`. Reports: `
 
 ## Next session
 
-1. Inspect the user's Pixelorama/PixelLab setup and start a small animation exercise from [the learning plan](ANIMATION_LEARNING_PLAN.md).
+1. Inspect the user's Pixelorama/PixelLab setup and start a small animation exercise from [the learning plan](../Art/ANIMATION_LEARNING_PLAN.md).
 2. Learn frame/layer editing, timing, alignment and looping; explore PixelLab assistance with manual review of consistency.
 3. Export a transparent horizontal strip compatible with the current animation loader.
 4. Choose one more complex enemy with the user, then define its behavior, readable cues, required states and Tiled test encounter.
@@ -194,4 +194,4 @@ SceneManager. Swinging ball and lava jet remain unselected concepts.
 
 The work is local/uncommitted. Many new source, template, map and guide files are untracked; review them before a future commit. The worktree also contains removed unused zombie-pack files: preserve the user's asset choices and do not automatically restore unrelated files.
 
-Current docs were consolidated at close; old accumulated handoffs were preserved in [the documentation archive](archive/README.md). Historical test totals in the decision log describe their original milestones, not today's status.
+Current docs were consolidated at close; old accumulated handoffs were preserved in [the documentation archive](README.md). Historical test totals in the decision log describe their original milestones, not today's status.

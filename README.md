@@ -2,9 +2,32 @@
 
 A Lua/LÖVE2D platformer for learning game systems and building a playable game.
 
+Browse the [documentation index](docs/README.md) for the category folders and
+current session handoff.
+
+**Mounted 3.1 and both routes are user-tested and accepted.** Rescue the creature in
+the castle story to start riding it with a 25% higher jump. The early upper
+route has more cherries and fewer enemies. Solo players take the lower route.
+[Level details](docs/Levels/LEVEL_3_1.md). Full checks passed 2,365/2,365 in 43 suites.
+
+**Earlier level 3.1 implementation.** Completing any castle story outcome loads
+the new basic platforming stage and preserves that run's story choices.
+Rescue keeps the companion eligibility flag used by the mounted 3.1 route.
+[Level and choices](docs/Levels/LEVEL_3_1.md). Full checks passed 2,329/2,329 in 42 suites.
+
+**Level 2.4 fight test** · Run **Play Level 2.4 Test.cmd** or select the red
+2.4 card. Collect cherries and shoot Mask Dude twice. At three health points,
+he retreats through the opening. Follow him to fade into the castle story. Press R to replay.
+[Details](docs/Levels/LEVEL_2_4.md). Full checks passed 2,250/2,250 in 41 suites.
+
+**Castle Encounter preview** · Choose **STORY** in the bottom-right corner of
+Stage Select or press **V** during play. Pink can pass by, listen and decline,
+or pull the thorn. **R** reloads the conversation while testing.
+[Controls](docs/Systems/VISUAL_NOVEL.md) · [Edit the script and art](docs/Systems/EDITING_CASTLE_ENCOUNTER.md)
+
 **Level 2.3 is user-tested and accepted:** a short normal interlude with two Owlet/Dude
 sequences and one quiet opening narrator line. Run `Play Level 2.3 Test.cmd`
-or select2.3 after restarting. [Details](docs/LEVEL_2_3.md). Full2046/2046 checks
+or select2.3 after restarting. [Details](docs/Levels/LEVEL_2_3.md). Full2046/2046 checks
 in38 suites passed again at acceptance; accepted2.2 remains unchanged.
 Restore tag: `checkpoint-level-2-3-accepted`.
 
@@ -14,7 +37,7 @@ walk/run with orange/red pulses and an exclamation mark during final approach,
 short committed charge and three-second recovery with stars. Red trembling
 narration reacts to its appearance, recovery and two later denial moments.
 Run switches directly to charge without a warning idle. Only walking and recovery allow damage.
-[behavior, art and tuning details](docs/MUTATED_OWLET_PLAN.md).
+[behavior, art and tuning details](docs/Enemies%20and%20hazards/MUTATED_OWLET_PLAN.md).
 
 **Session 3 closed, December 29, 2026: level 2.1 is finished.** The user
 accepted the edited level, mutant reveal and PixelLab animations. Preserve
@@ -32,18 +55,16 @@ and dialogue rather than a killing blow; exact mechanics are still open.
 **Narrator conversations are ready and user-approved:** teach controls in 1.1,
 build trust through 1.4, then share the shock of mutation in 2.1. Preserve the
 user's revised text/pacing. HUD cleanup is implemented; maps and behavior remain.
-With **2.2 and the normal 2.3 interlude accepted**, next plan a
-**second, more mutated Dude Monster as the 2.4 castle's final boss**.
-**2.3 returns to normal**, sustaining uncertainty for player and narrator.
-Future attacks, sizes, HP, layouts and source/narrator details remain open.
-[Confirmed story plan](docs/WORLD_2_AND_STORY.md).
+The calm 2.3 interlude sets up the castle escape. The first 2.4 experiment
+will use Mask Dude to test how a decision can change travel in 3.1.
+[Confirmed story plan](docs/Levels/WORLD_2_AND_STORY.md).
 
 Parasite Dude in 2.1 walks/chases without jumping, takes five rocks and fades
 away on defeat. Its 48px runtime walk/run frames come from the user's PixelLab
 export. The narrator has an opening line and two delayed red/bold shaking
 warnings for the two waves, on a translucent brown panel. Edit messages and
 triggers in src/narration/levels.lua, then save and R. Engine edits need relaunch.
-[Narrator guide](docs/NARRATOR.md), [enemy/art guide](docs/PARASITE_DUDE.md).
+[Narrator guide](docs/Systems/NARRATOR.md), [enemy/art guide](docs/Enemies%20and%20hazards/PARASITE_DUDE.md).
 
 Current run mechanics remain: cherry pickup grants 30s when inactive; while
 active, pickups enter inventory. C throws, A activates stored cherries, Tab
@@ -51,8 +72,8 @@ pauses/shows inventory. Stock persists across deaths/retries/reloads/levels.
 Three lives + two shared retries; zero lives offers R/Q. Final loss/Q shows
 Game Over for 3s, clears stock and returns to selection.
 
-Start with [the handoff](docs/SESSION.md), [Session 3 summary](docs/SESSION_2026-12-29.md),
-[progress](docs/PROGRESS.md) and [story plan](docs/WORLD_2_AND_STORY.md).
+Start with [the handoff](docs/01%20Main%20Docs/SESSION%20HANDOFF.md), [castle session](docs/Sessions/SESSION_2026-12-31.md),
+[progress](docs/01%20Main%20Docs/PROGRESS.md) and [story plan](docs/Levels/WORLD_2_AND_STORY.md).
 
 ## Run the game
 
@@ -70,10 +91,13 @@ Start directly in level 1.2 for testing:
 
 If LÖVE is on PATH, `love .` or `lovec .` also works. Code and window-configuration changes require a **game relaunch**. After exporting a map edit, **R** reloads the current stage.
 
-An ordinary launch shows the stage selector first. `--level=1.4` skips it; arrow keys navigate its twelve boxes, while Z/X/C start only available levels. Names ending in `.4` are red castle stages.
+An ordinary launch shows the stage selector first. `--level=1.4` skips it; arrow keys navigate its twelve boxes, while Z/X/C confirm a level or STORY. Names ending in `.4` are red castle stages.
 
 | Control | Action |
 | --- | --- |
+| V during gameplay | Suspend the level and open the castle preview |
+| Space / Tab / Z / X / C / Right / Enter in STORY | Reveal text, then advance or confirm. Up/Down selects a response |
+| R / Esc in STORY | Reload the story / return to the previous screen |
 | Left / Right | Move |
 | Z | Run |
 | X | Jump; hold for a higher jump |
@@ -150,10 +174,10 @@ All maps have a player start and the `ground`, `obstacles`, `spawn` and `hazards
 
 ## Edit any stage in Tiled
 
-Start with [the complete Tiled guide](docs/TILED_GUIDE.md) for step-by-step editing,
+Start with [the complete Tiled guide](docs/Levels/TILED_GUIDE.md) for step-by-step editing,
 level length, every asset, saving/exporting and troubleshooting.
 
-Open [Platformer SMB.tiled-project](<Platformer SMB.tiled-project>). The Project panel exposes maps, sprite files, reusable tilesets and templates.
+Open [Platformer SMB.tiled-project](Platformer%20SMB.tiled-project). The Project panel exposes maps, sprite files, reusable tilesets and templates.
 
 | Asset | Select / place | Layer | Anchor |
 | --- | --- | --- | --- |
@@ -170,7 +194,7 @@ Templates supply names expected by the game and image previews for new placement
 The game creates animated entities/procedural hazards at those positions and removes
 the editor pictures before rendering. Old Point templates remain supported in existing
 levels. Keep terrain solid with `collidable = true`; other layers use their runtime
-rules. See [visual placement](docs/VISUAL_OBJECTS.md) for image/legacy anchor differences.
+rules. See [visual placement](docs/Enemies%20and%20hazards/VISUAL_OBJECTS.md) for image/legacy anchor differences.
 
 Select a placed instance to adjust its settings:
 
@@ -209,7 +233,7 @@ All three files are in `assets/sounds/music/`. Returning with **S** restores sel
 music. Reload/respawn keeps the current track; Continue switches if the stage type
 changes. Change paths, volume (default 0.5) or enabled state
 in [src/audio/config.lua](src/audio/config.lua). Missing/unreadable audio leaves
-the game playable. Relaunch after code/config changes. See [the audio guide](docs/AUDIO.md).
+the game playable. Relaunch after code/config changes. See [the audio guide](docs/Systems/AUDIO.md).
 
 ## Code and assets
 
@@ -243,7 +267,8 @@ src/
   stage_select.lua                 Startup grid, navigation and pixel-art UI
   castle.lua                       Castle brickwork and rectangle lava hazards
   audio/config.lua, music.lua       Theme path/volume and streamed looping playback
-  selftest/                        35 test suites and Tiled export fixtures
+  narrative/                       Illustrated story mode, choices and scripts
+  selftest/                        43 test suites and Tiled export fixtures
 docs/                             Guides, concepts, decisions, progress and handoff
 Tests Results/                    Generated reports and render previews
 ~~~
@@ -253,6 +278,11 @@ The runtime spike image is `assets/sprites/enemies/Obstacles/Spike/spikes-brown-
 Libraries: **bump.lua** for collision, **anim8** for sprite animation, and **STI** for Tiled maps. The camera is custom; the older HUMP library remains in the repository but is not the active camera. `main.lua` still owns game flow; a separate SceneManager has not been implemented.
 
 ## Verification
+
+December 31, 2026 · **2,139/2,139 checks passed in 40 suites**.
+[Castle playtest notes](docs/Sessions/SESSION_2026-12-31.md).
+
+## Earlier platformer runs
 
 Accepted2.2 checkpoint: **1983/1983 across37 suites**, exit0, stderr empty.
 Report: `Tests Results/level_2_2_accepted_stdout.txt`. User playtest accepted;
@@ -290,31 +320,25 @@ pause 31), recorded in `Tests Results/narrator_waves_stdout.txt`. No fresh game
 tests for this documentation-only close; the totals are distinct runs.
 User acceptance is recorded separately from automated checks.
 
-Run all 35 suites from the game folder:
-
-~~~powershell
-& 'C:\Program Files\LOVE\lovec.exe' . --test=level_loader,hud,world1_narration,narrator,parasite_dude,retries,mask_dude,powerups,input,animation,player,tilemap,bump,camera,full,enemy,owlet,enemy_activation,gameplay,contact,spikes,display,firebar,levels,asset_library,moving_platform,stage_select,music,crusher,crumbling_platform,level_1_3,platform_entry,castle,pause,visual_objects
-~~~
+The [testing guide](src/selftest/TESTING.md) has the complete 43-suite command.
 
 Reports are in `Tests Results/`. `--test=full` runs only the core integration
 suite, not every suite. Automated checks/renders do not establish full coverage
 or replace manual playtesting. See [testing](src/selftest/TESTING.md) and
-[results](<Tests Results/README.md>).
+[results](Tests%20Results/README.md).
 
 ## Continue next session
 
-1. Preserve existing levels through **2.3**, accepted narrator wording and user edits.
-2. Keep the accepted HUD/loader modules; refactor further only for a concrete need.
-3. Plan **2.4**: the second-mutation Dude castle boss, mechanics and arena.
-4. Reuse the accepted [mutated Owlet](docs/MUTATED_OWLET_PLAN.md) when useful.
-5. Develop **second-mutation Dude for castle 2.4**: boss mechanics, art and arena.
-6. Reuse the PixelLab reference/export/integration workflow, preferring free-tier
-   options and explicitly reviewing feet, colliders, anchors and clearance.
+1. User accepted all three STORY paths. Review the new typing effect and keys. Check
+   returning to the selector and resuming a level. The user approved both
+   opening illustrations.
+2. Preserve the accepted castle story transition, run decisions and both 3.1 routes.
+3. Choose the next development goal with the user.
 
-2.1–2.3 are accepted; preserve them. Level 2.4 is not implemented.
+Preserve stages through 2.3 and the accepted HUD, loader and dialogue.
 Extra life/other power-ups remain backlog with rules/art undecided, alongside
 sound effects, score, optional UI/1.3 tuning and SceneManager when useful.
-[Next-session plan](docs/WORLD_2_AND_STORY.md).
+[Development roadmap](docs/Narrative%20Platformer%20Design/05_Development_Roadmap.md).
 
 Develop both introduce/challenge/test-or-twist/closure level design and the
 mutation story. Mutation gradually takes precedence as danger increases,
@@ -325,25 +349,25 @@ ending; normal 2.3 remains deliberate. Future systems are still plans.
 
 | Document | Purpose |
 | --- | --- |
-| [Session handoff](docs/SESSION.md) | Current state and next session's entry point |
-| [Narrator guide](docs/NARRATOR.md) | Editable dialogue, delays, triggers and encounter waves |
-| [Session 3 summary](docs/SESSION_2026-12-29.md) | Finished 2.1, PixelLab/narrator work and story direction |
-| [World 2 and story](docs/WORLD_2_AND_STORY.md) | Mutation from 2.1, normal 2.3, mutated Owlet and second Dude boss |
-| [December 23 summary](docs/SESSION_2026-12-23.md) | Completed work, accepted 1.4, validation limits and session close |
-| [Animation learning plan](docs/ANIMATION_LEARNING_PLAN.md) | Supporting pixel-art/animation learning for larger corrupted monsters/stages |
-| [Stage selector](docs/STAGE_SELECT.md) | Startup navigation, available levels and direct launch |
-| [Castle stages](docs/CASTLE_LEVELS.md) | Four-column selector, red fourth stages, level 1.4, brickwork and lava |
-| [December 22 summary](docs/SESSION_2026-12-22.md) | Completed work, fixes and validation |
-| [Progress](docs/PROGRESS.md) | Completed milestones and remaining roadmap |
-| [Decisions](docs/DECISIONS.md) | Architectural/gameplay/story decision history |
-| [Tiled asset library](docs/TILED_ASSET_LIBRARY.md) | Shared assets, layers, templates and new stages |
-| [Complete Tiled guide](docs/TILED_GUIDE.md) | All editing instructions, level length, object settings, saving/exporting and troubleshooting |
-| [Enemies](docs/ENEMIES.md) | Dude/Owlet placement and activation |
-| [Spikes](docs/SPIKES.md) | Artwork versus damage bounds |
-| [Fire bars](docs/FIREBARS.md) | Procedural obstacle and per-instance settings |
-| [Moving platforms](docs/MOVING_PLATFORMS.md) | Travel, one-way landing and carrying |
-| [Concepts](docs/CONCEPTS.md) | Learning notes using this game's examples |
-| [Lua/LÖVE reference](docs/LUA_LOVE_REFERENCE.md) | Syntax, APIs and project patterns |
-| [Workflow](docs/WORKFLOW.md) | Session and documentation routine |
+| [Session handoff](docs/01%20Main%20Docs/SESSION%20HANDOFF.md) | Current state and next session's entry point |
+| [Narrator guide](docs/Systems/NARRATOR.md) | Editable dialogue, delays, triggers and encounter waves |
+| [Session 3 summary](docs/Sessions/SESSION_2026-12-29.md) | Finished 2.1, PixelLab/narrator work and story direction |
+| [World 2 and story](docs/Levels/WORLD_2_AND_STORY.md) | Mutation from 2.1, normal 2.3, mutated Owlet and second Dude boss |
+| [December 23 summary](docs/Sessions/SESSION_2026-12-23.md) | Completed work, accepted 1.4, validation limits and session close |
+| [Animation learning plan](docs/Art/ANIMATION_LEARNING_PLAN.md) | Supporting pixel-art/animation learning for larger corrupted monsters/stages |
+| [Stage selector](docs/Systems/STAGE_SELECT.md) | Startup navigation, available levels and direct launch |
+| [Castle stages](docs/Levels/CASTLE_LEVELS.md) | Four-column selector, red fourth stages, level 1.4, brickwork and lava |
+| [December 22 summary](docs/Sessions/SESSION_2026-12-22.md) | Completed work, fixes and validation |
+| [Progress](docs/01%20Main%20Docs/PROGRESS.md) | Completed milestones and remaining roadmap |
+| [Decisions](docs/01%20Main%20Docs/DECISIONS.md) | Architectural/gameplay/story decision history |
+| [Tiled asset library](docs/Levels/TILED_ASSET_LIBRARY.md) | Shared assets, layers, templates and new stages |
+| [Complete Tiled guide](docs/Levels/TILED_GUIDE.md) | All editing instructions, level length, object settings, saving/exporting and troubleshooting |
+| [Enemies](docs/Enemies%20and%20hazards/ENEMIES.md) | Dude/Owlet placement and activation |
+| [Spikes](docs/Levels/SPIKES.md) | Artwork versus damage bounds |
+| [Fire bars](docs/Levels/FIREBARS.md) | Procedural obstacle and per-instance settings |
+| [Moving platforms](docs/Levels/MOVING_PLATFORMS.md) | Travel, one-way landing and carrying |
+| [Concepts](docs/01%20Main%20Docs/CONCEPTS.md) | Learning notes using this game's examples |
+| [Lua/LÖVE reference](docs/01%20Main%20Docs/LUA_LOVE_REFERENCE.md) | Syntax, APIs and project patterns |
+| [Workflow](docs/01%20Main%20Docs/WORKFLOW.md) | Session and documentation routine |
 
 Work from this session is local and uncommitted; no GitHub synchronization is claimed by this closeout.

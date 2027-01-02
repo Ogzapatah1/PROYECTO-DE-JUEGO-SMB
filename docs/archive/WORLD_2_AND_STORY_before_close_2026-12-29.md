@@ -4,7 +4,7 @@
 > power-ups (including extra life). **From 2.2 onward**, harder enemies and
 > less "cute", more "ugly" art make enemies/stages increasingly corrupted
 > and harder as part of the story, after an SMB-clone-like opening. Future
-> bigger monsters/stages require more pixel-art learning. [Agreed plan](WORLD_2_AND_STORY.md).
+> bigger monsters/stages require more pixel-art learning. [Agreed plan](../Levels/WORLD_2_AND_STORY.md).
 
 User-confirmed direction at the **Session 2 close, December 27, 2026**.
 This is the next development plan, not a claim that World 2 is already built.
@@ -68,10 +68,10 @@ should be developed and tested intentionally, not assumed supported automaticall
 
 Learning can support the asset needs as they arise; it is not a requirement to
 stop World 2 development until a full art course is completed. See
-[the art/animation plan](ANIMATION_LEARNING_PLAN.md).
+[the art/animation plan](../Art/ANIMATION_LEARNING_PLAN.md).
 
 ## Session references
 
-[Current handoff](SESSION.md), [Session 2 summary](SESSION_2026-12-27.md),
-[progress](PROGRESS.md), [boss](MASK_DUDE.md), [cherry](CHERRY_POWERUP.md),
-[lives/retries](LIVES_AND_RETRIES.md).
+[Current handoff](../01%20Main%20Docs/SESSION%20HANDOFF.md), [Session 2 summary](../Sessions/SESSION_2026-12-27.md),
+[progress](../01%20Main%20Docs/PROGRESS.md), [boss](../Enemies%20and%20hazards/MASK_DUDE.md), [cherry](../Systems/CHERRY_POWERUP.md),
+[lives/retries](../Systems/LIVES_AND_RETRIES.md).

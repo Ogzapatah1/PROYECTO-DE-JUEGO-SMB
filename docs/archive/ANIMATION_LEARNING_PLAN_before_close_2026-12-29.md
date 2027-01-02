@@ -4,7 +4,7 @@
 > power-ups (including extra life). **From 2.2 onward**, harder enemies and
 > less "cute", more "ugly" art make enemies/stages increasingly corrupted
 > and harder as part of the story, after an SMB-clone-like opening. Future
-> bigger monsters/stages require more pixel-art learning. [Agreed plan](WORLD_2_AND_STORY.md).
+> bigger monsters/stages require more pixel-art learning. [Agreed plan](../Levels/WORLD_2_AND_STORY.md).
 
 At Session 2 close, the user accepted Mask Dude at the end of 1.4 and the whole
 cherry/inventory/lives/continues behavior. **Next session starts levels 2.1–2.4
@@ -17,7 +17,7 @@ The game's opening resembles an SMB clone. **From 2.2 onward**, harder enemies
 appear and the art becomes less "cute" and more "ugly". Enemies/stages become
 more corrupted and harder as part of the story. The user expects eventually to
 learn more pixel art for the **bigger monsters and stages** this direction needs.
-See [the narrative/World 2 plan](WORLD_2_AND_STORY.md).
+See [the narrative/World 2 plan](../Levels/WORLD_2_AND_STORY.md).
 
 ## Practical learning path when an asset needs it
 
@@ -56,5 +56,5 @@ tileset that the user understands how to edit/export, with readable animation
 and tested collision/placement. No specific such asset or enemy is selected or
 claimed created yet. Tool installations/versions remain to be checked when used.
 
-[Resume the next session](SESSION.md), [World 2/story](WORLD_2_AND_STORY.md),
-[enemy guide](ENEMIES.md), [Tiled guide](TILED_GUIDE.md).
+[Resume the next session](../01%20Main%20Docs/SESSION%20HANDOFF.md), [World 2/story](../Levels/WORLD_2_AND_STORY.md),
+[enemy guide](../Enemies%20and%20hazards/ENEMIES.md), [Tiled guide](../Levels/TILED_GUIDE.md).

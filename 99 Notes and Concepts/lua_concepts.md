@@ -4,9 +4,9 @@
 > power-ups (including extra life). **From 2.2 onward**, harder enemies and
 > less "cute", more "ugly" art make enemies/stages increasingly corrupted
 > and harder as part of the story, after an SMB-clone-like opening. Future
-> bigger monsters/stages require more pixel-art learning. [Agreed plan](../docs/WORLD_2_AND_STORY.md).
+> bigger monsters/stages require more pixel-art learning. [Agreed plan](../docs/Levels/WORLD_2_AND_STORY.md).
 
-These introductory notes explain the module/class patterns. For the current game's values and workflow, use [README](../README.md). December 22 additions such as procedural hazards, logical rendering, Tiled instances and moving-platform carrying are covered in [the maintained concepts guide](../docs/CONCEPTS.md).
+These introductory notes explain the module/class patterns. For the current game's values and workflow, use [README](../README.md). December 22 additions such as procedural hazards, logical rendering, Tiled instances and moving-platform carrying are covered in [the maintained concepts guide](../docs/01%20Main%20Docs/CONCEPTS.md).
 ## Based on the code we have built so far
 
 This document explains the Lua patterns actually used in our project.
